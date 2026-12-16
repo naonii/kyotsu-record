@@ -2189,16 +2189,113 @@ function wishSave(keepTs){if(!keepTs||!wishTs)wishTs=Date.now();try{localStorage
  try{if(typeof reqSync==='function')reqSync();}catch(e){}}
 
 /* ---------- 第1志望の必要科目（公開情報で確認できた大学・学部だけ） ---------- */
+const RQ6=['JA','ER','EL','IA','IIBC','JO'],RQ5=['JA','ER','EL','IA','IIBC'];
+const SC_B='基礎1科目（物化生地から2科目でも代替可）',SC_2='専門2科目（物理・化学・生物・地学）',SO_2='2科目',SO_1='1科目';
+const REQ_SRC='2027年度入試情報（Kei-Net）で確認';
 const REQ=[
- {u:'東北',f:'農',fixed:['JA','ER','EL','IA','IIBC','JO'],sci:2,soc:1,note:'理科は物理・化学・生物・地学から2科目（基礎は不可）。地歴公民は1科目（地歴公民は第1解答科目で判定）。'},
- {u:'東北',f:'理',fixed:['JA','ER','EL','IA','IIBC','JO'],sci:2,soc:1,note:'理科は物理・化学・生物・地学から2科目（基礎は不可）。地歴公民は1科目。'}
+ {u:'東北',f:'農',fixed:RQ6,sci:'2科目（物理・化学・生物・地学。基礎は不可）',soc:'1科目（第1解答科目で判定）',src:'2027年度入試情報（Benesse マナビジョン）で確認'},
+ {u:'東北',f:'理',fixed:RQ6,sci:'2科目（物理・化学・生物・地学。基礎は不可）',soc:'1科目',src:'2027年度入試情報（Benesse マナビジョン）で確認'},
+ /* 京都 */
+ {u:'京都',f:'文',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'京都',f:'法',fixed:RQ6,sci:SC_B,soc:'2科目（日本史か世界史を含む）'},
+ {u:'京都',f:'教育',fixed:RQ6,sci:'文系は基礎1科目、理系は専門2科目',soc:'文系は2科目、理系は1科目',note:'文系・理系で異なります。'},
+ {u:'京都',f:'経済',fixed:RQ6,sci:'文系は基礎1科目、理系は1科目',soc:'文系は2科目、理系は1科目',note:'文系・理系で異なります。'},
+ {u:'京都',f:'理',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'京都',f:'工',fixed:RQ6,sci:'専門2科目（物理が必須、化学・生物から1科目）',soc:SO_1},
+ {u:'京都',f:'農',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'京都',f:'薬',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'京都',f:'医',fixed:RQ6,sci:'専門2科目（物理・化学・生物）',soc:SO_1},
+ /* 東京 */
+ {u:'東京',f:'文科一類',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'東京',f:'文科二類',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'東京',f:'文科三類',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'東京',f:'理科一類',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'東京',f:'理科二類',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'東京',f:'理科三類',fixed:RQ6,sci:SC_2,soc:SO_1},
+ /* 一橋 */
+ {u:'一橋',f:'社会',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'一橋',f:'法',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'一橋',f:'商',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'一橋',f:'経済',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:'前期は2科目、後期は1科目'},
+ {u:'一橋',f:'ソーシャルソーシャル・データサイエンス',fixed:RQ6,sci:'前期は選択型（理科・地歴公民の組み合わせあり）、後期は1科目',soc:'前期は選択型、後期は1科目',note:'前期は「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'},
+ /* 大阪 */
+ {u:'大阪',f:'文',fixed:RQ6,sci:'基礎1科目（物化生地から2科目でも代替可）',soc:SO_2},
+ {u:'大阪',f:'外国語',fixed:RQ6,sci:'基礎1科目（物化生地から2科目でも代替可）',soc:SO_2},
+ {u:'大阪',f:'法',fixed:RQ6,sci:'基礎1科目（物化生地から2科目でも代替可）',soc:SO_2},
+ {u:'大阪',f:'理',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'大阪',f:'工',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'大阪',f:'基礎工',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'大阪',f:'歯',fixed:RQ6,sci:'専門2科目（物理・化学・生物）',soc:SO_1},
+ {u:'大阪',f:'薬',fixed:RQ6,sci:'専門2科目（物理・化学・生物）',soc:SO_1},
+ /* 名古屋 */
+ {u:'名古屋',f:'文',fixed:RQ6,sci:'基礎1科目（物化生地から1科目でも代替可）',soc:SO_2},
+ {u:'名古屋',f:'法',fixed:RQ6,sci:'基礎1科目（物化生地から1科目でも代替可）',soc:SO_2},
+ {u:'名古屋',f:'経済',fixed:RQ6,sci:'基礎1科目（物化生地から1科目でも代替可）',soc:SO_2},
+ {u:'名古屋',f:'理',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'名古屋',f:'工',fixed:RQ6,sci:'専門2科目（学科により、物理・化学が必須のところがあります）',soc:SO_1,note:'化学生命工・物理工・マテリアル工・電気電子情報工・機械航空宇宙工・エネルギー理工・環境土木建築は、物理と化学が必須です。'},
+ {u:'名古屋',f:'農',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'名古屋',f:'医',fixed:RQ6,sci:'専門2科目（物理・化学・生物。地学は不可）',soc:SO_1},
+ /* 北海道 */
+ {u:'北海道',f:'総合文系',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'北海道',f:'文',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'北海道',f:'教育',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'北海道',f:'法',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'北海道',f:'経済',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'北海道',f:'総合理系',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'農',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'獣医',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'水産',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'歯',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'薬',fixed:RQ6,sci:SC_2,soc:SO_1},
+ /* 九州 */
+ {u:'九州',f:'文',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'九州',f:'教育',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'九州',f:'法',fixed:RQ6,sci:SC_B,soc:SO_2},
+ {u:'九州',f:'経済',fixed:RQ5,sci:'前期は基礎1科目（物化生地から2科目でも代替可）。後期は学科の要項で確認',soc:'前期は2科目、後期は1科目',note:'後期は情報Ⅰを使わないため、情報Ⅰは自動では選んでいません。'},
+ {u:'九州',f:'理',fixed:['ER','EL','IA','IIBC','JO'],sci:'専門2科目（学科・日程により、物理や化学が必須のところがあります）',soc:'前期は1科目（後期は学科により不要）',note:'後期は学科により国語が不要のところがあるため、国語は自動では選んでいません。'},
+ {u:'九州',f:'工',fixed:RQ5,sci:'前期は物理・化学が必要（後期は学科により異なります）',soc:'前期は1科目（後期は学科により異なります）',note:'後期の一部の学科は国語が不要です。情報Ⅰは全学科を確認できていないため、自動では選んでいません。'},
+ {u:'九州',f:'芸術工',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'九州',f:'農',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'九州',f:'医',fixed:RQ6,sci:'専門2科目（物理・化学・生物。学科により地学は不可）',soc:SO_1},
+ {u:'九州',f:'歯',fixed:RQ6,sci:'専門2科目（物理・化学・生物）',soc:SO_1},
+ {u:'九州',f:'薬',fixed:RQ6,sci:'専門2科目（化学が必須）',soc:SO_1},
+ /* 東京科学 */
+ {u:'東京科学',f:'理',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'工',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'物質理工',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'情報理工',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'生命理工',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'環境・社会',fixed:RQ6,sci:SC_2,soc:SO_1,note:'共通テストは第1段階選抜にのみ使われます。'},
+ {u:'東京科学',f:'医',fixed:RQ6,sci:'専門2科目（物理・化学・生物）。保健学科の一部は基礎2科目でも可',soc:'1科目（後期は不要）'},
+ {u:'東京科学',f:'歯',fixed:RQ6,sci:'専門2科目（物理・化学・生物）。口腔保健学科は基礎2科目でも可',soc:'1科目（後期は不要）'},
+ /* 神戸 */
+ {u:'神戸',f:'文',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'神戸',f:'法',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'神戸',f:'経営',fixed:RQ6,sci:'1科目（基礎・専門どちらも可）',soc:SO_2},
+ {u:'神戸',f:'経済',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。理科基礎は地歴公民2科目の人だけ選べます。'},
+ {u:'神戸',f:'理',fixed:RQ6,sci:'専門2科目（学科により、物理や化学が必須です）',soc:SO_1},
+ {u:'神戸',f:'工',fixed:RQ6,sci:'専門2科目（建築は物理が必須、他の学科は物理と化学が必須）',soc:SO_1},
+ {u:'神戸',f:'システム',fixed:RQ6,sci:'専門2科目（物理・化学が必須）',soc:SO_1},
+ {u:'神戸',f:'農',fixed:RQ6,sci:SC_2,soc:SO_1},
+ /* 信州 */
+ {u:'信州',f:'人文',fixed:['ER','EL'],sci:'前期は選択型（数学・国語・理科・地歴公民・情報から選びます）。後期は1科目',soc:'前期は選択型。後期は2科目',note:'前期は英語以外が選択式のため、英語だけを自動で選びます。後期は国語・情報Ⅰも必要です。'},
+ {u:'信州',f:'経法',fixed:RQ6,sci:'理科・地歴公民から合計2科目（選択型）',soc:'理科・地歴公民から合計2科目（選択型）'},
+ {u:'信州',f:'教育',fixed:['JA','ER','EL','IIBC','JO'],sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'数学①は数学Ⅰか数学ⅠAを選びます（数学ⅡBCは必須）。「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'},
+ {u:'信州',f:'理',fixed:RQ6,sci:'専門2科目（物理学科は物理、化学科は化学が必須）',soc:SO_1},
+ {u:'信州',f:'工',fixed:RQ6,sci:'専門2科目（物理・化学・生物・地学から）',soc:SO_1},
+ {u:'信州',f:'繊維',fixed:RQ6,sci:'2科目（専門科目）',soc:SO_1},
+ {u:'信州',f:'農',fixed:RQ6,sci:'専門2科目（物理・化学・生物・地学から）',soc:SO_1},
+ {u:'信州',f:'医',fixed:RQ6,sci:'医学科・看護・検査技術は専門2科目（物理・化学・生物）。理学療法・作業療法は理科基礎1科目でも可',soc:SO_1},
+ {u:'信州',f:'サステナ',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'}
 ];
 const REQK='kyotsu-req-v1';
+const RQN={JA:'国語',IA:'数学ⅠA',IIBC:'数学ⅡBC',JO:'情報Ⅰ'};
+function reqNames(fx){const o=[];if(fx.includes('JA'))o.push('国語');const r=fx.includes('ER'),l=fx.includes('EL');if(r&&l)o.push('英語（リーディングとリスニング）');else if(r)o.push('英語リーディング');else if(l)o.push('英語リスニング');['IA','IIBC','JO'].forEach(k=>{if(fx.includes(k))o.push(RQN[k]);});return o.join('・');}
 function wishReq(w){return (w&&w.t==='p')?(REQ.find(r=>r.u===w.u&&r.f===w.f)||null):null;}
 function reqText(w){
  const r=wishReq(w);
  if(!r)return w?`第1志望（${esc(wishLabel(w))}）の必要科目は、まだ自動入力に対応していません（確認できていません）。受ける科目を自分で選んでください。`:'';
- return `第1志望（${esc(w.u)}　${esc(w.f)}）の共通テストは、国語・英語（リーディングとリスニング）・数学ⅠA・数学ⅡBC・情報Ⅰが必要です。これらを自動で選びました。<b>理科を${r.sci}科目、地歴公民を${r.soc}科目</b>、受けるものを選んでください。${esc(r.note)}<br><span class="muted" style="font-size:12px">2027年度入試情報（Benesse マナビジョン）で確認しました。出願前に、必ず大学の募集要項で確認してください。</span>`;
+ return `第1志望（${esc(w.u)}　${esc(w.f)}）の共通テストでは、${esc(reqNames(r.fixed))}が必要です。これらを自動で選びました。<br><b>理科：${esc(r.sci)}　地歴公民：${esc(r.soc)}</b>${r.note?'<br>'+esc(r.note):''}<br><span class="muted" style="font-size:12px">${esc(r.src||REQ_SRC)}。学科・日程で違うことがあるので、出願前に必ず大学の募集要項で確認してください。</span>`;
 }
 function reqApply(force){
  const w=wish[0],r=wishReq(w);if(!r)return false;
@@ -2210,7 +2307,7 @@ function reqApply(force){
  if(ch){prefs.subj=ORDER.filter(k=>prefs.subj.includes(k));prefSave();}
  return ch;
 }
-function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('第1志望の必要科目（国語・英語・数学・情報）を、受ける科目に追加しました');}}catch(e){}}
+function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('第1志望の必要科目を、受ける科目に追加しました');}}catch(e){}}
 
 const nz=t=>String(t||'').normalize('NFKC').toLowerCase();
 let wq={k:'p',q:'',d:'',r:''},WIDX=null;
