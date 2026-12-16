@@ -641,6 +641,8 @@ function removeSession(id){
  sessions=sessions.filter(x=>x.id!==id);lsSave();
  if(dbCol){try{window.__db.doc(dbPath+'/'+id).delete().catch(()=>{});}catch(e){}}
 }
+const STANDALONE=(typeof claude==='undefined'||!claude.use);
+const NEUTRAL='<div class="wst"><b>この端末に保存されます</b><br>記録・志望校・設定は、いま使っているブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると見えなくなります。「資料」の「バックアップ」で、ときどき「コピー」して取っておいてください。</div>';
 let authState='checking';
 const storeReady=(async()=>{
  try{
@@ -2053,10 +2055,11 @@ document.addEventListener('change',e=>{
 /* ---------- アカウント表示・科目の選択 ---------- */
 function renderAcct(){
  const b=document.getElementById('acctbtn');
- if(b){b.className=acct.state==='in'?'':'out';b.textContent=acct.state==='in'?('👤 '+(acct.name||'ログイン中')):(acct.state==='out'?'未ログイン':'…');}
+ if(b){b.className=acct.state==='in'?'':'out';b.textContent=acct.state==='in'?('👤 '+(acct.name||'ログイン中')):(acct.state==='out'?(STANDALONE?'💾 この端末':'未ログイン'):'…');if(STANDALONE&&acct.state==='out')b.className='';}
  const c=document.getElementById('acctcard');if(!c)return;
- let h='<h2>アカウント</h2>';
+ let h='<h2>'+(STANDALONE?'保存先':'アカウント')+'</h2>';
  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中${acct.name?'：'+esc(acct.name):''}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。別の端末でも同じ内容が見られます。ほかの人の記録とは分かれていて、見えません。</div><p class="muted" style="font-size:12px">別のアカウントでログインすると、この端末の表示はそのアカウントのものに切り替わります（前のアカウントの記録は混ざりません）。</p>`;
+ else if(acct.state==='out'&&STANDALONE)h+=NEUTRAL;
  else if(acct.state==='out')h+=`<div class="wst" style="border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))"><b>ログインしていません</b><br>記録はこの端末のブラウザにだけ保存されます。Claude にログインして開くと、アカウントに保存されます。${acct.prevOwner?'<br><b>この端末には、以前ログインしたアカウントの記録が残っています。</b>ほかの人と端末を共有している場合は、下のボタンで消してください。':''}</div>`;
  else h+='<p class="muted">確認しています…</p>';
  h+=`<label style="margin-top:10px">メールアドレス<input type="email" id="emailin" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow"><span class="muted" id="emailmsg" style="font-size:12px">${prof.email?'登録済みです':'未登録'}。このアプリはメールを送りません。${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。':'この端末にだけ保存します。'}</span><button class="sec sm" type="button" data-set="email">保存</button></div>`;
@@ -2127,7 +2130,7 @@ function drawSetup(){
   body=`<h1>② 共通テストで受ける科目</h1><p class="onbp">共通テストで受ける科目を、すべて選んでください。物理・地学・地理・歴史・倫理・外国語（英語以外）も選べます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p><p class="muted" style="font-size:12px">地歴公民・理科は、受ける科目すべてを選んでかまいません。あとから「設定」で変えられます。</p>${subjChips()}`;
   nextOk=Array.isArray(prefs.subj)?prefs.subj.length>0:true;
  }else{
-  body=`<h1>③ メールアドレス</h1><p class="onbp">メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:10px;margin-top:6px"><div class="muted bad" id="sumsg" style="min-height:20px;margin-top:4px"></div>`;
+  body=`<h1>③ メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:10px;margin-top:6px"><div class="muted bad" id="sumsg" style="min-height:20px;margin-top:4px"></div>`;
   nextLab='保存して、操作のデモを見る';skip='<button class="sec" type="button" data-su="noemail">入力しない</button>';
  }
  ov.innerHTML=`${bar}${body}<div class="sfoot"><span>${setupPage?'<button class="sec" type="button" data-su="back">戻る</button>':(setupRedo?'<button class="sec" type="button" data-su="cancel">やめる</button>':'')}</span><span style="display:flex;gap:8px">${skip}<button class="pri" type="button" data-su="${setupPage===2?'fin':'next'}"${nextOk?'':' disabled'}>${nextLab}</button></span></div>`;
@@ -2160,6 +2163,7 @@ function drawOnb(){
  if(onbPage===0){
   const login=authState==='in'
    ?`<div class="wst"><b>ログイン済み</b><br>記録はあなたのアカウントに保存されます。別の端末で開いても同じ記録が見られます（ほかの人には見えません）。</div>`
+   :STANDALONE?NEUTRAL
    :`<div class="wst" style="border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))"><b>ログインしていません</b><br>このままだと、記録はこの端末のブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると、記録は見えなくなります。Claude にログインした状態でこのページを開くと、アカウントに保存されて端末をまたいで使えます。</div>`;
   body=`<h2 style="margin:0 0 6px">はじめに</h2><p class="onbp">共通テストの過去問を解いたあとに、点数・時間・ミスの原因を記録して、弱点を見つけるためのページです。</p>${login}<p class="muted" style="font-size:12px">この画面は、右上の「？」からいつでも開き直せます。</p>`;
  }else if(onbPage===1){
