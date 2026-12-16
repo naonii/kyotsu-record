@@ -17,102 +17,102 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-ap
 <body>
 <style>
 header{padding:12px 16px 2px;max-width:760px;margin:0 auto}
-h1{font-size:17px;margin:0}
-.sub{color:var(--sub);font-size:12.5px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.tabs button{border:0;background:transparent;color:var(--sub);padding:5px 0 4px;border-radius:10px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px}
+h1{font-size:18px;margin:0}
+.sub{color:var(--sub);font-size:13px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tabs button{border:0;background:transparent;color:var(--sub);padding:4px 0 4px;border-radius:12px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px}
 .tabs button .ic{font-size:20px;line-height:1.1}
 .tabs button[aria-selected=true]{background:var(--soft);color:var(--acc);font-weight:700}
-main{max-width:760px;margin:0 auto;padding:10px 12px calc(150px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:0 auto;padding:8px 16px calc(152px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.card h2{font-size:15.5px;margin:0 0 8px}
-.card h3{font-size:14px;margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 8px}
+.card h3{font-size:15px;margin:12px 0 8px}
 label{display:block;font-size:12px;color:var(--sub)}
-input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-top:2px}
-input[type=checkbox]{width:24px;height:24px;margin:0 10px 0 0;flex:0 0 auto;accent-color:var(--acc)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 8px;margin-top:2px}
+input[type=checkbox]{width:24px;height:24px;margin:0 8px 0 0;flex:0 0 auto;accent-color:var(--acc)}
 input:disabled,select:disabled{opacity:.5}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.chk{display:flex;align-items:center;font-size:14px;color:var(--ink);margin-top:0;padding:9px 0;min-height:44px}
-button.pri{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600}
-button.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chk{display:flex;align-items:center;font-size:15px;color:var(--ink);margin-top:0;padding:8px 0;min-height:44px}
+button.pri{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:8px 16px;font-size:15px;font-weight:600}
+button.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
 button.danger{color:var(--bad)}
-.rvc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 4px;font-size:13px}.rvc input{width:22px;height:22px}
-.muted{color:var(--sub);font-size:12.5px}.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
-.bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:8px 14px;display:flex;align-items:center;gap:12px;justify-content:space-between;z-index:6}
+.rvc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 4px;font-size:13px}.rvc input{width:22px;height:22px}
+.muted{color:var(--sub);font-size:13px}.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08);padding:8px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between;z-index:6}
 .bar .sc{font-size:20px;font-weight:700}.bar .sd{font-size:12px;color:var(--sub)}
-.row{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.row{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
 .row.off{opacity:.55}
-.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .rh b{font-size:15px}.pts{font-size:12px;color:var(--sub)}
-.loss{font-size:12.5px;margin:6px 0;min-height:18px}
-.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--sub);border:1px solid var(--line);margin-right:4px}
-.hb{display:grid;gap:3px;margin:5px 0}
+.loss{font-size:13px;margin:8px 0;min-height:18px}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:12px;background:var(--soft);color:var(--sub);border:1px solid var(--line);margin-right:4px}
+.hb{display:grid;gap:3px;margin:4px 0}
 .hb .t{display:flex;justify-content:space-between;font-size:13px}
-.hb .b{height:9px;background:var(--soft);border-radius:5px;overflow:hidden}
-.hb .b i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.hb .b{height:9px;background:var(--soft);border-radius:4px;overflow:hidden}
+.hb .b i{display:block;height:100%;background:var(--acc);border-radius:4px}
 .hb .b i.c2{background:var(--acc2)}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
 th{color:var(--sub);font-weight:600;font-size:12px}
 .sx{overflow-x:auto}
 svg{width:100%;height:auto;display:block}
-svg .grid{stroke:var(--line);stroke-width:1}svg .ax{fill:var(--sub);font-size:10px}svg .val{font-size:10px;font-weight:600}
+svg .grid{stroke:var(--line);stroke-width:1}svg .ax{fill:var(--sub);font-size:12px}svg .val{font-size:12px;font-weight:600}
 .leg span{font-size:12px;margin-right:12px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .fl>span{display:block;font-size:12px;color:var(--sub)}
-.pk{display:block;width:100%;text-align:center;font:inherit;font-size:17px;font-weight:600;padding:8px 4px;margin-top:2px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pk{display:block;width:100%;text-align:center;font:inherit;font-size:18px;font-weight:600;padding:8px 4px;margin-top:2px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .pk.empty{color:var(--sub);font-weight:400}.pk:disabled{opacity:.5}
 #scanov,#entov,#wishov,#onbov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;display:flex;align-items:flex-end}#scanov[hidden],#entov[hidden],#wishov[hidden],#onbov[hidden]{display:none}
-.wi{border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;margin:8px 0}.wib{margin:2px 0 4px;line-height:1.6}
-.tourblk{position:fixed;inset:0;z-index:40;background:transparent}.tspot{position:fixed;z-index:41;pointer-events:none;border:3px solid #ffd54a;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);transition:all .45s ease}.tfin{position:fixed;z-index:43;pointer-events:none;font-size:34px;line-height:1;transition:left .6s ease,top .6s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.tfin.tap{animation:ttap .45s ease}@keyframes ttap{50%{transform:scale(.72) translateY(6px)}}.tcap{position:fixed;left:10px;right:10px;z-index:44;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.45)}.tcap .tn{font-size:12px;color:var(--sub)}.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}.onbp{margin:6px 0;line-height:1.6}.onbs{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.onbs .stp{flex:none}#helpbtn{position:absolute;right:12px;top:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:700}header{position:relative}.wst{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok);color:var(--ink);border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px;line-height:1.5}.wres.on{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}.wres{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px;margin:6px 0;font:inherit}.wres b{display:block;font-size:14px}.wres span{font-size:12px}
-.egrp{display:inline-flex;flex-direction:column;align-items:center;margin:6px 8px 2px 0}.egrp .el{font-size:11px;color:var(--sub);margin-bottom:2px}.egrp .ei{display:flex;gap:3px}
-.ein.act{outline:3px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 18%,var(--bg))}.kpad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.35);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:760px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.kpad button{font:inherit;font-size:20px;font-weight:700;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0}.kpad button:active{background:var(--soft)}.kpad .kw2{grid-column:span 2}.kpad .kb{font-size:15px;color:var(--warn)}.kpad .kg{background:var(--acc);color:#fff;border-color:var(--acc);font-size:16px}.ein{width:34px;height:40px;text-align:center;font-size:18px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);color:var(--ink)}
+.wi{border:1px solid #e2e8f0;border-radius:12px;padding:8px 8px;margin:8px 0}.wib{margin:2px 0 4px;line-height:1.6}
+.tourblk{position:fixed;inset:0;z-index:40;background:transparent}.tspot{position:fixed;z-index:41;pointer-events:none;border:3px solid #ffd54a;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);transition:all .45s ease}.tfin{position:fixed;z-index:43;pointer-events:none;font-size:34px;line-height:1;transition:left .6s ease,top .6s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.tfin.tap{animation:ttap .45s ease}@keyframes ttap{50%{transform:scale(.72) translateY(6px)}}.tcap{position:fixed;left:10px;right:10px;z-index:44;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45)}.tcap .tn{font-size:12px;color:var(--sub)}.dots{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}.onbp{margin:8px 0;line-height:1.6}.onbs{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.onbs .stp{flex:none}#helpbtn{position:absolute;right:12px;top:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:700}header{position:relative}.wst{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok);color:var(--ink);border-radius:8px;padding:8px 8px;margin:8px 0;font-size:13px;line-height:1.5}.wres.on{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}.wres{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 8px;margin:8px 0;font:inherit}.wres b{display:block;font-size:15px}.wres span{font-size:12px}
+.egrp{display:inline-flex;flex-direction:column;align-items:center;margin:8px 8px 2px 0}.egrp .el{font-size:12px;color:var(--sub);margin-bottom:2px}.egrp .ei{display:flex;gap:3px}
+.ein.act{outline:3px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 18%,var(--bg))}.kpad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.35);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:760px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.kpad button{font:inherit;font-size:20px;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0}.kpad button:active{background:var(--soft)}.kpad .kw2{grid-column:span 2}.kpad .kb{font-size:15px;color:var(--warn)}.kpad .kg{background:var(--acc);color:#fff;border-color:var(--acc);font-size:16px}.ein{width:34px;height:40px;text-align:center;font-size:18px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);color:var(--ink)}
 .scbox{color:var(--ink)}
-.scbox{background:var(--card,#fff);width:100%;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px 28px}
+.scbox{background:var(--card,#fff);width:100%;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px 24px}
 .scrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}.fileb{display:block;text-align:center;border:2px dashed #94a3b8;border-radius:12px;padding:16px;margin:8px 0;font-weight:700}
-.scq{border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;margin:8px 0}.scit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #f1f5f9}
+.scq{border:1px solid #e2e8f0;border-radius:12px;padding:8px 8px;margin:8px 0}.scit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #f1f5f9}
 .scit .mk{font-weight:800;width:18px}.scit.ok .mk{color:#16a34a}.scit.ng .mk{color:#dc2626}.scit .kn{min-width:64px;font-weight:700}
-.scit label{display:flex;align-items:center;gap:4px;font-size:12px;margin:0}.scit input{width:92px;font-size:16px;padding:6px}.bad{color:#dc2626}
+.scit label{display:flex;align-items:center;gap:4px;font-size:12px;margin:0}.scit input{width:92px;font-size:16px;padding:8px}.bad{color:#dc2626}
 #pkov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}#pkov[hidden]{display:none}
-.pksheet{background:var(--card);width:100%;max-width:760px;margin:0 auto;border-radius:16px 16px 0 0;padding:12px 14px 24px}
+.pksheet{background:var(--card);width:100%;max-width:760px;margin:0 auto;border-radius:16px 16px 0 0;padding:12px 16px 24px}
 .pkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.pkh b{font-size:13px;text-align:center;flex:1}
 .pkw{position:relative;height:200px;margin:8px 0 0}
 .pksc{height:200px;overflow-y:auto;scroll-snap-type:y mandatory;padding:80px 0;text-align:center;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}.pksc::-webkit-scrollbar{display:none}
-.pki{height:40px;line-height:40px;scroll-snap-align:center;font-size:19px;color:var(--sub)}.pki.sel{color:var(--ink);font-weight:700;font-size:22px}
+.pki{height:40px;line-height:40px;scroll-snap-align:center;font-size:18px;color:var(--sub)}.pki.sel{color:var(--ink);font-weight:700;font-size:22px}
 .pkband{position:absolute;left:0;right:0;top:80px;height:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(127,127,127,.12);pointer-events:none}
-.pk.sm{display:inline-block;width:auto;font-size:13px;padding:4px 10px;min-height:32px;margin:0 0 0 6px}
-.sec.sm{padding:4px 10px;font-size:12px;margin-left:6px}
+.pk.sm{display:inline-block;width:auto;font-size:13px;padding:4px 8px;min-height:32px;margin:0 0 0 8px}
+.sec.sm{padding:4px 8px;font-size:12px;margin-left:8px}
 .rh{flex-wrap:wrap}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:13px;z-index:9}
-details summary{cursor:pointer;color:var(--acc);font-size:13px;margin-top:6px}
+details summary{cursor:pointer;color:var(--acc);font-size:13px;margin-top:8px}
 a{color:var(--acc)}
 ul.n{margin:4px 0;padding-left:20px}
 .stp{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-right:8px;vertical-align:1px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
-.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font-size:15px;font-weight:600;min-height:46px;border-left:5px solid var(--c)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 4px;font-size:15px;font-weight:600;min-height:44px;border-left:5px solid var(--c)}
 .chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .chip:disabled{opacity:.45}
-.chips.wrap{display:flex;flex-wrap:wrap;gap:6px}
-.chips.wrap .chip{border-left-width:1.5px;padding:7px 12px;min-height:38px;font-size:13px;font-weight:600;border-radius:20px}
+.chips.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.chips.wrap .chip{border-left-width:1.5px;padding:8px 12px;min-height:40px;font-size:13px;font-weight:600;border-radius:20px}
 .chips.wrap .chip.on{background:var(--acc);border-color:var(--acc)}
-.cc{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:7px 11px;font-size:13px;min-height:36px}
+.cc{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;min-height:40px}
 .cc.on{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
 .cc:disabled{opacity:.45}
-.row{border-left:5px solid var(--c,var(--line));background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.row{border-left:3px solid var(--c,var(--line));background:var(--card)}
 .rt{display:flex;flex-direction:column;min-width:0;flex:1}.rt b{font-size:16px}.rt .hint{font-size:12px;color:var(--sub)}
-.sc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.sc2.one{grid-template-columns:1fr 1fr}
-.pk.big{font-size:22px;min-height:52px;border-width:1.5px}
-.causew{margin-top:8px;padding:8px;border-radius:10px;background:var(--soft)}
+.sc2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.sc2.one{grid-template-columns:1fr 1fr}
+.pk.big{font-size:22px;min-height:48px;border-width:1.5px}
+.causew{margin-top:8px;padding:8px;border-radius:12px;background:var(--soft)}
 .causew .lab{font-size:12px;color:var(--sub);display:block;margin-bottom:4px}
 details.more{margin-top:8px}details.more summary{margin-top:0;font-size:13px}
-.hero{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700;background:var(--soft)}
-.tile{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
-.tile .k{font-size:11.5px;color:var(--sub)}.tile .v{font-size:19px;font-weight:700;line-height:1.3}.tile .d{font-size:12px;color:var(--sub)}
+.hero{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:13px;font-weight:700;background:var(--soft)}
+.tile{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}
+.tile .k{font-size:12px;color:var(--sub)}.tile .v{font-size:18px;font-weight:700;line-height:1.3}.tile .d{font-size:12px;color:var(--sub)}
 .hc{border-left:6px solid var(--c)}
 </style>
 
-<div class="appbar"><div class="ab-in"><span class="ab-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="ab-name">共テ過去問記録</b><button id="acctbtn" type="button" data-go="set" aria-label="アカウント">…</button><button id="setbtn" type="button" data-go="set" aria-label="設定">⚙</button><button id="helpbtn" type="button" data-act="guide" aria-label="使い方">？</button></div></div>
+<div class="appbar"><div class="ab-in"><span class="ab-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="ab-name">共テ過去問記録</b><button id="acctbtn" type="button" data-go="set" aria-label="アカウント">…</button><button id="setbtn" type="button" data-go="set" aria-label="設定"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><button id="helpbtn" type="button" data-act="guide" aria-label="使い方">？</button></div></div>
 <div class="ltitle"><h1 id="vt">記録</h1><div class="sub" id="cd" hidden></div><div class="sub">保存先：<span id="store">このブラウザ</span></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" data-tab="rec" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>記録</button>
@@ -128,98 +128,98 @@ html,body{overscroll-behavior-y:none;-webkit-touch-callout:none}
 body{-webkit-user-select:none;user-select:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
 .appbar{position:sticky;top:0;z-index:8;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.ab-in{max-width:760px;margin:0 auto;height:48px;padding:0 14px;display:flex;align-items:center;gap:10px}
-.ab-logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#7c3aed));display:grid;place-items:center;flex:none}
+.ab-in{max-width:760px;margin:0 auto;height:48px;padding:0 16px;display:flex;align-items:center;gap:8px}
+.ab-logo{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;flex:none}
 .ab-name{font-size:15px;flex:1;letter-spacing:.01em}
 #helpbtn{position:static;width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--acc);font-size:15px;font-weight:800}
-.ltitle{max-width:760px;margin:0 auto;padding:10px 16px 4px}
+.ltitle{max-width:760px;margin:0 auto;padding:8px 16px 4px}
 .ltitle h1{font-size:30px;font-weight:800;letter-spacing:.01em;line-height:1.2;margin:0 0 2px}
-#cd{display:inline-block;background:color-mix(in srgb,var(--acc2) 15%,var(--card));border:1px solid color-mix(in srgb,var(--acc2) 35%,var(--line));padding:3px 11px;border-radius:14px;margin:2px 0 3px;font-size:12.5px;font-weight:700;color:var(--acc2)}
-.tabs{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);gap:0;padding-top:6px}
-.tabs button{background:transparent!important;border-radius:0;min-height:52px;gap:2px;font-size:10.5px;font-weight:600;position:relative;transition:color .15s}
-.tabs button .ic{display:grid;place-items:center;width:44px;height:28px;border-radius:14px;transition:background .2s}
+#cd{display:inline-block;background:color-mix(in srgb,var(--acc2) 15%,var(--card));border:1px solid color-mix(in srgb,var(--acc2) 35%,var(--line));padding:3px 12px;border-radius:12px;margin:2px 0 3px;font-size:13px;font-weight:700;color:var(--acc2)}
+.tabs{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);gap:0;padding-top:8px}
+.tabs button{background:transparent!important;border-radius:0;min-height:48px;gap:2px;font-size:12px;font-weight:600;position:relative;transition:color .15s}
+.tabs button .ic{display:grid;place-items:center;width:44px;height:28px;border-radius:12px;transition:background .2s}
 .tabs button .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-selected=true]{color:var(--acc);font-weight:800}
 .tabs button[aria-selected=true] .ic{background:color-mix(in srgb,var(--acc) 16%,transparent)}
 .tabs button[aria-selected=true] .ic svg{stroke-width:2.3}
-.card{border-radius:18px;border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05)}
+.card{border-radius:12px;border-color:var(--line);box-shadow:none}
 @media (prefers-color-scheme:dark){.card{border-color:var(--line);box-shadow:none}}
 .card h2{font-size:16px;font-weight:800}
 button.pri,button.sec,.chip,.cc,.pk,.tabs button,.wres,.kpad button{transition:transform .08s,background .15s}
 button.pri:active,button.sec:active,.chip:active,.cc:active,.pk:active,.wres:active,.tabs button:active{transform:scale(.96)}
-button.pri{border-radius:12px;box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 35%,transparent)}
+button.pri{border-radius:12px;box-shadow:none}
 button.sec.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
 @keyframes vin{from{opacity:0}to{opacity:1}}
 .vin{animation:vin .22s ease}
 @keyframes sheetup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .ov-in{animation:fadein .2s ease}.ov-in>.scbox,.ov-in>.pksheet{animation:sheetup .3s cubic-bezier(.2,.8,.2,1)}
-.scbox::before,.pksheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:-4px auto 10px}
-.nodata{text-align:center;padding:26px 16px}.nodata svg{width:46px;height:46px;stroke:var(--sub);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 6px}
+.scbox::before,.pksheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--line);margin:-4px auto 8px}
+.nodata{text-align:center;padding:26px 16px}.nodata svg{width:46px;height:46px;stroke:var(--sub);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px}
 .nodata b{display:block;font-size:16px;margin-bottom:4px}.nodata p{margin:0 0 12px}
 
 #wishov .scbox{position:relative;display:flex;flex-direction:column;overflow:hidden;max-height:none}
 .wscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.wtoast{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#15803d;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;z-index:5;max-width:92%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.wtoast{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#15803d;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;z-index:5;max-width:92%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .wtoast.bad{background:#b45309}
-.wstrip{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));border-radius:10px;padding:6px 10px;margin:6px 0;max-height:112px;overflow-y:auto}
-.wstrip .wsr{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:13px}
+.wstrip{border:1px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));border-radius:12px;padding:8px 8px;margin:8px 0;max-height:112px;overflow-y:auto}
+.wstrip .wsr{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
 .wstrip .wsr span{flex:1;min-width:0;overflow-wrap:anywhere}
-.wstrip .wsr button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 9px;font-size:12px}
+.wstrip .wsr button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:12px}
 .wres.on{border-width:2px}
 .wres.dup{opacity:.55}
 @keyframes wflash{0%{background:color-mix(in srgb,var(--ok) 45%,var(--bg))}100%{}}
 .wres.flash{animation:wflash .8s ease}
 
-#acctbtn{border:0;background:var(--acc);color:#fff;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:700;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;margin-right:6px}
+#acctbtn{border:0;background:var(--acc);color:#fff;border-radius:16px;padding:4px 12px;font-size:12px;font-weight:700;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;margin-right:8px}
 #acctbtn.out{background:#fbbf24;color:#422006}
-.sjchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sjchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip.sj.off{opacity:.55}
 .sgh{font-size:12px;font-weight:700;color:var(--sub);margin:8px 0 2px}
 
 :root{--c-set:#64748b}
-#setbtn{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--acc);font-size:16px;margin-right:6px;line-height:1;padding:0}
+#setbtn{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--acc);font-size:16px;margin-right:8px;line-height:1;padding:0}
 details.fold{padding:0}
-details.fold>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.fold>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:'＋';color:var(--sub);font-weight:400}
 details.fold[open]>summary::after{content:'－'}
-details.fold>div{padding:0 14px 14px}
-.refgh{font-size:13px;font-weight:700;color:var(--sub);margin:14px 2px 6px;letter-spacing:.04em}
-#setupov{position:fixed;inset:0;height:100dvh;z-index:24;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 14px) 16px 28px}
+details.fold>div{padding:0 16px 16px}
+.refgh{font-size:13px;font-weight:700;color:var(--sub);margin:16px 2px 8px;letter-spacing:.04em}
+#setupov{position:fixed;inset:0;height:100dvh;z-index:24;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 16px) 16px 24px}
 #setupov[hidden]{display:none}
-#setupov .sbar{display:flex;gap:6px;margin:0 0 14px}#setupov .sbar i{flex:1;height:5px;border-radius:3px;background:var(--line)}#setupov .sbar i.on{background:var(--acc)}
-#setupov h1{font-size:22px;margin:0 0 6px}
+#setupov .sbar{display:flex;gap:8px;margin:0 0 16px}#setupov .sbar i{flex:1;height:5px;border-radius:3px;background:var(--line)}#setupov .sbar i.on{background:var(--acc)}
+#setupov h1{font-size:22px;margin:0 0 8px}
 #setupov .sfoot{position:sticky;bottom:0;background:var(--bg);padding:12px 0 4px;display:flex;gap:8px;justify-content:space-between}
-.gapb{height:12px;border-radius:6px;background:var(--line);position:relative;margin:4px 0 2px}.gapb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.gapb u{position:absolute;top:-3px;bottom:-3px;width:3px;background:#dc2626;text-decoration:none}
+.gapb{height:12px;border-radius:8px;background:var(--line);position:relative;margin:4px 0 2px}.gapb i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}.gapb u{position:absolute;top:-3px;bottom:-3px;width:3px;background:#dc2626;text-decoration:none}
 </style>
 
 <style>
 /* ---- color + compact pass ---- */
 :root{--tab:#3b82f6;--c-rec:#3b82f6;--c-hist:#8b5cf6;--c-ana:#10b981;--c-goal:#f59e0b;--c-ref:#14b8a6}
-body{background:linear-gradient(180deg,color-mix(in srgb,var(--tab) 13%,var(--bg)) 0,var(--bg) 280px) no-repeat,var(--bg);background-attachment:scroll}
-.appbar{background:linear-gradient(90deg,color-mix(in srgb,var(--tab) 20%,var(--bg)),color-mix(in srgb,var(--tab) 6%,var(--bg)));}
-.ab-logo{background:linear-gradient(145deg,var(--tab),color-mix(in srgb,var(--tab) 50%,#7c3aed))}
+body{background:var(--bg)}
+.appbar{background:color-mix(in srgb,var(--tab) 10%,var(--bg))}
+.ab-logo{background:var(--tab)}
 .ltitle{padding:8px 16px 2px}
-.ltitle h1{font-size:25px;color:var(--ink);display:flex;align-items:center;gap:9px}
-.ltitle h1::before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--tab),color-mix(in srgb,var(--tab) 45%,#ec4899))}
+.ltitle h1{font-size:24px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.ltitle h1::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--tab)}
 .tabs button[data-tab=rec][aria-selected=true]{color:var(--c-rec)}.tabs button[data-tab=hist][aria-selected=true]{color:var(--c-hist)}.tabs button[data-tab=ana][aria-selected=true]{color:var(--c-ana)}.tabs button[data-tab=goal][aria-selected=true]{color:var(--c-goal)}.tabs button[data-tab=ref][aria-selected=true]{color:var(--c-ref)}
 .tabs button[aria-selected=true] .ic{background:color-mix(in srgb,currentColor 17%,transparent)}
 .tabs button[data-tab=rec] .ic svg{stroke:var(--c-rec)}.tabs button[data-tab=hist] .ic svg{stroke:var(--c-hist)}.tabs button[data-tab=ana] .ic svg{stroke:var(--c-ana)}.tabs button[data-tab=goal] .ic svg{stroke:var(--c-goal)}.tabs button[data-tab=ref] .ic svg{stroke:var(--c-ref)}
 .tabs button:not([aria-selected=true]) .ic svg{opacity:.62}
-.card{padding:12px 13px;margin-bottom:10px}
-.card h2{display:flex;align-items:center;gap:7px;font-size:15.5px}
+.card{padding:12px 12px;margin-bottom:8px}
+.card h2{display:flex;align-items:center;gap:8px;font-size:15px}
 .card h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--tab);flex:none}
 .card h2:has(.stp)::before{display:none}
-.stp{background:linear-gradient(145deg,var(--tab),color-mix(in srgb,var(--tab) 55%,#7c3aed))}
-button.pri{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 62%,#7c3aed))}
-.hc{border-left:5px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,var(--card)),var(--card) 55%)}
+.stp{background:var(--tab)}
+button.pri{background:var(--acc)}
+.hc{border-left:3px solid var(--c);background:var(--card)}
 .chip.on{background:color-mix(in srgb,var(--c,var(--acc)) 22%,var(--bg))}
-.hb .b i{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#8b5cf6))}.hb .b i.c2{background:linear-gradient(90deg,var(--acc2),color-mix(in srgb,var(--acc2) 55%,#ec4899))}
+.hb .b i{background:var(--acc)}.hb .b i.c2{background:var(--acc2)}
 .badge{background:color-mix(in srgb,var(--acc) 10%,var(--soft))}
-main{padding-top:6px}
-.chip{min-height:42px;font-size:14.5px}
-.row{padding:9px}
+main{padding-top:8px}
+.chip{min-height:44px;font-size:15px}
+.row{padding:8px}
 </style>
 <style>
 /* ---- 操作の心地よさ ---- */
@@ -228,12 +228,12 @@ button,select,input,summary,[data-act],[data-chip]{touch-action:manipulation}
 button{transition:transform .1s ease,background-color .18s,box-shadow .18s,opacity .18s,border-color .18s}
 button:active:not(:disabled),summary:active{transform:scale(.965)}
 button:disabled{opacity:.5}
-button.sec{min-height:40px;padding:8px 14px;border-radius:10px}
-button.sec.sm{min-height:34px;padding:5px 11px}
-button.pri{min-height:46px}
-button.pri:active:not(:disabled){box-shadow:0 1px 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+button.sec{min-height:40px;padding:8px 16px;border-radius:12px}
+button.sec.sm{min-height:34px;padding:4px 12px}
+button.pri{min-height:44px}
+button.pri:active:not(:disabled){box-shadow:none}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 70%,#fff);outline-offset:2px;border-radius:8px}
-details.fold>summary{min-height:50px;transition:background-color .15s}
+details.fold>summary{min-height:48px;transition:background-color .15s}
 details.fold>summary:active{background:var(--soft)}
 details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 .card{transition:box-shadow .2s}
@@ -248,6 +248,10 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entov,#scanov,#wishov,#setupov,details.fold[open]>*{animation:none!important}}
 </style>
 <style>.g2>*,.g3>*,.g4>*{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;text-align:left;height:40px}select{max-width:100%;box-sizing:border-box}</style>
+<style>.ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none}#setbtn .ico,#helpbtn .ico{margin:0;width:20px;height:20px;vertical-align:middle}#setbtn{display:grid;place-items:center}#acctbtn{display:inline-flex;align-items:center;gap:4px}#acctbtn .ico{width:14px;height:14px;margin:0}.tfin svg{display:block;opacity:.85}.card h2{margin:0 0 8px}.card h3{margin:16px 0 8px}</style>
+<style>@media (prefers-color-scheme:dark){button.pri,#acctbtn{color:#0b1220}.ab-logo svg{stroke:#0b1220}}</style>
+<style>#setupov .wlc{text-align:center;padding:24px 0 8px}#setupov .wlc-logo{width:72px;height:72px;border-radius:20px;background:var(--acc);display:grid;place-items:center;margin:0 auto 16px}#setupov .wlc h1{font-size:24px;margin:0 0 8px}#setupov .wlc-sub{font-size:15px;margin:0;color:var(--sub)}#setupov .wlc-f{margin-top:16px}#setupov .wlc-r{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}#setupov .wlc-i{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}#setupov .wlc-i svg{width:22px;height:22px;margin:0}#setupov .wlc-r b{font-size:15px}#setupov .wlc-r .muted{font-size:13px;margin-top:2px}</style>
+<style>.scrow>button,.scrow button.sm,#v-set button.sec,#v-set button.sm{white-space:nowrap;flex:none}.scrow>span:not(.muted){min-width:0}</style>
 <main>
 <section id="v-rec"><div id="form"></div></section>
 <section id="v-hist" hidden></section>
@@ -255,7 +259,17 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <section id="v-goal" hidden></section>
 <section id="v-ref" hidden>
 <div class="card"><h2>全科目の試験時間と配点（令和9年度）</h2>
-<p class="muted">出典：令和9年度 大学入学共通テスト実施要項（文部科学省）。本試験は2027年1月16日・17日。本試験の科目ごとの開始時刻は取得できず、確認できていません。</p>
+<p class="muted">出典：令和9年度 大学入学共通テスト実施要項（文部科学省）。本試験は2027年1月16日（土）・17日（日）、追試験は1月23日（土）・24日（日）です。</p>
+<table><tr><th>日</th><th>科目</th><th>時間</th></tr>
+<tr><td rowspan="4">第1日<br>1/16</td><td>地理歴史・公民</td><td>2科目 9:30〜11:40／1科目 10:40〜11:40</td></tr>
+<tr><td>国語</td><td>13:00〜14:30</td></tr>
+<tr><td>英語リーディング</td><td>15:20〜16:40</td></tr>
+<tr><td>英語リスニング</td><td>17:20〜18:20</td></tr>
+<tr><td rowspan="4">第2日<br>1/17</td><td>理科</td><td>2科目 9:30〜11:40／1科目 10:40〜11:40</td></tr>
+<tr><td>数学①</td><td>13:00〜14:10</td></tr>
+<tr><td>数学②</td><td>15:00〜16:10</td></tr>
+<tr><td>情報</td><td>17:00〜18:00</td></tr></table>
+<p class="muted">受験科目のルール：地理歴史・公民は最大2科目、理科は最大2科目まで。「公共，倫理」と「公共，政治・経済」の組み合わせはできません。「地理総合／歴史総合／公共」と「物理基礎／化学基礎／生物基礎／地学基礎」は、それぞれ3または4の範囲から2つを選んで解答します（各50点）。</p>
 <table><tr><th>科目</th><th>時間</th><th>配点</th></tr>
 <tr><td>国語</td><td>90分</td><td>200点</td></tr>
 <tr><td>英語リーディング</td><td>80分</td><td>100点</td></tr>
@@ -276,6 +290,8 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <h3>公共，政治・経済</h3><p class="muted">R8：12・13・19・19・18・19点（社会保障／現代社会の文化や宗教／国際関係／日本の経済政策／日本の人口減少／SDGsからみた地球規模の課題）。R7：12・13・18・19・19・19点（男女共同参画社会／公共空間の形成／地域社会の課題／国際社会／労働問題／企業の新規参入）。第1・2問が公共、第3問以降が政治・経済。</p>
 <h3>情報Ⅰ</h3><p class="muted">R8：第1問 小問集合 20／第2問 計30（A 情報通信ネットワークとデータの活用、B コミュニケーションと情報デザイン・ネットワークとデータの活用。A・Bの配点内訳は確認できず）／第3問 コンピュータとプログラミング 25／第4問 情報通信ネットワークとデータの活用 25。R7は第2問のAがネットワーク・データ、Bがプログラミングで、配点は同じ。</p>
 <p class="muted">R7・R8以外の年度の数学以外の大問構成は確認できていません（追試験は下の別表）。そのため、アプリでは「その他・過去年度」を選ぶと配点・大問数を自分で設定できます。</p></div>
+
+<div class="card" id="refnew"></div>
 
 <div class="card"><h2>試験構造（令和9年度＝2027年1月受験）</h2>
 <p class="muted">出典：令和9年度 大学入学共通テスト実施要項（文部科学省）。本試験 2027年1月16日・17日、数学は第2日。</p>
@@ -316,7 +332,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <p class="muted">R8の中間集計（ⅠA 50.58／ⅡBC 58.88）は最終値ではないため使っていません。追試験の平均点・得点分布は確認できていません。</p>
 <h3>R8 大問別の全国得点率（問題評価・分析委員会報告書の整理）</h3>
 <table><tr><th>ⅠA</th><th>1</th><th>2</th><th>3 図形の性質</th><th>4 確率</th></tr><tr><td></td><td>54%</td><td>57%</td><td>32%</td><td>37%</td></tr></table>
-<table style="margin-top:6px"><tr><th>ⅡBC</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td></td><td>56%</td><td>50%</td><td>62%</td><td>51%</td><td>45%</td><td>56%</td><td>57%</td></tr></table></div>
+<table style="margin-top:8px"><tr><th>ⅡBC</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td></td><td>56%</td><td>50%</td><td>62%</td><td>51%</td><td>45%</td><td>56%</td><td>57%</td></tr></table></div>
 
 <div class="card"><h2>旧課程（R3〜R6）本試験：数学以外の大問構成（配点）</h2>
 <p class="muted">出典：東進の年度別まとめ（二次情報）。各年度の配点を足すと満点になることを確認しています。英語Rと英語LのA・Bは大問の合計配点です。</p>
@@ -374,7 +390,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card"><h2>目標：「共通テスト数学 得点力の作り方」（手元の配布プリント）</h2>
 <p><b>得点力 ＝ 数学力 ＋ スコアメイキング</b>（時間管理、読み飛ばし、マークの仕方など、取れる点を本番で取り切る技術）</p>
 <h3>1. 時間管理は「最後の難問で崩れないため」の安全弁</h3>
-<p class="muted" style="margin:0 0 6px">大問の最後の小問は難問が多い（2026年ⅠA第1問の最後は正答率2.7%）。打ち切り時刻が来たら、その大問は終えて次へ。練習でも時計を本番と同じ時刻（数学①13:00、数学②15:00）に合わせてから始め、このタイムテーブルで解く。</p>
+<p class="muted" style="margin:0 0 8px">大問の最後の小問は難問が多い（2026年ⅠA第1問の最後は正答率2.7%）。打ち切り時刻が来たら、その大問は終えて次へ。練習でも時計を本番と同じ時刻（数学①13:00、数学②15:00）に合わせてから始め、このタイムテーブルで解く。</p>
 <div class="sx"><table><tr><th>数学① ⅠA 13:00〜14:10</th><th>配点</th><th>時間</th><th>打ち切り</th></tr>
 <tr><td>第1問</td><td>30</td><td>20分</td><td><b>13:20</b></td></tr><tr><td>第2問</td><td>30</td><td>20分</td><td><b>13:40</b></td></tr>
 <tr><td>第3問 図形の性質</td><td>20</td><td>15分</td><td><b>13:55</b></td></tr><tr><td>第4問 場合の数と確率</td><td>20</td><td>15分</td><td><b>14:10</b></td></tr></table></div>
@@ -422,10 +438,11 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
-<div id="pkov" hidden><div class="pksheet"><div class="pkh"><button class="sec" id="pkc" type="button">キャンセル</button><b id="pkt"></b><button class="pri" id="pkok" type="button" style="padding:7px 18px">決定</button></div><div class="pkw"><div class="pkband"></div><div id="pksc" class="pksc"></div></div></div></div>
+<div id="pkov" hidden><div class="pksheet"><div class="pkh"><button class="sec" id="pkc" type="button">キャンセル</button><b id="pkt"></b><button class="pri" id="pkok" type="button" style="padding:8px 16px">決定</button></div><div class="pkw"><div class="pkband"></div><div id="pksc" class="pksc"></div></div></div></div>
 
-<script src="schools.js"></script>
 <script>
+const ICO={"chart":"<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20V11M12 20V4M19 20v-6\"/></svg>","goal":"<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"currentColor\"/></svg>","gear": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>", "user": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c0-3.6 3-6 7-6s7 2.4 7 6\"/></svg>", "disk": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/></svg>", "cam": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l1.5-2h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/></svg>", "pen": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16v4z\"/><path d=\"M13.5 6.5l4 4\"/></svg>", "play": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5.5v13l10-6.5z\"/></svg>"};
+
 /* 軽い振動（対応端末のみ）。失敗しても何もしない */
 document.addEventListener('pointerdown',e=>{try{const b=e.target.closest&&e.target.closest('button:not(:disabled),[data-chip]');if(b&&navigator.vibrate&&e.pointerType==='touch')navigator.vibrate(5);}catch(_){}} ,{passive:true});
 
@@ -472,9 +489,9 @@ const hasCalc=c=>causeKeys(c).some(k=>k==='C'||k==='3');
 const CSUB=['','符号','約分','通分・有理化','写し間違い','展開・因数分解','その他'];
 const IAT=['数と式（集合と命題含む）','図形と計量','2次関数','データの分析','図形の性質','場合の数と確率'];
 const SETS=[
-{id:'R8H',name:'R8（2026）本試験',course:'new',avg:{GE:61.87,JH:62.29,WH:60.88,ET:64.24,PH:45.55,ES:44.29,IA:47.20,IIBC:54.52,JA:58.18,ER:62.81,EL:54.65,CH:56.86,BI:55.01,PE:63.59,JO:56.59},pre:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['実用的な文章',''],['古文',''],['漢文','']],ER:[['資料の読み取り','ショートメールのやり取り'],['資料の読み取り','ウェブサイトの読み取り'],['体験記・物語文','体験記の読み取り'],['コメント付きの文章','ニュースレターとコメントの読み取り'],['資料の読み取り','チラシ・フォーム・Eメールの読み取り'],['体験記・物語文','物語文の読み取り'],['論理的文章・記事','論理的文章の読み取り'],['複数の意見と資料','複数の意見と資料の読み取り']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],CH:[['物質の構造・状態',''],['物質の変化と平衡',''],['無機物質',''],['有機化合物・高分子化合物',''],['総合問題','身のまわりの化学物質']],BI:[[UNSET,'人類進化'],[UNSET,'真核生物の構造'],[UNSET,'ショウジョウバエの発生'],['生物の環境応答',''],['生態と環境','']],PE:[['公共','社会保障'],['公共','現代社会の文化や宗教'],['政治・経済','国際関係'],['政治・経済','日本の経済政策'],['政治・経済','日本の人口減少'],['政治・経済','SDGsからみた地球規模の課題']],JO:[['小問集合',''],[UNSET,'A 情報通信ネットワークとデータの活用／B コミュニケーションと情報デザイン、情報通信ネットワークとデータの活用'],['コンピュータとプログラミング',''],['情報通信ネットワークとデータの活用','']]},tags:{IA:IAT,IIBC:['図形と方程式','三角関数','微分・積分','数列','統計的な推測','ベクトル','平面上の曲線と複素数平面']}},
-{id:'R7H',name:'R7（2025）本試験',course:'new',avg:{GE:57.48,JH:56.99,WH:66.12,ET:59.74,PH:58.96,ES:41.64,IA:53.51,IIBC:51.56,JA:63.33,ER:57.69,EL:61.31,CH:45.34,BI:52.21,PE:62.66,JO:69.26},pre:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['実用的な文章',''],['古文',''],['漢文','']],ER:[['資料の読み取り','パンフレットの読み取り'],['資料の読み取り','ブログ記事の読み取り'],['体験記・物語文','物語文の読み取り'],['コメント付きの文章','エッセイとコメントの読み取り'],['資料の読み取り','Eメールのやり取り'],['体験記・物語文','物語文の読み取り'],['論理的文章・記事','記事の読み取り'],['複数の意見と資料','複数の意見と資料の読み取り']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],CH:[['物質の構造・状態',''],['物質の変化と平衡',''],['無機物質',''],['有機化合物・高分子化合物',''],['総合問題','新課程：物質の構成、化学反応とエネルギー、無機物質、有機化合物'],['総合問題','旧課程：物質の構成、化学反応とエネルギー、無機物質、有機化合物']],BI:[[UNSET,'味覚の多様性'],[UNSET,'アミノ酸の役割と代謝'],[UNSET,'種の多様性と植物の物質生産'],[UNSET,'両生類の胚発生'],[UNSET,'植物の環境応答']],PE:[['公共','男女共同参画社会'],['公共','公共空間の形成'],['政治・経済','地域社会の課題'],['政治・経済','国際社会'],['政治・経済','労働問題'],['政治・経済','企業の新規参入']],JO:[['小問集合',''],[UNSET,'A 情報通信ネットワークとデータの活用／B コンピュータとプログラミング'],['コンピュータとプログラミング',''],['情報通信ネットワークとデータの活用','']]},tags:{IA:IAT,IIBC:['三角関数','指数・対数関数','微分・積分','数列','統計的な推測','ベクトル','平面上の曲線と複素数平面']}},
-{id:'R8T',name:'R8（2026）追試験',course:'new',pre:{JA:[['評論（論理的な文章）','佐藤淳二「データ・リヴァイアサンの降臨」'],['小説（文学的な文章）','宇野千代「巷の雑音」'],['実用的な文章','朝食・仮眠と午前中の調子（グラフ・学校新聞）'],['古文','正徹『正徹物語』'],['漢文','『論語』蘇軾・王夫之の解釈']],ER:[['資料の読み取り','遠足の Tour 選び（時刻表）'],['資料の読み取り','レンタサイクル事業終了のお知らせ'],['体験記・物語文','短編小説「A New Fish Tale」'],['コメント付きの文章','音楽の良い影響のエッセイ草稿と教師のコメント'],['資料の読み取り','遺失物返還率のメール・ブログ・コメント'],['体験記・物語文','ヨガと自己改善の物語（発表用メモ）'],['論理的文章・記事','蚊の制御の記事とスライド草案'],['複数の意見と資料','オンライン投票の複数の意見と資料']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],IA:[[UNSET,'数と式（実数の整数部分・有理化）／図形と計量（余弦定理）'],[UNSET,'2次関数（最大・最小）／データの分析'],['図形の性質','重心・外心・垂心、円の弦の中点'],['場合の数と確率','確率と期待値（サイコロ）']],IIBC:[['いろいろな式','複素数と方程式'],['指数・対数関数','対数と不等式、領域'],['微分・積分','3次関数'],['数列','数学的帰納法'],['統計的な推測','正規分布・二項分布・仮説検定'],['ベクトル','平面ベクトル'],['平面上の曲線と複素数平面','極座標・極方程式']],CH:[['物質の構造・状態','構造・気体・溶液'],['物質の変化と平衡','反応速度・水のイオン積・溶解度積・熱化学'],['無機物質','気体の乾燥、14族、金属の反応、Mg・Ti'],['有機化合物・高分子化合物','アルケン、芳香族、生体関連物質'],['総合問題','身近な物質（金、金属イオンの分離、ヘリウム、ゴム）']],BI:[['生物の進化と系統','生物の分類と進化'],[UNSET,'植物による窒素の利用と窒素循環'],['生殖と発生','神経の発生'],['生物の環境応答','植物の光環境への応答'],['生態と環境','生物どうしの相互作用']],PE:[['公共','人権・自由の展開'],['公共','公正な社会の実現'],['政治・経済','公と私をめぐる諸問題'],['政治・経済','EU・ヨーロッパ情勢'],['政治・経済','国際政治・経済の課題'],['政治・経済','超高齢社会の日本の課題']],JO:[['小問集合','ビット数・ネットワーク・表計算など'],[UNSET,'A/B：SNSの注意点と個人情報、動画のデータ量・圧縮'],['コンピュータとプログラミング','クイズ大会の問題選択のアルゴリズム'],['情報通信ネットワークとデータの活用','花粉飛散数の統計']]}},{id:'R7T',name:'R7（2025）追試験',course:'new',pre:{JA:[['評論（論理的な文章）','田中大介「待ち合わせの変容」'],['小説（文学的な文章）','野々井透「棕櫚を燃やす」'],['実用的な文章','本を読むときのデジタル機器の利用（資料）'],['古文','『とりかへばや物語』'],['漢文','『淮南子』段干木と魏の文侯']],ER:[['資料の読み取り','文房具店「Arigato」のチラシ'],['論理的文章・記事','家事の分担に関するオンライン記事'],['体験記・物語文','短編物語（少女Soraの宇宙の旅）'],['コメント付きの文章','宿題のない週末の作文と教師のコメント'],['資料の読み取り','祭りの運営の記事・アンケート・計画メモ'],['体験記・物語文','Hirokiの体験談（読解ワークシート）'],['論理的文章・記事','硬水と軟水の記事とプレゼンのアウトライン'],['複数の意見と資料','動物園の賛否の意見とエッセイのアウトライン']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],IA:[[UNSET,'小数・循環小数／図形と計量（仰角）'],[UNSET,'2次関数のグラフ／データの分析（相関係数）'],['図形の性質','内接円・円に内接する四角形・角'],['場合の数と確率','カードを引く2人の確率']],IIBC:[['いろいろな式','x^n の割り算の余り（剰余の定理）'],['図形と方程式','二つの円の接と中心の軌跡'],['微分・積分','定積分で表された関数の極値'],['数列','漸化式と一般項'],['統計的な推測','期待値・分散・信頼区間'],['ベクトル','空間ベクトルと直線の交わり'],['平面上の曲線と複素数平面','複素数平面と図形の方程式']],CH:[['物質の構造・状態','原子・イオンの大きさ、結晶格子、蒸気圧、凝固点降下'],['無機物質','非金属化合物、沈殿、アルミニウムの工業的製法'],['有機化合物・高分子化合物','有機反応、合成高分子、エステル、脂肪酸'],['総合問題','芸術・工芸と化学（漆喰、顔料、藍）'],['物質の変化と平衡','燃料と反応エネルギー、中和滴定、化学平衡、イオン交換膜']],BI:[['生命現象と物質','タンパク質と遺伝子発現'],[UNSET,'無機窒素化合物と植物の物質生産'],['生殖と発生','眼の発生と視覚'],[UNSET,'動物の危険回避（A ナメクジ／B 群れ）'],['生物の進化と系統','鯨偶蹄目の進化とアカシカの個体群']],PE:[['公共','医療のトリアージ、功利主義と義務論'],['公共','社会保障と若者の参加'],['政治・経済','法の支配、国会議員、租税・財政'],['政治・経済','金融のデジタル化と公共交通'],['政治・経済','少子高齢化、女性の就業、社会保障'],['政治・経済','為替、国際収支、通貨制度、国際保健']],JO:[['小問集合','著作権、ラスタ/ベクタ、データ管理など'],[UNSET,'A 会員登録とセキュリティ／B 迷路ゲームのビット表現'],['コンピュータとプログラミング','ごみ拾いの記録を配列で集計'],['情報通信ネットワークとデータの活用','高齢化と病院数の相関']]}},
+{id:'R8H',name:'R8（2026）本試験',course:'new',avg:{GE:61.87,JH:62.29,WH:60.88,ET:64.24,PH:45.55,ES:44.29,IA:47.20,IIBC:54.52,JA:58.18,ER:62.81,EL:54.65,CH:56.86,BI:55.01,PE:63.59,JO:56.59},pre:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['実用的な文章',''],['古文',''],['漢文','']],ER:[['資料の読み取り','ショートメールのやり取り'],['資料の読み取り','ウェブサイトの読み取り'],['体験記・物語文','体験記の読み取り'],['コメント付きの文章','ニュースレターとコメントの読み取り'],['資料の読み取り','チラシ・フォーム・Eメールの読み取り'],['体験記・物語文','物語文の読み取り'],['論理的文章・記事','論理的文章の読み取り'],['複数の意見と資料','複数の意見と資料の読み取り']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],CH:[['物質の構造・状態',''],['物質の変化と平衡',''],['無機物質',''],['有機化合物・高分子化合物',''],['総合問題','身のまわりの化学物質']],BI:[['生物の進化と系統','人類進化'],[UNSET,'真核生物の構造'],['生殖と発生','ショウジョウバエの発生'],['生物の環境応答',''],['生態と環境','']],PE:[['公共','社会保障'],['公共','現代社会の文化や宗教'],['政治・経済','国際関係'],['政治・経済','日本の経済政策'],['政治・経済','日本の人口減少'],['政治・経済','SDGsからみた地球規模の課題']],JO:[['小問集合',''],[UNSET,'A 情報通信ネットワークとデータの活用／B コミュニケーションと情報デザイン、情報通信ネットワークとデータの活用'],['コンピュータとプログラミング',''],['情報通信ネットワークとデータの活用','']]},tags:{IA:IAT,IIBC:['図形と方程式','三角関数','微分・積分','数列','統計的な推測','ベクトル','平面上の曲線と複素数平面']}},
+{id:'R7H',name:'R7（2025）本試験',course:'new',avg:{GE:57.48,JH:56.99,WH:66.12,ET:59.74,PH:58.96,ES:41.64,IA:53.51,IIBC:51.56,JA:63.33,ER:57.69,EL:61.31,CH:45.34,BI:52.21,PE:62.66,JO:69.26},pre:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['実用的な文章',''],['古文',''],['漢文','']],ER:[['資料の読み取り','パンフレットの読み取り'],['資料の読み取り','ブログ記事の読み取り'],['体験記・物語文','物語文の読み取り'],['コメント付きの文章','エッセイとコメントの読み取り'],['資料の読み取り','Eメールのやり取り'],['体験記・物語文','物語文の読み取り'],['論理的文章・記事','記事の読み取り'],['複数の意見と資料','複数の意見と資料の読み取り']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],CH:[['物質の構造・状態',''],['物質の変化と平衡',''],['無機物質',''],['有機化合物・高分子化合物',''],['総合問題','新課程：物質の構成、化学反応とエネルギー、無機物質、有機化合物'],['総合問題','旧課程：物質の構成、化学反応とエネルギー、無機物質、有機化合物']],BI:[[UNSET,'味覚の多様性'],['生命現象と物質','アミノ酸の役割と代謝'],['生態と環境','種の多様性と植物の物質生産'],['生殖と発生','両生類の胚発生'],['生物の環境応答','植物の環境応答']],PE:[['公共','男女共同参画社会'],['公共','公共空間の形成'],['政治・経済','地域社会の課題'],['政治・経済','国際社会'],['政治・経済','労働問題'],['政治・経済','企業の新規参入']],JO:[['小問集合',''],[UNSET,'A 情報通信ネットワークとデータの活用／B コンピュータとプログラミング'],['コンピュータとプログラミング',''],['情報通信ネットワークとデータの活用','']]},tags:{IA:IAT,IIBC:['三角関数','指数・対数関数','微分・積分','数列','統計的な推測','ベクトル','平面上の曲線と複素数平面']}},
+{id:'R8T',name:'R8（2026）追試験',course:'new',pre:{JA:[['評論（論理的な文章）','佐藤淳二「データ・リヴァイアサンの降臨」'],['小説（文学的な文章）','宇野千代「巷の雑音」'],['実用的な文章','朝食・仮眠と午前中の調子（グラフ・学校新聞）'],['古文','正徹『正徹物語』'],['漢文','『論語』蘇軾・王夫之の解釈']],ER:[['資料の読み取り','遠足の Tour 選び（時刻表）'],['資料の読み取り','レンタサイクル事業終了のお知らせ'],['体験記・物語文','短編小説「A New Fish Tale」'],['コメント付きの文章','音楽の良い影響のエッセイ草稿と教師のコメント'],['資料の読み取り','遺失物返還率のメール・ブログ・コメント'],['体験記・物語文','ヨガと自己改善の物語（発表用メモ）'],['論理的文章・記事','蚊の制御の記事とスライド草案'],['複数の意見と資料','オンライン投票の複数の意見と資料']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],IA:[[UNSET,'数と式（実数の整数部分・有理化）／図形と計量（余弦定理）'],[UNSET,'2次関数（最大・最小）／データの分析'],['図形の性質','重心・外心・垂心、円の弦の中点'],['場合の数と確率','確率と期待値（サイコロ）']],IIBC:[['いろいろな式','複素数と方程式'],['指数・対数関数','対数と不等式、領域'],['微分・積分','3次関数'],['数列','数学的帰納法'],['統計的な推測','正規分布・二項分布・仮説検定'],['ベクトル','平面ベクトル'],['平面上の曲線と複素数平面','極座標・極方程式']],CH:[['物質の構造・状態','構造・気体・溶液'],['物質の変化と平衡','反応速度・水のイオン積・溶解度積・熱化学'],['無機物質','気体の乾燥、14族、金属の反応、Mg・Ti'],['有機化合物・高分子化合物','アルケン、芳香族、生体関連物質'],['総合問題','身近な物質（金、金属イオンの分離、ヘリウム、ゴム）']],BI:[['生物の進化と系統','生物の分類と進化'],[UNSET,'植物による窒素の利用と窒素循環'],['生殖と発生','神経の発生'],['生物の環境応答','植物の光環境への応答'],['生態と環境','生物どうしの相互作用']],PE:[['公共','人権・自由の展開'],['公共','公正な社会の実現'],['政治・経済','公と私をめぐる諸問題'],['政治・経済','EU・ヨーロッパ情勢'],['政治・経済','国際政治・経済の課題'],['政治・経済','超高齢社会の日本の課題']],JO:[['小問集合','ビット数・ネットワーク・表計算など'],[UNSET,'A/B：SNSの注意点と個人情報、動画のデータ量・圧縮'],['コンピュータとプログラミング','クイズ大会の問題選択のアルゴリズム'],['情報通信ネットワークとデータの活用','花粉飛散数の統計']]}},{id:'R7T',name:'R7（2025）追試験',course:'new',pre:{JA:[['評論（論理的な文章）','田中大介「待ち合わせの変容」'],['小説（文学的な文章）','野々井透「棕櫚を燃やす」'],['実用的な文章','本を読むときのデジタル機器の利用（資料）'],['古文','『とりかへばや物語』'],['漢文','『淮南子』段干木と魏の文侯']],ER:[['資料の読み取り','文房具店「Arigato」のチラシ'],['論理的文章・記事','家事の分担に関するオンライン記事'],['体験記・物語文','短編物語（少女Soraの宇宙の旅）'],['コメント付きの文章','宿題のない週末の作文と教師のコメント'],['資料の読み取り','祭りの運営の記事・アンケート・計画メモ'],['体験記・物語文','Hirokiの体験談（読解ワークシート）'],['論理的文章・記事','硬水と軟水の記事とプレゼンのアウトライン'],['複数の意見と資料','動物園の賛否の意見とエッセイのアウトライン']],EL:[['短い発話（英文・絵の選択）','A 英文を選ぶ／B 絵などを選ぶ'],['短い対話（絵の選択）',''],['短い対話（質問に答える）',''],['情報整理・比較','A 情報を整理する／B 発話を比較して選ぶ'],['講義','社会的話題に関する講義'],['会話・議論','A 2人の会話／B 3人の会話・議論']],IA:[[UNSET,'小数・循環小数／図形と計量（仰角）'],[UNSET,'2次関数のグラフ／データの分析（相関係数）'],['図形の性質','内接円・円に内接する四角形・角'],['場合の数と確率','カードを引く2人の確率']],IIBC:[['いろいろな式','x^n の割り算の余り（剰余の定理）'],['図形と方程式','二つの円の接と中心の軌跡'],['微分・積分','定積分で表された関数の極値'],['数列','漸化式と一般項'],['統計的な推測','期待値・分散・信頼区間'],['ベクトル','空間ベクトルと直線の交わり'],['平面上の曲線と複素数平面','複素数平面と図形の方程式']],CH:[['物質の構造・状態','原子・イオンの大きさ、結晶格子、蒸気圧、凝固点降下'],['無機物質','非金属化合物、沈殿、アルミニウムの工業的製法'],['有機化合物・高分子化合物','有機反応、合成高分子、エステル、脂肪酸'],['総合問題','芸術・工芸と化学（漆喰、顔料、藍）'],['物質の変化と平衡','燃料と反応エネルギー、中和滴定、化学平衡、イオン交換膜']],BI:[['生命現象と物質','タンパク質と遺伝子発現'],[UNSET,'無機窒素化合物と植物の物質生産'],['生殖と発生','眼の発生と視覚'],['生物の環境応答','動物の危険回避（A ナメクジ／B 群れ）'],['生物の進化と系統','鯨偶蹄目の進化とアカシカの個体群']],PE:[['公共','医療のトリアージ、功利主義と義務論'],['公共','社会保障と若者の参加'],['政治・経済','法の支配、国会議員、租税・財政'],['政治・経済','金融のデジタル化と公共交通'],['政治・経済','少子高齢化、女性の就業、社会保障'],['政治・経済','為替、国際収支、通貨制度、国際保健']],JO:[['小問集合','著作権、ラスタ/ベクタ、データ管理など'],[UNSET,'A 会員登録とセキュリティ／B 迷路ゲームのビット表現'],['コンピュータとプログラミング','ごみ拾いの記録を配列で集計'],['情報通信ネットワークとデータの活用','高齢化と病院数の相関']]}},
 {id:'R7S',name:'R7 試作問題',course:'new'},{id:'MOCK',name:'模試・予想問題（新課程）',course:'new'},{id:'OTHER',name:'その他（新課程）',course:'new'},
 {id:'R6H',name:'R6（2024）本試験【旧課程】',course:'old',avg:{IA:51.38,IIBC:57.74},pre:{IA:[['数と式／図形と計量','[1]数と式／[2]図形と計量'],['2次関数／データの分析','[1]2次関数／[2]データの分析']],IIBC:[['指数・対数関数／いろいろな式','[1]指数・対数関数／[2]いろいろな式（方程式・式と証明）'],['微分・積分','']]}},
 {id:'R6T',name:'R6（2024）追試験【旧課程】',course:'old',mathOnly:true,pre:{IA:[['数と式／図形と計量','連立方程式／所要時間の比較／三角形の外接円と面積／命題の真偽'],['2次関数／データの分析','絶対値を含む関数のグラフ／審査員の評点の平均・分散']],IIBC:[['指数・対数関数／三角関数','対数の和と積の大小関係／tan89.5°の値を調べる'],['微分・積分','']]}},
@@ -498,35 +515,37 @@ const OLDX={
 R6H:{JA:[['評論（論理的な文章）','渡辺裕『サウンドとメディアの文化資源学』'],['小説（文学的な文章）','牧田真有子『桟橋』・太田省吾『自然と工作』'],['古文','『草縁集』「車中雪」'],['漢文','杜牧『華清宮』・『詩林広記』・『考古編』']],
  ER:[['資料の読み取り','A チラシ／B 案内文'],['資料の読み取り','A チラシ／B レビュー記事'],['資料の読み取り','A ブログ記事／B 学校新聞の記事'],['複数の意見と資料','記事・アンケート結果'],['体験記・物語文','物語文'],['論理的文章・記事','A・B 論理的な文章']],
  EL:ELOLD,CH:CHOLD('物質の変化、有機化合物（質量分析法）'),
- BI:[[UNSET,'糖代謝とキシロースオペロン'],[UNSET,'膜タンパク質と膜電位'],[UNSET,'筋収縮、骨格筋の発生'],['生殖と発生','生殖、ジャガイモの塊茎の形成と日長'],['生態と環境','生産構造図、生態系の物質収支'],['生物の進化と系統','生物の系統、遺伝子の伝播']],
- PE:[[UNSET,'18歳成人'],[UNSET,'統治と市民社会'],[UNSET,'経済成長とグローバル化'],[UNSET,'国際社会における日本']]},
+ BI:[['生命現象と物質','糖代謝とキシロースオペロン'],[UNSET,'膜タンパク質と膜電位'],[UNSET,'筋収縮、骨格筋の発生'],['生殖と発生','生殖、ジャガイモの塊茎の形成と日長'],['生態と環境','生産構造図、生態系の物質収支'],['生物の進化と系統','生物の系統、遺伝子の伝播']],
+ PE:[[UNSET,'18歳成人'],['政治','統治と市民社会'],['経済','経済成長とグローバル化'],['国際（政治・経済）','国際社会における日本']]},
 R5H:{JA:[['評論（論理的な文章）','柏木博・呉谷充利'],['小説（文学的な文章）','梅崎春生『飢えの季節』'],['古文','『俊頼髄脳』'],['漢文','白居易『白氏文集』']],
  ER:[['資料の読み取り','A プリント／B ウェブサイト'],['資料の読み取り','A ウェブサイト／B レポート文'],['資料の読み取り','A ニュースレター／B ブログ'],['複数の意見と資料','複数の記事'],['体験記・物語文','随筆文'],['論理的文章・記事','A・B 論理的な文章']],
  EL:ELOLD,CH:CHOLD('無機物質、物質の変化と平衡'),
- BI:[[UNSET,'タンパク質と遺伝子'],[UNSET,'ヒトの染色体、受容器'],['生物の環境応答','植物の環境応答'],[UNSET,'窒素の合成'],[UNSET,'ショウジョウバエの遺伝子'],['生態と環境','生態系']],
+ BI:[['生命現象と物質','タンパク質と遺伝子'],[UNSET,'ヒトの染色体、受容器'],['生物の環境応答','植物の環境応答'],[UNSET,'窒素の合成'],[UNSET,'ショウジョウバエの遺伝子'],['生態と環境','生態系']],
  PE:[[UNSET,'地域の広報誌'],[UNSET,'「政治・経済」の学習'],[UNSET,'法学部の模擬授業'],[UNSET,'SDGsの意義と課題']]},
 R4H:{JA:[['評論（論理的な文章）','檜垣立哉・藤原辰史'],['小説（文学的な文章）','黒井千次「庭の男」'],['古文','『増鏡』・『とはずがたり』'],['漢文','『揅経室集』阮元']],
  ER:[['資料の読み取り','A 書籍情報／B ウェブサイト'],['資料の読み取り','A 施設案内文／B 記事'],['資料の読み取り','A ブログ記事／B 雑誌記事'],['複数の意見と資料','複数のブログ記事'],['体験記・物語文','伝記文'],['論理的文章・記事','A・B 論理的な文章']],
  EL:ELOLD,CH:CHOLD('熱化学、反応速度、有機化合物'),
- BI:[[UNSET,'霊長類の系統、ヒトの進化'],[UNSET,'植物と病原菌の相互作用、遺伝子導入'],['生殖と発生','脊椎動物の肢芽の分化'],[UNSET,'アリの道標フェロモン'],['生物の環境応答','植物と動物の環境応答（ショウジョウバエの視覚と行動など）'],[UNSET,'イネの種子発芽、花粉形成、低温適応']],
- PE:[[UNSET,'まちづくり'],[UNSET,'経済主体'],[UNSET,'新聞の1面'],[UNSET,'地方自治']]},
+ BI:[['生物の進化と系統','霊長類の系統、ヒトの進化'],[UNSET,'植物と病原菌の相互作用、遺伝子導入'],['生殖と発生','脊椎動物の肢芽の分化'],['生物の環境応答','アリの道標フェロモン'],['生物の環境応答','植物と動物の環境応答（ショウジョウバエの視覚と行動など）'],[UNSET,'イネの種子発芽、花粉形成、低温適応']],
+ PE:[[UNSET,'まちづくり'],['経済','経済主体'],[UNSET,'新聞の1面'],['政治','地方自治']]},
 R3H1:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['古文',''],['漢文','']],
  ER:[['資料の読み取り','A ショートメール／B ウェブサイト'],['資料の読み取り','A データ・文章／B 電子メール'],['資料の読み取り','A ウェブサイト／B 通信文'],['複数の意見と資料','Eメールのやり取り'],[UNSET,'レポート文'],['論理的文章・記事','A・B 論理的な文章']],
  EL:ELOLD,CH:CHOLD('化学平衡、天然高分子化合物'),
  BI:[[UNSET,'生命現象と物質・進化と系統'],['生態と環境','外来生物と個体群'],['生態と環境','生産構造図'],['生物の環境応答','学習'],[UNSET,'生殖と発生・植物の環境応答'],['生殖と発生','動物']],
- PE:[[UNSET,'望ましい社会の姿'],[UNSET,'民主主義の基本原理と日本国憲法'],[UNSET,'現代の経済'],[UNSET,'途上国支援']]},
+ PE:[[UNSET,'望ましい社会の姿'],['政治','民主主義の基本原理と日本国憲法'],['経済','現代の経済'],['国際（政治・経済）','途上国支援']]},
 R3H2:{JA:[['評論（論理的な文章）',''],['小説（文学的な文章）',''],['古文',''],['漢文','']],
  ER:[['資料の読み取り','A ショートメール／B チラシ'],['資料の読み取り','A データ・文章／B 情報'],['資料の読み取り','A ブログ／B 雑誌記事'],['複数の意見と資料','Eメールのやり取り'],[UNSET,'レポート文'],['論理的文章・記事','A・B 論理的な文章']],
  EL:ELOLD,CH:CHOLD('物質の変化、有機化合物'),
- BI:[[UNSET,'抗体の構造、植物の雑種形成'],[UNSET,'光-光合成曲線、発芽の調節'],['生態と環境','サンゴ礁における魚類の物質収支'],[UNSET,'尿生成のしくみと分子'],[UNSET,'ホメオティック遺伝子'],[UNSET,'刺激の受容と応答']],
- PE:[[UNSET,'総合問題'],[UNSET,'政治分野'],[UNSET,'経済分野'],[UNSET,'地域課題']]}};
+ BI:[[UNSET,'抗体の構造、植物の雑種形成'],[UNSET,'光-光合成曲線、発芽の調節'],['生態と環境','サンゴ礁における魚類の物質収支'],[UNSET,'尿生成のしくみと分子'],['生殖と発生','ホメオティック遺伝子'],[UNSET,'刺激の受容と応答']],
+ PE:[[UNSET,'総合問題'],['政治','政治分野'],['経済','経済分野'],[UNSET,'地域課題']]}};
 const OLDAVG={R6H:{JA:58.25,ER:51.54,EL:67.24,CH:54.77,BI:54.82,PE:44.35},R5H:{JA:52.87,ER:53.81,EL:62.35,CH:54.01,BI:48.46,PE:50.96},R4H:{JA:55.13,ER:61.80,EL:59.45,CH:47.63,BI:48.81,PE:56.77},R3H1:{JA:58.75,ER:58.80,EL:56.16,CH:57.59,BI:72.64,PE:57.03},R3H2:{JA:55.74,ER:56.68,EL:55.01,CH:39.28,BI:48.66,PE:52.80,IA:39.62,IIBC:37.40}};
 Object.keys(OLDX).forEach(id=>{const st=SETS.find(x=>x.id===id);st.pre=Object.assign(st.pre||{},OLDX[id]);st.avg=Object.assign(st.avg||{},OLDAVG[id]);});
-const NEWPRE={"R8H": {"PH": [["小問集合", ""], ["力学", ""], ["熱・波動（融合）", "熱、波動"], ["電磁気", ""]], "ES": [["観測・測定・総合", "地球・宇宙の過去や未来"], ["固体地球", ""], ["地球史", ""], ["大気と海洋", ""], ["宇宙", ""]], "GE": [["生活文化・食料", "乾燥・半乾燥地域の生活文化の多様性"], ["地域調査", "津軽平野とその周辺地域"], ["自然環境と災害", "世界の自然環境と自然災害"], ["産業・エネルギー", "衣料品類の生産、流通、再利用・再資源化"], ["都市・人口", "人口と都市"], ["地誌・流域", "ドナウ川・ナイル川・メコン川の流域"]], "JH": [["歴史総合", "災害の歴史"], ["テーマ史", "日本の漁業の歴史"], ["原始・古代", "絵画資料の読み取り"], ["中世", "中世における女性と政治との関わり"], ["近世", "近世の城郭"], ["近現代", "近現代の日本における政治的リーダーシップ"]], "WH": [["歴史総合", "近現代における都市の変容"], [UNSET, "世界史上における様々な法のあり方とその運用"], [UNSET, "歴史に触れるきっかけ、歴史を伝える手段"], [UNSET, "歴史上に見られた様々な「帝国」のあり方"], [UNSET, "税制度と社会変容"]], "ET": [["公共", "社会保障"], ["公共", "現代社会の文化や宗教"], ["源流思想・西洋近現代思想", ""], ["日本思想", ""], ["心理学・生命倫理", "生命倫理・心理学"], ["環境・平和など現代の課題", "環境倫理"]], "KS": [["物理基礎", "小問集合／力学／熱"], ["化学基礎", "小問集合／肥料（酸と塩基、酸化還元、2族元素）"], ["生物基礎", "生物の特徴と遺伝情報／ヒトのからだの仕組み／生物の多様性と生態系の保全"], ["地学基礎", "地球／大気と海洋／宇宙／自然災害"]], "GS": [["地理総合", "乾燥・半乾燥地域の生活文化の多様性／地域調査（津軽平野とその周辺地域）／日本の自然環境と防災／現代社会における地球的課題と国際協力"], ["歴史総合", "災害の歴史／近現代における都市の変容"], ["公共", "社会保障／民主主義と政治参加／基本的人権／現代社会の文化や宗教"]]}, "R7H": {"PH": [["小問集合", ""], ["力学", ""], ["熱・波動（融合）", "熱、波動"], ["電磁気", ""]], "ES": [["観測・測定・総合", "地学現象の測定・観測とその機器"], ["固体地球", ""], ["地球史", ""], ["大気と海洋", ""], ["宇宙", ""]], "GE": [["生活文化・食料", "食料の生産や消費と自然環境や生活文化とのかかわり"], ["地域調査", "愛知県東部東三河地域"], ["自然環境と災害", "世界の自然環境と自然災害"], ["産業・エネルギー", "エネルギーと産業"], ["都市・人口", "産業構造の変化に伴う都市の変容"], ["地誌・流域", "インド洋とそれをとりまく地域"]], "JH": [["歴史総合", "歴史上の境界"], [UNSET, "菓子の探究活動"], [UNSET, "外交と文化の関わり"], ["中世", "中世の武士"], ["近世", "近世の村"], [UNSET, "松本清張の年譜"]], "WH": [["歴史総合", "装いの歴史"], [UNSET, "世界史上の都市の歴史"], [UNSET, "資料の持つ文脈や背景"], [UNSET, "大陸を超えた諸地域の結び付き"], [UNSET, "主題についての班別学習"]], "ET": [["公共", "男女共同参画社会"], ["公共", "公共空間の形成"], ["源流思想・西洋近現代思想", "源流思想、芸術"], ["日本思想", ""], ["心理学・生命倫理", "認知バイアス"], ["環境・平和など現代の課題", "戦争と平和"]], "KS": [["物理基礎", "小問集合／力学／熱"], ["化学基礎", "小問集合／濃硝酸の熱分解、窒素・酸素・アルゴンの定量、酸素と酸化物"], ["生物基礎", ""], ["地学基礎", "地球／大気と海洋／宇宙／自然環境と災害"]], "GS": [["地理総合", "食料の生産や消費／地域調査（愛知県東部東三河地域）／日本の自然環境と防災／世界の生活文化"], ["歴史総合", "歴史上の境界／装いの歴史"], ["公共", "男女共同参画社会／ビジネス／裁判所の役割／公共空間の形成"]]}};
+const NEWPRE={"R8H": {"PH": [["小問集合", ""], ["力学", ""], ["熱・波動（融合）", "熱、波動"], ["電磁気", ""]], "ES": [["観測・測定・総合", "地球・宇宙の過去や未来"], ["固体地球", ""], ["地球史", ""], ["大気と海洋", ""], ["宇宙", ""]], "GE": [["生活文化・食料", "乾燥・半乾燥地域の生活文化の多様性"], ["地域調査", "津軽平野とその周辺地域"], ["自然環境と災害", "世界の自然環境と自然災害"], ["産業・エネルギー", "衣料品類の生産、流通、再利用・再資源化"], ["都市・人口", "人口と都市"], ["地誌・流域", "ドナウ川・ナイル川・メコン川の流域"]], "JH": [["歴史総合", "災害の歴史"], ["テーマ史", "日本の漁業の歴史"], ["原始・古代", "絵画資料の読み取り"], ["中世", "中世における女性と政治との関わり"], ["近世", "近世の城郭"], ["近現代", "近現代の日本における政治的リーダーシップ"]], "WH": [["歴史総合", "近現代における都市の変容"], ["テーマ史・資料問題", "世界史上における様々な法のあり方とその運用"], ["テーマ史・資料問題", "歴史に触れるきっかけ、歴史を伝える手段"], ["テーマ史・資料問題", "歴史上に見られた様々な「帝国」のあり方"], ["テーマ史・資料問題", "税制度と社会変容"]], "ET": [["公共", "社会保障"], ["公共", "現代社会の文化や宗教"], ["源流思想・西洋近現代思想", ""], ["日本思想", ""], ["心理学・生命倫理", "生命倫理・心理学"], ["環境・平和など現代の課題", "環境倫理"]], "KS": [["物理基礎", "小問集合／力学／熱"], ["化学基礎", "小問集合／肥料（酸と塩基、酸化還元、2族元素）"], ["生物基礎", "生物の特徴と遺伝情報／ヒトのからだの仕組み／生物の多様性と生態系の保全"], ["地学基礎", "地球／大気と海洋／宇宙／自然災害"]], "GS": [["地理総合", "乾燥・半乾燥地域の生活文化の多様性／地域調査（津軽平野とその周辺地域）／日本の自然環境と防災／現代社会における地球的課題と国際協力"], ["歴史総合", "災害の歴史／近現代における都市の変容"], ["公共", "社会保障／民主主義と政治参加／基本的人権／現代社会の文化や宗教"]]}, "R7H": {"PH": [["小問集合", ""], ["力学", ""], ["熱・波動（融合）", "熱、波動"], ["電磁気", ""]], "ES": [["観測・測定・総合", "地学現象の測定・観測とその機器"], ["固体地球", ""], ["地球史", ""], ["大気と海洋", ""], ["宇宙", ""]], "GE": [["生活文化・食料", "食料の生産や消費と自然環境や生活文化とのかかわり"], ["地域調査", "愛知県東部東三河地域"], ["自然環境と災害", "世界の自然環境と自然災害"], ["産業・エネルギー", "エネルギーと産業"], ["都市・人口", "産業構造の変化に伴う都市の変容"], ["地誌・流域", "インド洋とそれをとりまく地域"]], "JH": [["歴史総合", "歴史上の境界"], ["テーマ史", "菓子の探究活動"], ["テーマ史", "外交と文化の関わり"], ["中世", "中世の武士"], ["近世", "近世の村"], ["近現代", "松本清張の年譜"]], "WH": [["歴史総合", "装いの歴史"], ["テーマ史・資料問題", "世界史上の都市の歴史"], ["テーマ史・資料問題", "資料の持つ文脈や背景"], ["テーマ史・資料問題", "大陸を超えた諸地域の結び付き"], ["テーマ史・資料問題", "主題についての班別学習"]], "ET": [["公共", "男女共同参画社会"], ["公共", "公共空間の形成"], ["源流思想・西洋近現代思想", "源流思想、芸術"], ["日本思想", ""], ["心理学・生命倫理", "認知バイアス"], ["環境・平和など現代の課題", "戦争と平和"]], "KS": [["物理基礎", "小問集合／力学／熱"], ["化学基礎", "小問集合／濃硝酸の熱分解、窒素・酸素・アルゴンの定量、酸素と酸化物"], ["生物基礎", ""], ["地学基礎", "地球／大気と海洋／宇宙／自然環境と災害"]], "GS": [["地理総合", "食料の生産や消費／地域調査（愛知県東部東三河地域）／日本の自然環境と防災／世界の生活文化"], ["歴史総合", "歴史上の境界／装いの歴史"], ["公共", "男女共同参画社会／ビジネス／裁判所の役割／公共空間の形成"]]}};
 Object.keys(NEWPRE).forEach(id=>{const st=SETS.find(x=>x.id===id);st.pre=Object.assign(st.pre||{},NEWPRE[id]);});
 const NAT={IA:{1:54,2:57,3:32,4:37},IIBC:{1:56,2:50,3:62,4:51,5:45,6:56,7:57}};
 const setOf=id=>SETS.find(x=>x.id===id)||SETS[SETS.length-1];
-const setsFor=sb=>SETS.filter(x=>((sb!=='JO'&&!NEWSB.includes(sb))||x.course==='new')&&(!x.mathOnly||isMath(sb)));
+const setsFor=sb=>SETS.filter(x=>((sb!=='JO'&&!NEWSB.includes(sb))||x.course==='new'||(NEWSB.includes(sb)&&!!KEYN[x.id+':'+sb]))&&(!x.mathOnly||isMath(sb)));
+const OLDNM={PH:'物理',ES:'地学',GE:'地理B',JH:'日本史B',WH:'世界史B',ET:'倫理',KS:'理科基礎'};
+const sjn=(sb,course)=>(course==='old'&&OLDNM[sb])?OLDNM[sb]+'（旧課程）':(sb==='IIBC'&&course==='old'?'数学ⅡB（旧課程）':SUBJ[sb]);
 const NEWSB=['PH','ES','KS','GE','JH','WH','ET','GS'];
 const isFree=s=>{if(NEWSB.includes(s.subject))return true;const st=setOf(s.setId);return !(st.tags||(st.pre&&st.pre[s.subject]));};
 const setLabel=s=>{const st=setOf(s.setId);return (st.id==='OLD'&&!isMath(s.subject))?'過去年度・その他（大問を自由に設定）':st.name;};
@@ -1181,6 +1200,193 @@ const KEYN={
  2:[N([101],["3"],3),N([102],["3"],3),N([103],["4"],3),N([104],["2"],3),N([105],["4"],3),N([106],["1"],4),N([107],["5"],3),N([108],["2"],3),N([109],["4"],3),N([110],["2"],3),N([111],["4"],3),N([112],["3"],3),N([113],["3"],3),N([114],["1"],3),N([115],["2"],3),N([116],["2"],4)],
  3:[N([101],["2"],3),N([102],["6"],3),N([103],["2"],3),N([104],["3"],3),N([105],["5"],3),N([106],["4"],3),N([107],["1"],3),N([108],["3"],4),N([109],["4"],3),N([110],["2"],3),N([111],["3"],3),N([112],["1"],3),N([113],["4"],3),N([114],["2"],4),N([115],["1"],3),N([116],["4"],3)],
 }},
+'R3H1:PH':{src:"2021年度 物理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["4"],5),N([2],["5"],5),N([3],["2"],5),N([4],["1"],5),N([5],["2"],5,{"am":{"1":3}})],
+ 2:[N([6],["3"],2),N([7, 8, 9],["3", "0", "1"],2,{"req":{"n":6,"a":"3"}}),N([10],["4"],3),N([11],["2"],3),N([12, 13, 14],["4", "0", "1"],3),N([15],["2"],4),N([16],["3"],4),N([17],["3"],4)],
+ 3:[N([18],["1"],4),N([19],["2"],4),N([20],["4"],4),N([21],["1"],4),N([22],["2"],4),N([23],["1"],5),N([24],["6"],5)],
+ 4:[N([25],["4"],5),N([26],["3"],5),N([27],["1"],5),N([28],["4"],5,{"am":{"3":3}})],
+}},
+'R3H1:ES':{src:"2021年度 地学（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["4"],3),N([2],["4"],3),N([3],["2"],4),N([4],["3"],4),N([5],["5"],4)],
+ 2:[N([6],["1"],4),N([7],["3"],4),N([8],["3"],3),N([9],["4"],4),N([10],["1"],3)],
+ 3:[N([11],["2"],4),N([12],["3"],3),N([13],["3"],3),N([14],["1"],4),N([15],["2"],3),N([16],["3"],4)],
+ 4:[N([17],["4"],4),N([18],["3"],3),N([19],["3"],3),N([20],["2"],4),N([21],["2"],3),N([22],["3"],3),N([23],["4"],3)],
+ 5:[N([24],["3"],3),N([25],["3"],3),N([26],["2"],4),N([27],["4"],3),N([28],["1"],4),N([29],["4"],3)],
+}},
+'R3H1:GE':{src:"2021年度 地理B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["1"],3),N([2],["2"],4),N([3],["1"],3),N([4],["3"],2),N([5],["3"],2),N([6],["2"],3),N([7],["5"],3)],
+ 2:[N([8],["5"],3),N([9],["3"],3),N([10],["4"],3),N([11],["3"],4),N([12],["3"],3),N([13],["6"],4)],
+ 3:[N([14],["3"],3),N([15],["2"],3),N([16],["1"],4),N([17],["3"],4),N([18],["2"],3),N([19],["3"],3)],
+ 4:[N([20],["2"],2),N([21],["1"],2),N([22],["5"],3),N([23],["1"],3),N([24],["1"],3),N([25],["2"],4),N([26],["4"],3)],
+ 5:[N([27],["3"],3),N([28],["2"],3),N([29],["2"],3),N([30],["6"],4),N([31],["4"],4),N([32],["1"],3)],
+}},
+'R3H1:JH':{src:"2021年度 日本史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["4"],3),N([2],["2"],3),N([3],["1"],3),N([4],["4"],3),N([5],["5"],3),N([6],["3"],3)],
+ 2:[N([7],["5"],3),N([8],["1"],3),N([9],["4"],3),N([10],["3"],3),N([11],["1"],4)],
+ 3:[N([12],["1"],4),N([13],["3"],3),N([14],["2"],3),N([15],["5"],3),N([16],["4"],3)],
+ 4:[N([17],["2"],3),N([18],["6"],4),N([19],["3"],3),N([20],["2"],3),N([21],["1"],3)],
+ 5:[N([22],["1"],3),N([23],["2"],3),N([24],["4"],3),N([25],["3"],3)],
+ 6:[N([26],["3"],3),N([27],["1"],3),N([28],["4"],4),N([29],["1"],3),N([30],["2"],3),N([31],["4"],3),N([32],["1"],3)],
+}},
+'R3H1:WH':{src:"2021年度 世界史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["3"],3),N([3],["2"],3),N([4],["3"],3),N([5],["4"],3)],
+ 2:[N([6],["2"],3),N([7],["3"],3),N([8],["1"],3),N([9],["3"],3),N([10],["3"],3),N([11],["4"],3)],
+ 3:[N([12],["4"],3),N([13],["5"],3),N([14],["2"],3),N([15],["4"],3),N([16],["2"],3),N([17],["3"],3),N([18],["1"],3),N([19],["2"],3)],
+ 4:[N([20],["2"],3),N([21],["2"],3),N([22],["3"],3),N([23],["1"],3),N([24],["3"],2),N([25],["2"],3),N([26],["1"],3),N([27],["3"],3),N([28],["2"],3)],
+ 5:[N([29],["1"],3),N([30],["1"],3),N([31],["2"],2),N([32],["4"],3),N([33],["2"],3),N([34],["1"],3)],
+}},
+'R3H1:ET':{src:"2021年度 倫理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["1"],3),N([2],["2"],3),N([3],["1"],3),N([4],["3"],3),N([5],["3"],3),N([6],["1"],3),N([7],["4"],3),N([8],["1"],3)],
+ 2:[N([9],["3"],3),N([10],["1"],3),N([11],["2"],3),N([12],["2"],3),N([13],["3"],3),N([14],["5"],3),N([15],["4"],3),N([16],["4"],3)],
+ 3:[N([17],["1"],3),N([18],["3"],3),N([19],["4"],3),N([20],["5"],3),N([21],["6"],3),N([22],["2"],3),N([23],["1"],3),N([24],["3"],3)],
+ 4:[N([25],["4"],3),N([26],["1"],2),N([27],["3"],3),N([28],["6"],4),N([29],["2"],3),N([30],["4"],3),N([31],["4"],3),N([32],["2"],3),N([33],["5"],4)],
+}},
+'R3H1:KS':{src:"2021年度 理科基礎（旧課程。科目ごと50点。大問ごとではなく科目単位で採点） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",need:2,names:{"1": "物理基礎", "2": "化学基礎", "3": "生物基礎", "4": "地学基礎"},q:{
+ 1:[N([1],["4"],4),N([2, 3],["1", "8"],4),N([4],["6"],4),N([5, 6],["2", "5"],4,{"u":1,"e":2}),N([7],["3"],3),N([8],["5"],2,{"req":{"n":7,"a":"3"}}),N([9],["2"],4),N([10],["1"],3),N([11],["4"],3),N([12],["4"],3),N([13],["4"],3),N([14, 15, 16],["0", "3", "6"],3),N([17],["2"],3),N([18],["2"],3),N([19],["5"],4,{"am":{"4":2}})],
+ 2:[N([1],["6"],3),N([2],["2"],4),N([3],["3"],2),N([4, 5],["4", "0"],2),N([6, 7],["1", "0"],2),N([8],["5"],3),N([9],["4"],3),N([10],["4"],4),N([11],["1"],3),N([12],["5"],4),N([13],["3"],4),N([14],["3"],4),N([15],["2"],4),N([16],["2"],4),N([17],["1"],4)],
+ 3:[N([1],["1"],3),N([2],["4"],3),N([3],["6"],3),N([4],["4"],3),N([5],["5"],3),N([6],["3"],3),N([7],["1"],3),N([8],["3"],4),N([9],["7"],3),N([10],["4"],3),N([11],["3"],3),N([12],["1"],3),N([13],["2"],3),N([14],["7"],3),N([15],["2"],3),N([16],["6"],4,{"am":{"3":2}})],
+ 4:[N([1],["4"],4),N([2],["4"],3),N([3],["2"],4),N([4],["3"],3),N([5],["4"],4),N([6],["2"],3),N([7],["2"],3),N([8],["2"],3),N([9],["1"],4),N([10],["3"],3),N([11],["1"],3),N([12],["2"],4),N([13],["2"],3),N([14],["4"],3),N([15],["1"],3)],
+}},
+'R4H:PH':{src:"2022年度 物理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["2"],5),N([2],["3"],3),N([3],["3"],2),N([4],["2"],5),N([5],["2"],5),N([6],["7"],5,{"am":{"8":3,"1":2,"3":2,"5":2}})],
+ 2:[N([7],["4"],5),N([8, 9],["1", "2"],5),N([10],["4"],5),N([11],["4"],5),N([12],["1"],5),N([13],["3"],5)],
+ 3:[N([14, 15],["5", "1"],5),N([16],["2"],2),N([17, 18],["3", "1"],3),N([19],["5"],5),N([20],["3"],5),N([21],["4"],5)],
+ 4:[N([22],["6"],5),N([23],["4"],5),N([24],["4"],5),N([25],["2"],5)],
+}},
+'R4H:ES':{src:"2022年度 地学（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["2"],4),N([3],["4"],4),N([4],["4"],3),N([5],["2"],3)],
+ 2:[N([6],["2"],3),N([7],["5"],4),N([8],["7"],4),N([9],["1"],3),N([10],["1"],3),N([11],["2"],3)],
+ 3:[N([12],["3"],3),N([13],["3"],4),N([14],["3"],3),N([15],["3"],4),N([16],["2"],3),N([17],["6"],3)],
+ 4:[N([18],["2"],3),N([19],["3"],3),N([20],["1"],4),N([21],["4"],3),N([22],["2"],4),N([23],["4"],3)],
+ 5:[N([24],["4"],3),N([25],["2"],3),N([26],["3"],4),N([27],["2"],3),N([28],["3"],4),N([29],["4"],3),N([30],["2"],3)],
+}},
+'R4H:GE':{src:"2022年度 地理B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["2"],3),N([3],["2"],4),N([4],["1"],4),N([5],["2"],3),N([6],["5"],3)],
+ 2:[N([7],["4"],3),N([8],["3"],3),N([9],["6"],4),N([10],["2"],4),N([11],["3"],3),N([12],["2"],3)],
+ 3:[N([13],["2"],3),N([14],["2"],4),N([15],["4"],3),N([16],["3"],4),N([17],["1"],3),N([18],["3"],3)],
+ 4:[N([19],["2"],3),N([20],["2"],3),N([21],["4"],4),N([22],["1"],3),N([23],["1"],2),N([24],["2"],2),N([25],["2"],3)],
+ 5:[N([26],["3"],3),N([27],["3"],4),N([28],["4"],3),N([29],["6"],3),N([30],["3"],4),N([31],["2"],3)],
+}},
+'R4H:JH':{src:"2022年度 日本史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["2"],3),N([2],["4"],3),N([3],["5"],3),N([4],["3"],3),N([5],["1"],3),N([6],["1"],3)],
+ 2:[N([7],["1"],3),N([8],["4"],3),N([9],["4"],4),N([10],["3"],3),N([11],["2"],3)],
+ 3:[N([12],["4"],4),N([13],["6"],3),N([14],["1"],3),N([15],["4"],3),N([16],["1"],3)],
+ 4:[N([17],["3"],3),N([18],["4"],3),N([19],["2"],3),N([20],["4"],4),N([21],["1"],3)],
+ 5:[N([22],["1"],3),N([23],["4"],3),N([24],["2"],3),N([25],["3"],3)],
+ 6:[N([26],["3"],3),N([27],["2"],4),N([28],["1"],3),N([29],["4"],3),N([30],["2"],3),N([31],["4"],3),N([32],["2"],3)],
+}},
+'R4H:WH':{src:"2022年度 世界史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["1"],3),N([2],["2"],3),N([3],["2"],3),N([4],["2"],3),N([5],["2"],3),N([6],["4"],3),N([7],["1"],3),N([8],["3"],3),N([9],["1"],3)],
+ 2:[N([10],["3"],3),N([11],["3"],3),N([12],["2"],3),N([13],["4"],3),N([14],["1"],3)],
+ 3:[N([15],["3"],3),N([16],["4"],3),N([17],["2"],3),N([18],["3"],3),N([19],["2"],3),N([20],["4"],3),N([21],["3"],3),N([22],["3"],3)],
+ 4:[N([23],["2"],3),N([24],["1"],3),N([25],["1"],2),N([26],["4"],3),N([27],["5"],3),N([28],["2"],3)],
+ 5:[N([29],["3"],3),N([30],["2"],3),N([31],["3"],3),N([32],["3"],3),N([33],["2"],3),N([34],["3"],2)],
+}},
+'R4H:ET':{src:"2022年度 倫理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["2"],3),N([2],["3"],3),N([3],["4"],3),N([4],["1"],3),N([5],["1"],3),N([6],["3"],3),N([7],["1"],3),N([8],["2"],3)],
+ 2:[N([9],["4"],3),N([10],["5"],3),N([11],["1"],3),N([12],["3"],3),N([13],["3"],3),N([14],["4"],3),N([15],["2"],3),N([16],["4"],3)],
+ 3:[N([17],["3"],3),N([18],["4"],3),N([19],["1"],3),N([20],["4"],3),N([21],["2"],3),N([22],["3"],3),N([23],["1"],3),N([24],["2"],3)],
+ 4:[N([25],["5"],4),N([26],["2"],3),N([27],["1"],3),N([28],["4"],3),N([29],["1"],2),N([30],["4"],3),N([31],["2"],3),N([32],["4"],3),N([33],["3"],4)],
+}},
+'R4H:KS':{src:"2022年度 理科基礎（旧課程。科目ごと50点。大問ごとではなく科目単位で採点） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",need:2,names:{"1": "物理基礎", "2": "化学基礎", "3": "生物基礎", "4": "地学基礎"},q:{
+ 1:[N([1],["7"],4,{"am":{"8":2}}),N([2],["4"],4,{"am":{"3":2}}),N([3],["9"],4),N([4],["5"],4,{"am":{"1":3,"6":1,"7":1,"8":1}}),N([5],["3"],4),N([6],["4"],4),N([7],["4"],4),N([8, 9],["1", "2"],4),N([10, 11, 12],["1", "2", "1"],5,{"part":[{"n":[11,12],"p":3}]}),N([13, 14, 15],["3", "1", "1"],5,{"part":[{"n":[13,14],"p":3},{"n":[14,15],"p":3}]}),N([16],["3"],4),N([17],["4"],4)],
+ 2:[N([1],["1"],3),N([2],["3"],3),N([3],["2"],3),N([4],["4"],3),N([5],["4"],3),N([6],["2"],3),N([7],["3"],3),N([8],["1"],3),N([9],["5"],3),N([10],["2"],3),N([11],["1"],4),N([12],["4"],4),N([13],["1"],4),N([14],["3"],4),N([15],["3"],4)],
+ 3:[N([1],["4"],3),N([2],["6"],3),N([3],["1"],3),N([4],["3"],3),N([5],["5"],3),N([6],["5"],4),N([7],["3"],3),N([8],["2"],2),N([9],["4"],2),N([10],["3"],3),N([11],["1"],3),N([12],["2"],3),N([13],["6"],3),N([14],["6"],3),N([15],["5"],3),N([16],["1"],3),N([17],["2"],3)],
+ 4:[N([1],["4"],3),N([2],["3"],3),N([3],["1"],4),N([4],["3"],3),N([5],["1"],3),N([6],["1"],4),N([7],["4"],3),N([8],["2"],3),N([9],["3"],4),N([10],["2"],3),N([11],["4"],4),N([12],["1"],3),N([13],["4"],3),N([14],["1"],4),N([15],["1"],3)],
+}},
+'R5H:PH':{src:"2023年度 物理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],5),N([2],["3"],2),N([3],["3"],3),N([4],["4"],2),N([5],["2"],3),N([6],["4"],5),N([7],["5"],5)],
+ 2:[N([8],["6"],5),N([9, 10, 11],["1", "5", "0"],5,{"altc":[{"a":["1","6","0"],"p":2}]}),N([12],["2"],4),N([13, 14],["4", "8"],6,{"u":1,"e":3}),N([15],["9"],5)],
+ 3:[N([16],["5"],5,{"am":{"2":1,"4":1}}),N([17],["6"],5),N([18],["6"],5,{"am":{"4":1,"5":1}}),N([19],["1"],5),N([20],["4"],5)],
+ 4:[N([21],["8"],5),N([22],["7"],5),N([23],["3"],2),N([24],["8"],3),N([25],["4"],5),N([26],["5"],5)],
+}},
+'R5H:ES':{src:"2023年度 地学（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],4),N([2],["4"],4),N([3],["3"],4),N([4],["2"],4),N([5],["2"],4)],
+ 2:[N([6],["2"],4),N([7],["4"],4),N([8],["2"],4),N([9],["1"],3),N([10],["3"],3)],
+ 3:[N([11],["1"],4),N([12],["2"],4),N([13],["1"],4),N([14],["4"],4),N([15],["4"],3),N([16],["1"],3)],
+ 4:[N([17],["2"],3),N([18],["3"],4),N([19],["4"],3),N([20],["2"],4),N([21],["3"],4)],
+ 5:[N([22],["3"],4),N([23],["2"],3),N([24],["1"],4),N([25],["1"],3),N([26],["3"],4),N([27],["4"],4)],
+}},
+'R5H:GE':{src:"2023年度 地理B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["2"],3),N([2],["1"],3),N([3],["2"],4),N([4],["1"],2),N([5],["5"],2),N([6],["5"],3),N([7],["4"],3)],
+ 2:[N([8],["2"],3),N([9],["3"],3),N([10],["4"],4),N([11],["4"],4),N([12],["3"],3),N([13],["3"],3)],
+ 3:[N([14],["1"],3),N([15],["5"],3),N([16],["6"],4),N([17],["2"],4),N([18],["1"],3),N([19],["1"],3)],
+ 4:[N([20],["3"],3),N([21],["3"],4),N([22],["3"],3),N([23],["2"],3),N([24],["4"],4),N([25],["1"],3)],
+ 5:[N([26],["5"],3),N([27],["2"],3),N([28],["5"],4),N([29],["3"],4),N([30],["2"],3),N([31],["3"],3)],
+}},
+'R5H:JH':{src:"2023年度 日本史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["4"],3),N([2],["3"],3),N([3],["2"],3),N([4],["1"],3),N([5],["2"],3),N([6],["3"],3)],
+ 2:[N([7],["2"],3),N([8],["3"],3),N([9],["4"],4),N([10],["1"],3),N([11],["1"],3)],
+ 3:[N([12],["1"],4),N([13],["3"],3),N([14],["4"],3),N([15],["4"],3),N([16],["1"],3)],
+ 4:[N([17],["2"],3),N([18],["1"],3),N([19],["3"],3),N([20],["1"],4),N([21],["2"],3)],
+ 5:[N([22],["4"],3),N([23],["5"],3),N([24],["2"],3),N([25],["4"],3)],
+ 6:[N([26],["4"],3),N([27],["1"],3),N([28],["4"],3),N([29],["2"],3),N([30],["3"],4),N([31],["2"],3),N([32],["4"],3)],
+}},
+'R5H:WH':{src:"2023年度 世界史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["4"],3),N([2],["3"],2),N([3],["2"],3),N([4],["2"],3),N([5],["1"],3),N([6],["4"],2)],
+ 2:[N([7],["2"],3),N([8],["1"],3),N([9],["2"],3),N([10],["3"],3),N([11],["1"],3),N([12],["4"],3)],
+ 3:[N([13],["4"],3),N([14],["2"],3),N([15],["3"],3),N([16],["4"],3),N([17],["1"],3),N([18],["4"],3),N([19],["1"],3),N([20],["3"],3)],
+ 4:[N([21],["3"],3),N([22],["2"],3),N([23],["5"],3),N([24],["1"],3),N([25],["3"],3),N([26],["3"],3),N([27],["2"],3),N([28],["2"],3)],
+ 5:[N([29],["1"],3),N([30],["3"],3),N([31],["2"],3),N([32],["1"],3),N([33],["1"],3),N([34],["2"],3)],
+}},
+'R5H:ET':{src:"2023年度 倫理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["4"],3),N([3],["1"],3),N([4],["2"],3),N([5],["8"],3),N([6],["2"],3),N([7],["2"],3),N([8],["4"],3)],
+ 2:[N([9],["3"],3),N([10],["4"],3),N([11],["4"],3),N([12],["2"],3),N([13],["1"],3),N([14],["2"],3),N([15],["3"],3),N([16],["1"],3)],
+ 3:[N([17],["4"],3),N([18],["2"],3),N([19],["5"],3),N([20],["3"],3),N([21],["4"],3),N([22],["3"],3),N([23],["1"],3),N([24],["1"],3)],
+ 4:[N([25],["3"],2),N([26],["2"],3),N([27],["2"],3),N([28],["3"],3),N([29],["1"],3),N([30],["1"],4),N([31],["3"],3),N([32],["2"],3),N([33],["4"],4)],
+}},
+'R5H:KS':{src:"2023年度 理科基礎（旧課程。科目ごと50点。大問ごとではなく科目単位で採点） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",need:2,names:{"1": "物理基礎", "2": "化学基礎", "3": "生物基礎", "4": "地学基礎"},q:{
+ 1:[N([1],["2"],4),N([2],["5"],4),N([3],["3"],4),N([4],["4"],4),N([5],["4"],3),N([6],["1"],3),N([7],["4"],3),N([8],["2"],3),N([9],["6"],3),N([10],["7"],3),N([11],["1"],2),N([12],["4"],2),N([13],["6"],4),N([14],["2"],2),N([15],["3"],2),N([16],["6"],4)],
+ 2:[N([1],["2"],3),N([2],["3"],3),N([3],["4"],3),N([4],["6"],3),N([5],["4"],3),N([6],["4"],4),N([7],["3"],3),N([8],["3"],4),N([9],["2"],4),N([10, 11, 12],["2", "2", "1"],3),N([13],["4"],3),N([14],["2"],3),N([15, 16],["2", "5"],4,{"u":1,"e":2}),N([17],["1"],3),N([18],["5"],2),N([19, 20],["2", "5"],2)],
+ 3:[N([1],["3"],3),N([2],["5"],3),N([3],["4"],3),N([4],["1"],3),N([5],["8"],4),N([6, 7, 8],["6", "8", "0"],4),N([9],["4"],3),N([10],["2"],3),N([11],["4"],3),N([12],["6"],4,{"am":{"2":1,"5":1,"8":1}}),N([13],["5"],3),N([14],["1"],3),N([15],["1"],4,{"am":{"4":1,"5":1}}),N([16],["5"],3),N([17],["3"],2),N([18],["1"],2)],
+ 4:[N([1],["4"],4),N([2],["1"],3),N([3],["1"],3),N([4],["4"],3),N([5],["2"],3),N([6],["3"],3),N([7],["4"],4),N([8],["3"],3),N([9],["1"],4),N([10],["2"],3),N([11],["2"],3),N([12],["3"],4),N([13],["2"],4),N([14],["2"],3),N([15],["1"],3)],
+}},
+'R6H:PH':{src:"2024年度 物理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["5"],5),N([2],["5"],3),N([3],["3"],2),N([4],["4"],5),N([5],["7"],5),N([6],["7"],5)],
+ 2:[N([7],["6"],5),N([8],["2"],3),N([9],["1"],3),N([10],["9"],5),N([11],["4"],5,{"am":{"3":1}}),N([12],["4"],4)],
+ 3:[N([13],["5"],5),N([14],["3"],5),N([15],["2"],5),N([16],["2"],5),N([17],["4"],5)],
+ 4:[N([18],["2"],5),N([19],["5"],5),N([20],["1"],5),N([21],["6"],5),N([22],["1"],5)],
+}},
+'R6H:ES':{src:"2024年度 地学（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],4),N([2],["2"],4),N([3],["3"],4),N([4],["3"],4),N([5],["5"],4)],
+ 2:[N([6],["1"],4),N([7],["2"],4),N([8],["4"],4),N([9],["1"],3)],
+ 3:[N([10],["3"],4),N([11],["5"],4),N([12],["4"],3),N([13],["3"],4),N([14],["3"],4),N([15, 16],["2", "6"],6,{"u":1,"e":3})],
+ 4:[N([17],["3"],3),N([18],["2"],4),N([19],["4"],3),N([20],["1"],4),N([21],["1"],3),N([22],["1"],4)],
+ 5:[N([23],["4"],4),N([24],["3"],4),N([25],["5"],3),N([26],["2"],4),N([27],["2"],4)],
+}},
+'R6H:GE':{src:"2024年度 地理B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["3"],3),N([3],["4"],3),N([4],["4"],4),N([5],["4"],4),N([6],["5"],3)],
+ 2:[N([7],["5"],3),N([8],["2"],3),N([9],["3"],4),N([10],["3"],4),N([11],["1"],3),N([12],["4"],3)],
+ 3:[N([13],["5"],4),N([14],["2"],3),N([15],["4"],4),N([16],["3"],3),N([17],["4"],3),N([18],["2"],3)],
+ 4:[N([19],["4"],4),N([20],["3"],3),N([21],["3"],4),N([22],["2"],3),N([23],["2"],3),N([24],["4"],3)],
+ 5:[N([25],["5"],3),N([26],["6"],4),N([27],["4"],4),N([28],["2"],3),N([29],["3"],3),N([30],["3"],3)],
+}},
+'R6H:JH':{src:"2024年度 日本史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["5"],3),N([3],["4"],3),N([4],["1"],3),N([5],["1"],3),N([6],["2"],3)],
+ 2:[N([7],["1"],3),N([8],["1"],3),N([9],["2"],3),N([10],["3"],3),N([11],["6"],4)],
+ 3:[N([12],["2"],3),N([13],["3"],4),N([14],["1"],3),N([15],["4"],3),N([16],["4"],3)],
+ 4:[N([17],["2"],3),N([18],["5"],3),N([19],["3"],3),N([20],["4"],3),N([21],["3"],4)],
+ 5:[N([22],["4"],3),N([23],["2"],3),N([24],["4"],3),N([25],["2"],3)],
+ 6:[N([26],["5"],4),N([27],["4"],3),N([28],["3"],3),N([29],["1"],3),N([30],["3"],3),N([31],["4"],3),N([32],["2"],3)],
+}},
+'R6H:WH':{src:"2024年度 世界史B（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["1"],3),N([2],["4"],3),N([3],["6"],3),N([4],["4"],3),N([5],["2"],3),N([6],["2"],3),N([7],["3"],3),N([8],["1"],3),N([9],["6"],3)],
+ 2:[N([10],["2"],3),N([11],["3"],3),N([12],["4"],3),N([13],["2"],2,{"ok":["2","4"]}),N([14],["1"],3,{"cond":{"n":13,"m":{"2":"1","4":"5"}}}),N([15],["2"],3),N([16],["4"],3),N([17],["5"],3)],
+ 3:[N([18],["3"],3),N([19],["4"],3),N([20],["2"],3),N([21],["2"],3),N([22],["3"],3),N([23],["1"],3),N([24],["2"],4)],
+ 4:[N([25],["5"],3),N([26],["3"],3),N([27],["3"],3),N([28],["1"],3),N([29],["4"],3),N([30],["1"],4),N([31],["4"],3),N([32],["3"],3),N([33],["4"],3)],
+}},
+'R6H:ET':{src:"2024年度 倫理（旧課程） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",q:{
+ 1:[N([1],["3"],3),N([2],["5"],3),N([3],["4"],3),N([4],["1"],3),N([5],["4"],3),N([6],["2"],3),N([7],["3"],3),N([8],["6"],3)],
+ 2:[N([9],["3"],3),N([10],["6"],3),N([11],["4"],3),N([12],["4"],3),N([13],["3"],3),N([14],["4"],3),N([15],["1"],3),N([16],["2"],3)],
+ 3:[N([17],["4"],3),N([18],["2"],3),N([19],["1"],3),N([20],["4"],3),N([21],["5"],3),N([22],["1"],3),N([23],["3"],3),N([24],["4"],3)],
+ 4:[N([25],["1"],3),N([26],["2"],3),N([27],["5"],2),N([28],["6"],3),N([29],["4"],3),N([30],["4"],3),N([31],["1"],3),N([32],["2"],4),N([33],["3"],4)],
+}},
+'R6H:KS':{src:"2024年度 理科基礎（旧課程。科目ごと50点。大問ごとではなく科目単位で採点） 正解・配点（東進「大学入学共通テスト 自己採点シート」の正解表より）",need:2,names:{"1": "物理基礎", "2": "化学基礎", "3": "生物基礎", "4": "地学基礎"},q:{
+ 1:[N([1],["5"],4),N([2],["4"],4),N([3],["6"],4),N([4],["1"],4),N([5],["1"],3),N([6],["8"],4),N([7],["4"],4),N([8],["2"],4),N([9],["6"],3),N([10],["1"],3),N([11, 12, 13],["3", "3", "2"],3),N([14],["3"],2),N([15],["4"],2),N([16],["8"],3),N([17],["2"],3)],
+ 2:[N([1],["3"],2),N([2],["4"],3),N([3],["7"],3),N([4],["1"],3),N([5],["3"],3),N([6],["4"],3),N([7],["2"],3),N([8],["2"],3),N([9],["1"],3),N([10],["2"],4),N([11],["4"],3),N([12],["6"],3),N([13],["2"],3),N([14, 15],["1", "5"],3,{"u":1}),N([16],["5"],2),N([17],["3"],2),N([18],["3"],4)],
+ 3:[N([1],["5"],3),N([2],["2"],4),N([3],["4"],4),N([4],["1"],3),N([5],["4"],3),N([6],["4"],3),N([7],["5"],3),N([8],["3"],3),N([9],["5"],3),N([10],["2"],3),N([11],["3"],3),N([12],["4"],3),N([13],["5"],3),N([14],["3"],3),N([15],["2"],3),N([16],["1"],3)],
+ 4:[N([1],["1"],4),N([2],["2"],3),N([3],["4"],3),N([4],["4"],4),N([5],["4"],3),N([6],["1"],3),N([7],["4"],3),N([8],["2"],3),N([9],["2"],4),N([10],["4"],4),N([11],["1"],3),N([12],["4"],3),N([13],["2"],3),N([14],["3"],4),N([15],["3"],3)],
+}},
 };
 /* 数学：写真採点用の正解表（KEYS）から、番号入力用の正解表を作る（同じ正解・配点・採点ルール） */
 Object.keys(KEYS).forEach(id=>{if(KEYN[id])return;const k=KEYS[id],q={};
@@ -1190,16 +1396,24 @@ const keyN=s=>KEYN[s.setId+':'+s.subject]||null;
 const normA=v=>String(v==null?'':v).replace(/[０-９ａ-ｚＡ-Ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[\s,、・]/g,'').replace(/[−ー―‐–—－]/g,'-').toLowerCase();
 function gradeN(g,inp){
  const v=g.n.map(n=>normA(inp[n]));let s=0,ok=false;
+ if(g.req&&normA(inp[g.req.n])!==g.req.a)return {g,ok:false,s:0,v};
+ if(g.cond){ok=v[0]===g.cond.m[normA(inp[g.cond.n])];if(ok)s=g.p;return {g,ok,s,v};}
  if(g.dep){ok=g.dep.x.includes(v[0])&&v[1]===g.dep.y[v[0]];if(ok)s=g.p;}
  else if(g.pair){const m=v.filter((c,i)=>c===g.a[i]).length;ok=m===g.a.length;s=ok?g.p:(m===1?g.pair:0);}
  else if(g.u){const pool=g.a.slice();let m=0;v.forEach(c=>{const j=pool.indexOf(c);if(j>=0){pool.splice(j,1);m++;}});
   ok=m===g.a.length;if(ok)s=g.p;else if(g.e)s=g.e*m;}
  else{ok=v.every((c,i)=>c===g.a[i]||(i===0&&g.ok&&g.ok.includes(c)));
   if(ok)s=g.p;else if(g.alt&&g.n.length===1&&g.alt.includes(v[0]))s=g.aq;}
+ if(!ok){
+  if(g.am&&g.n.length===1&&g.am[v[0]]!=null)s=g.am[v[0]];
+  if(g.altc)g.altc.forEach(c=>{if(v.every((x,i)=>x===c.a[i]))s=Math.max(s,c.p);});
+  if(g.part)g.part.forEach(c=>{if(c.n.every(n=>{const i=g.n.indexOf(n);return i>=0&&v[i]===g.a[i];}))s=Math.max(s,c.p);});
+ }
  return {g,ok,s,v};
 }
 function expN(g){
  const L=g.n.join('・');
+ if(g.cond)return Object.keys(g.cond.m).map(k=>`${g.cond.n}が${k}なら${g.cond.m[k]}`).join('、');
  if(g.dep)return `${g.n[0]}は1か2。${g.n[0]}が1なら${g.n[1]}は${g.dep.y['1']}、2なら${g.n[1]}は${g.dep.y['2']}`;
  let t=g.a.join(isMath(cur.subject)?'':'・').replace(/-/g,'−');
  if(g.u)t+='（順序は問いません）';
@@ -1211,7 +1425,12 @@ function noteN(g){
  if(g.e)t.push('1つ'+g.e+'点');
  if(g.alt)t.push(g.alt.join('・')+'を答えても'+g.aq+'点');
  if(g.pair)t.push('片方だけ正解なら'+g.pair+'点');
- if(g.n.length>1&&!g.u&&!g.dep&&!g.pair&&!g.e)t.push('全部正解で得点');
+ if(g.am)t.push(Object.keys(g.am).map(k=>k+'を答えると'+g.am[k]+'点').join('・'));
+ if(g.altc)g.altc.forEach(c=>t.push(c.a.join('・')+'の組でも'+c.p+'点'));
+ if(g.part)g.part.forEach(c=>t.push(c.n.join('・')+'だけ正解なら'+c.p+'点'));
+ if(g.req)t.push(g.req.n+'で'+g.req.a+'を答えた場合のみ得点');
+ if(g.cond)t.push(g.cond.n+'の答えに合う場合のみ得点');
+ if(g.n.length>1&&!g.u&&!g.dep&&!g.pair&&!g.e&&!g.cond)t.push('全部正解で得点');
  return t.join('・');
 }
 const normMark=v=>String(v==null?'':v).replace(/[\s,、・]/g,'').replace(/[−ー―‐–—－]/g,'-').toLowerCase();
@@ -1377,13 +1596,13 @@ function scanResult(){
 }
 function drawScan(){
  const ov=document.getElementById('scanov'),k=keyOf(cur);
- let h=`<div class="scbox"><div class="scrow"><b>📷 解答用紙の写真で採点</b><button class="sec sm" data-sc="close" type="button">閉じる</button></div>
- <p class="muted">${esc(cur.subject==='IIBC'?(cur.course==='old'?'数学ⅡB':'数学ⅡBC'):SUBJ[cur.subject])}・${esc(setLabel(cur))}。正解表：${esc(k.src)}</p>`;
+ let h=`<div class="scbox"><div class="scrow"><b>${ICO.cam}解答用紙の写真で採点</b><button class="sec sm" data-sc="close" type="button">閉じる</button></div>
+ <p class="muted">${esc(cur.subject==='IIBC'?(cur.course==='old'?'数学ⅡB':'数学ⅡBC'):(cur.course==='old'&&OLDNM[cur.subject]?OLDNM[cur.subject]+'（旧課程）':SUBJ[cur.subject]))}・${esc(setLabel(cur))}。正解表：${esc(k.src)}</p>`;
  const have=Object.keys(scan.marks).length>0;
  if(!have){
-  h+=`<p style="margin:6px 0">解答用紙の写真（第1面・第2面）を選んでください。まっすぐ・明るく・用紙全体が入るように撮ると正確です。赤ペンの書き込みがあっても、塗りつぶしだけを読み取ります。</p>
+  h+=`<p style="margin:8px 0">解答用紙の写真（第1面・第2面）を選んでください。まっすぐ・明るく・用紙全体が入るように撮ると正確です。赤ペンの書き込みがあっても、塗りつぶしだけを読み取ります。</p>
   <label class="fileb">写真を選ぶ／撮る（複数可）<input type="file" accept="image/*" multiple data-sc="files" hidden></label>
-  ${scan.files.map((f,i)=>`<div class="scrow" style="margin:6px 0"><span class="muted">写真${i+1}：</span><select data-sc="face" data-i="${i}"><option value="auto"${scan.faces[i]==='auto'?' selected':''}>面を自動で判定</option><option value="1"${scan.faces[i]==='1'?' selected':''}>第1面（解答欄 1〜3）</option><option value="2"${scan.faces[i]==='2'?' selected':''}>第2面（解答欄 4〜7）</option></select></div>`).join('')}
+  ${scan.files.map((f,i)=>`<div class="scrow" style="margin:8px 0"><span class="muted">写真${i+1}：</span><select data-sc="face" data-i="${i}"><option value="auto"${scan.faces[i]==='auto'?' selected':''}>面を自動で判定</option><option value="1"${scan.faces[i]==='1'?' selected':''}>第1面（解答欄 1〜3）</option><option value="2"${scan.faces[i]==='2'?' selected':''}>第2面（解答欄 4〜7）</option></select></div>`).join('')}
   ${scan.err?`<p class="bad">${esc(scan.err)}</p>`:''}
   <button class="pri" type="button" data-sc="run"${scan.files.length&&!scan.busy?'':' disabled'}>${scan.busy?'読み取り中…（数秒）':'読み取って採点'}</button>
   <p class="muted">写真はこの端末の中だけで解析します（外部やAIには送りません）。正解の判定はこのアプリの正解表で行います。</p>`;
@@ -1391,7 +1610,7 @@ function drawScan(){
   const res=scanResult();let tot=0,mx=0;const EB=elBlock(res,scan,'scan'),ELS=elInfo().secs;
   h+=`<p class="muted">読み取り結果を確認してください。<b>⚠の設問は読み取りに自信がない所</b>です。用紙と見比べて、違っていたら入力欄を直すと採点が更新されます（−は「-」、空欄は空）。</p>
   ${scan.warn.length?`<p class="bad">${esc(scan.warn.join(' '))}</p>`:''}${EB.h}
-  <details><summary>読み取り位置の確認画像（緑＝読み取った塗り／橙＝要確認）</summary>${scan.pre.map(u=>`<img src="${u}" style="width:100%;margin:6px 0;border:1px solid var(--line,#ddd);border-radius:6px" alt="">`).join('')}</details>`;
+  <details><summary>読み取り位置の確認画像（緑＝読み取った塗り／橙＝要確認）</summary>${scan.pre.map(u=>`<img src="${u}" style="width:100%;margin:8px 0;border:1px solid var(--line,#ddd);border-radius:8px" alt="">`).join('')}</details>`;
   Object.keys(k.q).forEach(q=>{
    const r=res[q];
    if(!r){h+=`<div class="scq"><b>${secNm(q)}</b> <span class="muted">マークなし（未解答・未選択として扱います）</span></div>`;return;}
@@ -1452,7 +1671,7 @@ function elBlock(res,st,who){
  const {secs,need}=elInfo();if(!need)return {h:'',use:null,ok:true};
  const ans=secs.filter(q=>res[q]);const use=elPick(res,st.sel);
  let h=`<div class="scq" style="border-color:var(--warn)"><b>選択問題：${secNms(secs)}から${need}題を選ぶ</b>`;
- if(ans.length>need)h+=`<p class="muted" style="margin:4px 0">${ans.length}題に解答が入っています。実際に選んだ${need}題にチェックしてください（初めは得点の高い順に入れてあります）。選ばなかった大問は、得点に入れません。</p>`+ans.map(q=>`<label class="chk" style="display:block;margin:6px 0"><input type="checkbox" data-esel="${who}" data-q="${q}"${use.includes(q)?' checked':''}> ${secNm(q)}（${res[q].sc}/${res[q].mx}点）</label>`).join('')+(use.length===need?'':`<p class="bad" style="margin:4px 0">いま${use.length}題です。${need}題にしてください。</p>`);
+ if(ans.length>need)h+=`<p class="muted" style="margin:4px 0">${ans.length}題に解答が入っています。実際に選んだ${need}題にチェックしてください（初めは得点の高い順に入れてあります）。選ばなかった大問は、得点に入れません。</p>`+ans.map(q=>`<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" data-esel="${who}" data-q="${q}"${use.includes(q)?' checked':''}> ${secNm(q)}（${res[q].sc}/${res[q].mx}点）</label>`).join('')+(use.length===need?'':`<p class="bad" style="margin:4px 0">いま${use.length}題です。${need}題にしてください。</p>`);
  else if(ans.length<need)h+=`<p class="bad" style="margin:4px 0">解答が入っている選択問題は${ans.length}題だけです（${need}題必要）。このままだと、通しの記録としては未完了になります。</p>`;
  else h+=`<p class="muted" style="margin:4px 0">解答のある${secNms(ans)}を、選んだ問題として採点します。</p>`;
  return {h:h+'</div>',use,ok:use.length===need||ans.length<need};
@@ -1514,12 +1733,12 @@ function entResult(){
 }
 function drawEnt(){
  const ov=document.getElementById('entov'),k=keyN(cur);
- const sbn=cur.subject==='JO'?'情報Ⅰ':SUBJ[cur.subject];
- let h=`<div class="scbox"><div class="scrow"><b>✏️ 番号を入力して採点</b><button class="sec sm" data-en="close" type="button">閉じる</button></div>
+ const sbn=cur.subject==='JO'?'情報Ⅰ':(cur.course==='old'&&OLDNM[cur.subject]?OLDNM[cur.subject]+'（旧課程）':SUBJ[cur.subject]);
+ let h=`<div class="scbox"><div class="scrow"><b>${ICO.pen}番号を入力して採点</b><button class="sec sm" data-en="close" type="button">閉じる</button></div>
  <p class="muted">${esc(sbn)}・${esc(setLabel(cur))}。正解表：${esc(k.src)}</p>`;
  if(ent.phase==='in'){
   const EI=elInfo();
-  h+=`<p style="margin:6px 0">自分がマークした番号を、解答番号ごとに入力してください（空欄は無解答）。入力したら下の「採点する」を押します。</p>`+(EI.need?`<p class="onbp" style="margin:4px 0"><b>選択問題：${secNms(EI.secs)}から${EI.need}題を選びます。</b>選んだ問題だけ入力してください（選ばなかった問題は空のままで大丈夫です）。</p>`:'');
+  h+=`<p style="margin:8px 0">自分がマークした番号を、解答番号ごとに入力してください（空欄は無解答）。入力したら下の「採点する」を押します。</p>`+(EI.need?`<p class="onbp" style="margin:4px 0"><b>選択問題：${secNms(EI.secs)}から${EI.need}題を選びます。</b>選んだ問題だけ入力してください（選ばなかった問題は空のままで大丈夫です）。</p>`:'');
   Object.keys(k.q).forEach(q=>{
    const m=ent.marks[q]||{};const tot=k.q[q].reduce((a,g)=>a+g.p,0);
    h+=`<div class="scq"><b>${secNm(q)}</b>${EI.secs.includes(q)?' <span class="bad">選択</span>':''} <span class="muted">（${tot}点）</span><div>`;
@@ -1594,7 +1813,7 @@ document.addEventListener('input',e=>{
 function renderForm(){
  const s=cur,locked=sessions.some(x=>x.id===s.id)||s.rows.some(r=>isNum(r.score)||r.memo);
  const free=isFree(s),nt=!!(CFG[s.subject]||{}).notime;
- const subs=GROUPS.map(g=>`<optgroup label="${g[0]}">${g[1].map(k=>opt(k,(k==='IIBC'&&s.course==='old')?'数学ⅡB（旧課程）':SUBJ[k],k===s.subject)).join('')}</optgroup>`).join('');
+ const subs=GROUPS.map(g=>`<optgroup label="${g[0]}">${g[1].map(k=>opt(k,(k==='IIBC'&&s.course==='old')?'数学ⅡB（旧課程）':(s.course==='old'&&OLDNM[k]?OLDNM[k]+'（旧課程）':SUBJ[k]),k===s.subject)).join('')}</optgroup>`).join('');
  const sets='<optgroup label="新課程（R7〜）">'+setsFor(s.subject).filter(x=>x.course==='new').map(x=>opt(x.id,x.name,x.id===s.setId)).join('')+'</optgroup><optgroup label="旧課程（R3〜R6）">'+setsFor(s.subject).filter(x=>x.course==='old').map(x=>opt(x.id,(x.id==='OLD'&&!isMath(s.subject))?'過去年度・その他（大問を自由に設定）':x.name,x.id===s.setId)).join('')+'</optgroup>';
  const CHIPL={JA:'国語',ER:'英語R',EL:'英語L',IA:'数学ⅠA',IIBC:(s.course==='old'?'数学ⅡB':'数学ⅡBC'),CH:'化学',BI:'生物',PE:'公共・政経',JO:'情報Ⅰ',PH:'物理',ES:'地学',KS:'理科基礎',GE:'地理',JH:'日本史',WH:'世界史',ET:'倫理',GS:'地公総合'};
  const chips=DISP.map(k=>{const ix=ORDER.indexOf(k);return (!subjOn(k)&&k!==s.subject)?'':`<button type="button" class="chip${k===s.subject?' on':''}" data-chip="subject" data-v="${k}" style="--c:${COLS[ix]}"${locked?' disabled':''}>${CHIPL[k]}</button>`;}).join('');
@@ -1617,11 +1836,11 @@ function renderForm(){
  <label class="chk"><input type="checkbox" data-s="clockSync"${s.clockSync?' checked':''}>時計を本番と同じ時刻に合わせて始めた（数学：①13:00／②15:00）</label>
  <label class="chk"><input type="checkbox" data-s="keptOrder"${s.keptOrder?' checked':''}>事前に決めた順番どおりに解いた</label>
  <label class="chk"><input type="checkbox" data-s="markBatch"${s.markBatch?' checked':''}>マークを大問ごとにまとめて塗り、問題番号を確認した</label>
- <div class="fl" style="margin-top:6px"><span>空欄のまま出した解答欄の数</span>${pk('s','blanks',s.blanks)}</div>
- <p class="muted" style="margin:6px 0 0">数学の目標時間と打ち切り時刻は、紙「得点力の作り方」のタイムテーブル（資料タブ）です。数学以外の目標時間は配点に比例した初期値です。各大問の「解く順」を入れると、その順で打ち切り時刻を計算します。</p></div>`}`;
- h+=keyOf(s)?`<div class="card"><button class="pri" type="button" data-act="scan" style="width:100%">📷 解答用紙の写真で採点する</button><p class="muted" style="margin:6px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。</p></div>`:'';
- h+=keyN(s)?`<div class="card"><button class="pri" type="button" data-act="ent" style="width:100%">✏️ 番号を入力して採点する</button><p class="muted" style="margin:6px 0 0">マークした番号を入力すると、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。数学は、ア・イ…の解答欄ごとに数字（−は「-」、選択肢はa〜d）を入れます。</p></div>`:'';
- h+=`<div class="card" style="padding:10px 14px"><b><span class="stp">2</span>大問ごとに記録</b><span class="muted"> ／ 得点と所要時間は数字を回して決定</span></div>`;
+ <div class="fl" style="margin-top:8px"><span>空欄のまま出した解答欄の数</span>${pk('s','blanks',s.blanks)}</div>
+ <p class="muted" style="margin:8px 0 0">数学の目標時間と打ち切り時刻は、紙「得点力の作り方」のタイムテーブル（資料タブ）です。数学以外の目標時間は配点に比例した初期値です。各大問の「解く順」を入れると、その順で打ち切り時刻を計算します。</p></div>`}`;
+ h+=keyOf(s)?`<div class="card"><button class="pri" type="button" data-act="scan" style="width:100%">${ICO.cam}解答用紙の写真で採点する</button><p class="muted" style="margin:8px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。</p></div>`:'';
+ h+=keyN(s)?`<div class="card"><button class="pri" type="button" data-act="ent" style="width:100%">${ICO.pen}番号を入力して採点する</button><p class="muted" style="margin:8px 0 0">マークした番号を入力すると、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。数学は、ア・イ…の解答欄ごとに数字（−は「-」、選択肢はa〜d）を入れます。</p></div>`:'';
+ h+=`<div class="card" style="padding:8px 16px"><b><span class="stp">2</span>大問ごとに記録</b><span class="muted"> ／ 得点と所要時間は数字を回して決定</span></div>`;
  s.rows.forEach((r,i)=>{
   const tags=(TAGS[s.subject]||[]).slice();if(r.tag&&r.tag!==UNSET&&!tags.includes(r.tag))tags.push(r.tag);
   const nat=s.setId==='R8H'&&NAT[s.subject]?NAT[s.subject][r.sec]:null;
@@ -1637,10 +1856,10 @@ function renderForm(){
   <div class="causew" hidden><span class="lab">${isMath(s.subject)?'失点の原因（当てはまるものすべて）':'失点の原因（1つ選ぶ）'}</span><div class="chips wrap" style="margin:0">${(isMath(s.subject)?MCAUSES:CAUSES.filter(c=>c[0])).map(c=>`<button type="button" class="cc" data-cc="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
   <input type="hidden" data-f="cause" value="${esc(r.cause||'')}">
   <label class="chk revw" style="margin-top:8px"><input type="checkbox" data-f="rev"${r.rev?' checked':''}>この間違いを確認した（解説を読んで理解／直し終えた）</label>
-  <label class="csubw" style="margin-top:6px">計算ミスの内訳<select data-f="csub">${CSUB.map(c=>opt(c,c||'（選択）',c===r.csub)).join('')}</select></label></div>
+  <label class="csubw" style="margin-top:8px">計算ミスの内訳<select data-f="csub">${CSUB.map(c=>opt(c,c||'（選択）',c===r.csub)).join('')}</select></label></div>
   <details class="more"${(r.tag===UNSET||r.memo||r.guess)?' open':''}><summary>分野・メモ${nt?'':'・目標時間'}</summary>
-  <label style="margin-top:6px">分野<select data-f="tag">${opt(UNSET,UNSET,r.tag===UNSET)}${tags.map(t=>opt(t,t,t===r.tag)).join('')}</select></label>
-  ${nt?'':`<div class="g2" style="margin-top:6px"><div class="fl"><span>目標(分)</span>${pk('r','target',r.target)}</div><div class="fl"><span>解く順</span>${pk('r','order',r.order)}</div></div>`}
+  <label style="margin-top:8px">分野<select data-f="tag">${opt(UNSET,UNSET,r.tag===UNSET)}${tags.map(t=>opt(t,t,t===r.tag)).join('')}</select></label>
+  ${nt?'':`<div class="g2" style="margin-top:8px"><div class="fl"><span>目標(分)</span>${pk('r','target',r.target)}</div><div class="fl"><span>解く順</span>${pk('r','order',r.order)}</div></div>`}
   <label class="chk"><input type="checkbox" data-f="guess"${r.guess?' checked':''}>当て推量で正解した設問あり（要復習）</label>
   <label>ミスノート（一行メモ）<input type="text" data-f="memo" value="${esc(r.memo)}" placeholder="例：符号を写し間違えた"></label></details></div>`;
  });
@@ -1781,12 +2000,12 @@ function renderHist(){
  const vis=sessions.filter(x=>subjOn(x.subject));
  const l=sessions.filter(x=>histSubj==='ALL'?subjOn(x.subject):x.subject===histSubj).sort(cmp).reverse();
  const used=ORDER.filter(k=>subjOn(k)&&sessions.some(x=>x.subject===k));
- let h=vis.length?`<div class="chips wrap" style="margin:0 0 10px"><button type="button" class="chip${histSubj==='ALL'?' on':''}" data-hf="ALL">全科目（${vis.length}）</button>${used.map(k=>`<button type="button" class="chip${histSubj===k?' on':''}" data-hf="${k}">${esc(SS[k])}（${sessions.filter(x=>x.subject===k).length}）</button>`).join('')}</div>`:'';
+ let h=vis.length?`<div class="chips wrap" style="margin:0 0 8px"><button type="button" class="chip${histSubj==='ALL'?' on':''}" data-hf="ALL">全科目（${vis.length}）</button>${used.map(k=>`<button type="button" class="chip${histSubj===k?' on':''}" data-hf="${k}">${esc(SS[k])}（${sessions.filter(x=>x.subject===k).length}）</button>`).join('')}</div>`:'';
  if(!l.length)h+='<div class="card nodata"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>まだ記録がありません</b><p class="muted">過去問を解いたら、ここに並びます。</p><button class="pri" type="button" data-go="rec">記録する</button></div>';
  l.forEach(s=>{
   const c=calc(s),set=setOf(s.setId),avg=set.avg&&set.avg[s.subject];
   const same=sessions.filter(x=>x.setId===s.setId&&x.subject===s.subject).sort(cmp);
-  h+=`<div class="card hc" style="--c:${COLS[ORDER.indexOf(s.subject)]}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:16px">${esc(SUBJ[s.subject])}${s.course==='old'&&s.subject==='IIBC'?'（ⅡB）':''}</b><div class="muted">${esc(s.date)}　${esc(setLabel(s))}</div></div><div style="text-align:right"><span style="font-size:24px;font-weight:700">${f1(c.score)}</span><span class="pts">/${c.max}</span>${c.complete?`<div class="pill">${f1(c.norm)}%</div>`+wishGap(c.norm):''}</div></div>
+  h+=`<div class="card hc" style="--c:${COLS[ORDER.indexOf(s.subject)]}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:16px">${esc(s.course==='old'&&OLDNM[s.subject]?OLDNM[s.subject]+'（旧課程）':SUBJ[s.subject])}${s.course==='old'&&s.subject==='IIBC'?'（ⅡB）':''}</b><div class="muted">${esc(s.date)}　${esc(setLabel(s))}</div></div><div style="text-align:right"><span style="font-size:24px;font-weight:700">${f1(c.score)}</span><span class="pts">/${c.max}</span>${c.complete?`<div class="pill">${f1(c.norm)}%</div>`+wishGap(c.norm):''}</div></div>
   <div style="margin:4px 0">${s.course==='old'?'<span class="badge">旧課程</span>':''}<span class="badge">${s.mode==='full'?'通し':'大問単位'}</span><span class="badge">${esc(s.redo)}回目</span>${c.complete?'':'<span class="badge">未完</span>'}${(()=>{const L=s.rows.filter(r=>rowActive(s,r)&&r.pts-(+r.score)>0);if(!L.length)return '';const d=L.filter(r=>r.rev).length;return `<span class="badge" style="${d===L.length?'background:#dcfce7;color:#166534':'background:#fef3c7;color:#92400e'}">見直し ${d}/${L.length}</span>`;})()}${(()=>{const q=cutStats(s);return q.n?'<span class="badge">打ち切り '+(q.n-q.o)+'/'+q.n+'</span>':'';})()}${s.markErr?'<span class="badge">マーク転記ミス</span>':''}</div>
   <div class="muted">${c.mins?'解答 '+f1(c.mins)+'分':''}${s.review!==''&&s.review!=null?'　見直し '+esc(s.review)+'分':''}${c.complete&&avg!=null?'　公式平均との差 '+(c.norm-avg>=0?'+':'')+f1(Math.round((c.norm-avg)*10)/10)+'点':''}${same.length>1?'　同じ問題 '+same.length+'件中 '+(same.indexOf(same.find(x=>x.id===s.id))+1)+'件目':''}</div>
   <details data-sid="${esc(s.id)}"><summary>大問ごとの内訳</summary><div class="sx"><table><tr><th>大問</th><th>分野</th><th>得点</th><th>時間</th><th>失点原因</th><th>確認</th></tr>`;
@@ -1829,7 +2048,7 @@ function renderAna(){
  <label>科目<select id="a-subj">${sel('s',[['ALL','全科目'],...DISP.filter(subjOn).map(k=>[k,SUBJ[k]])],ana.subj)}</select></label>
  <label>期間<select id="a-rec">${sel('r',[[0,'全期間'],[5,'直近5回'],[10,'直近10回']],ana.recent)}</select></label>
  <label>旧課程<select id="a-old">${sel('o',[['0','含めない'],['1','含める']],ana.old?'1':'0')}</select></label></div>
- <p class="muted" style="margin:6px 0 0">対象：${l.length}件の記録</p></div><!--HL-->`;
+ <p class="muted" style="margin:8px 0 0">対象：${l.length}件の記録</p></div><!--HL-->`;
  /* trend */
  const trendCard=(course,title)=>{
   const full=sessions.filter(s=>s.course===course).slice().sort(cmp).map(s=>({s,c:calc(s)})).filter(x=>x.c.complete);
@@ -1917,7 +2136,33 @@ function renderAna(){
 const WLS='kyotsu-wish-v1';let wish=[],wishTs=0;
 try{const o=JSON.parse(localStorage.getItem(WLS)||'null');if(o&&Array.isArray(o.list)){wish=o.list;wishTs=o.ts||0;}}catch(e){}
 function wishSave(keepTs){if(!keepTs||!wishTs)wishTs=Date.now();try{localStorage.setItem(WLS,JSON.stringify({list:wish,ts:wishTs}));}catch(e){}
- if(dbCol){try{window.__db.doc(dbPath+'/__wish').set({id:'__wish',list:wish,ts:wishTs}).catch(()=>{});}catch(e){}}}
+ if(dbCol){try{window.__db.doc(dbPath+'/__wish').set({id:'__wish',list:wish,ts:wishTs}).catch(()=>{});}catch(e){}}
+ try{if(typeof reqSync==='function')reqSync();}catch(e){}}
+
+/* ---------- 第1志望の必要科目（公開情報で確認できた大学・学部だけ） ---------- */
+const REQ=[
+ {u:'東北',f:'農',fixed:['JA','ER','EL','IA','IIBC','JO'],sci:2,soc:1,note:'理科は物理・化学・生物・地学から2科目（基礎は不可）。地歴公民は1科目（地歴公民は第1解答科目で判定）。'},
+ {u:'東北',f:'理',fixed:['JA','ER','EL','IA','IIBC','JO'],sci:2,soc:1,note:'理科は物理・化学・生物・地学から2科目（基礎は不可）。地歴公民は1科目。'}
+];
+const REQK='kyotsu-req-v1';
+function wishReq(w){return (w&&w.t==='p')?(REQ.find(r=>r.u===w.u&&r.f===w.f)||null):null;}
+function reqText(w){
+ const r=wishReq(w);
+ if(!r)return w?`第1志望（${esc(wishLabel(w))}）の必要科目は、まだ自動入力に対応していません（確認できていません）。受ける科目を自分で選んでください。`:'';
+ return `第1志望（${esc(w.u)}　${esc(w.f)}）の共通テストは、国語・英語（リーディングとリスニング）・数学ⅠA・数学ⅡBC・情報Ⅰが必要です。これらを自動で選びました。<b>理科を${r.sci}科目、地歴公民を${r.soc}科目</b>、受けるものを選んでください。${esc(r.note)}<br><span class="muted" style="font-size:12px">2027年度入試情報（Benesse マナビジョン）で確認しました。出願前に、必ず大学の募集要項で確認してください。</span>`;
+}
+function reqApply(force){
+ const w=wish[0],r=wishReq(w);if(!r)return false;
+ const key=r.u+'|'+r.f;let last='';try{last=localStorage.getItem(REQK)||'';}catch(e){}
+ if(!force&&key===last)return false;
+ try{localStorage.setItem(REQK,key);}catch(e){}
+ if(!Array.isArray(prefs.subj))return false;
+ let ch=false;r.fixed.forEach(k=>{if(!prefs.subj.includes(k)){prefs.subj.push(k);ch=true;}});
+ if(ch){prefs.subj=ORDER.filter(k=>prefs.subj.includes(k));prefSave();}
+ return ch;
+}
+function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('第1志望の必要科目（国語・英語・数学・情報）を、受ける科目に追加しました');}}catch(e){}}
+
 const nz=t=>String(t||'').normalize('NFKC').toLowerCase();
 let wq={k:'p',q:'',d:'',r:''},WIDX=null;
 function widx(){if(WIDX)return WIDX;WIDX={p:SCH.pub.map(r=>nz(r[0]+' '+r[2]+' '+r[3]+' '+r[1]+'日程')),v:SCH.pri.map(r=>nz(r[0]+' '+r[1]+' '+SCH.cats[r[4]]))};if(window.SCHK)WIDX.c=SCHK.rows.map(r=>nz(r[0]+' '+r[1]+' '+r[2]+' 共テ利用'));return WIDX;}
@@ -1943,7 +2188,7 @@ const wBorder=w=>(w&&(w.t==='p'||w.t==='c')&&w.r)?w.r:null;
 function wishGap(norm){
  const i=wish.findIndex(w=>wBorder(w));if(i<0||!isNum(norm))return '';
  const d=Math.round((norm-wish[i].r)*10)/10;
- return `<div class="muted" style="font-size:11px;margin-top:2px">第${i+1}志望ボーダー${wish[i].r}%：<b style="color:${d>=0?'#16a34a':'#dc2626'}">${d>=0?'+':''}${f1(d)}</b></div>`;
+ return `<div class="muted" style="font-size:12px;margin-top:2px">第${i+1}志望ボーダー${wish[i].r}%：<b style="color:${d>=0?'#16a34a':'#dc2626'}">${d>=0?'+':''}${f1(d)}</b></div>`;
 }
 let goalWish=0;
 function gapCard(pick){
@@ -1974,7 +2219,7 @@ function wishCard(std){
   h+=`<div class="wi"><div class="wih"><b>第${i+1}志望</b>　${esc(wishLabel(w))}</div><div class="muted wib">${wishInfo(w,std)}</div>
   <div class="scrow"><span><button class="sec sm" type="button" data-w="up" data-i="${i}"${i?'':' disabled'}>↑</button><button class="sec sm" type="button" data-w="down" data-i="${i}"${i<wish.length-1?'':' disabled'}>↓</button></span><button class="sec sm" type="button" data-w="del" data-i="${i}">削除</button></div></div>`;
  });
- h+=`<button class="pri" type="button" data-w="open" style="width:100%;margin-top:6px">＋ 志望校を追加する</button>
+ h+=`<button class="pri" type="button" data-w="open" style="width:100%;margin-top:8px">＋ 志望校を追加する</button>
  <p class="muted">出典：河合塾「2027年度入試難易予想一覧表／ランキング表（方式別ランク）」。国公立は全学部・全日程が入っています。私立は、共テ利用方式を全学部・全地区で探せます。個別試験の偏差値は、理・工・農・医歯薬保健系のみです。ボーダーは合否の可能性が50%で分かれるライン（2026年11月現在の予想）で、今後変わることがあります。国公立の得点率は大学ごとの配点で出した率なので、標準配点の得点率との比較はあくまで目安です。</p></div>`;
  return h;
 }
@@ -1982,7 +2227,7 @@ function wishFrom(i){if(wq.k==='p'){const r=SCH.pub[i];return {t:'p',u:r[0],d:r[
 const wkey=w=>w.t==='p'||w.t==='c'?[w.t==='c'?'c':'p',w.u,w.f,w.s].join('|'):w.t==='v'?'v|'+w.u+'|'+w.nm:'x|'+w.text;
 const wHas=w=>wish.some(x=>wkey(x)===wkey(w));
 let wtT;function wtoast(m,bad){const t=document.getElementById('wtoast');if(!t)return;t.textContent=m;t.className='wtoast'+(bad?' bad':'');t.hidden=false;clearTimeout(wtT);wtT=setTimeout(()=>{t.hidden=true;},1800);}
-function wishStat(){return wish.length?`<div class="wstrip"><b>登録中 ${wish.length}/12</b>${wish.map((w,i)=>`<div class="wsr"><span>${i+1}. ${esc(wishLabel(w))}</span><button type="button" data-w="wdel" data-i="${i}">外す</button></div>`).join('')}</div>`:'<div class="muted" style="margin:6px 0;font-size:13px">まだ志望校は登録されていません</div>';}
+function wishStat(){return wish.length?`<div class="wstrip"><b>登録中 ${wish.length}/12</b>${wish.map((w,i)=>`<div class="wsr"><span>${i+1}. ${esc(wishLabel(w))}</span><button type="button" data-w="wdel" data-i="${i}">外す</button></div>`).join('')}</div>`:'<div class="muted" style="margin:8px 0;font-size:13px">まだ志望校は登録されていません</div>';}
 function wishRefresh(){const r=document.getElementById('wres'),t=document.getElementById('wstat');if(r)r.innerHTML=wishResults();if(t)t.innerHTML=wishStat();}
 function wishResults(){
  const ix=widx()[wq.k],ts=nz(wq.q).split(/\s+/).filter(Boolean),src=wq.k==='p'?SCH.pub:wq.k==='c'?(window.SCHK?SCHK.rows:[]):SCH.pri,out=[];let cnt=0;
@@ -2001,9 +2246,12 @@ function wishResults(){
   h+=`<button type="button" class="wres${added?' on':''}" data-w="${added?'wdelk':'add'}" data-i="${i}"><b>${added?'✓ 登録済み（もう一度押すと外す）　':''}${esc(lab)}</b><span class="muted">${esc(info)}</span></button>`;});
  return h;
 }
+function needS(cb){if(window.SCH)return cb();if(window.__sl){window.__sl.push(cb);return;}window.__sl=[cb];const sc=document.createElement('script');sc.src='schools.js';sc.onload=()=>{WIDX=null;const q=window.__sl;window.__sl=null;q.forEach(f=>f());};sc.onerror=()=>{window.__sl=null;const o=document.getElementById('wishov');if(o)o.innerHTML='<div class="scbox"><p class="muted">データを読み込めませんでした。通信を確認して、もう一度開いてください。</p><button class="pri" type="button" data-w="close">閉じる</button></div>';};document.head.appendChild(sc);}
 function openWish(){
  let ov=document.getElementById('wishov');if(!ov){ov=document.createElement('div');ov.id='wishov';document.body.appendChild(ov);}
- ov.hidden=false;document.body.style.overflow='hidden';drawWish();wishFit();
+ ov.hidden=false;document.body.style.overflow='hidden';
+ if(window.SCH){drawWish();wishFit();}
+ else{ov.innerHTML='<div class="scbox"><p class="muted" style="margin:16px 0">志望校のデータを読み込んでいます…</p></div>';wishFit();needS(()=>{if(!ov.hidden){drawWish();wishFit();}});}
 }
 function wishFit(){const ov=document.getElementById('wishov'),vv=window.visualViewport;if(!ov||ov.hidden||!vv)return;ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';ov.style.bottom='auto';const b=ov.querySelector('.scbox');if(b){const h=Math.floor(vv.height*0.97)+'px';b.style.height=h;b.style.maxHeight=h;}}
 if(window.visualViewport){visualViewport.addEventListener('resize',wishFit);visualViewport.addEventListener('scroll',wishFit);}
@@ -2012,13 +2260,13 @@ function drawWish(){
  const ov=document.getElementById('wishov');
  const rs=wq.k==='v'?SCH.cats:SCH.regions;
  ov.innerHTML=`<div class="scbox"><div id="wtoast" class="wtoast" hidden></div><div class="scrow"><b>志望校を追加</b><button class="pri sm" data-w="close" type="button">完了</button></div>
- <div class="scrow" style="justify-content:flex-start;gap:6px;flex-wrap:wrap"><button type="button" class="chip${wq.k==='p'?' on':''}" data-w="kind" data-v="p">国公立</button><button type="button" class="chip${wq.k==='v'?' on':''}" data-w="kind" data-v="v">私立（理・工・農・医系）</button><button type="button" class="chip${wq.k==='c'?' on':''}" data-w="kind" data-v="c">私立（共テ利用）</button></div>
- <input type="search" id="wq" placeholder="大学名・学部・学科（例：○○大 農、△△ 工）" value="${esc(wq.q)}" style="width:100%;font-size:16px;padding:8px;margin:6px 0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wsearch-q" enterkeyhint="search">
+ <div class="scrow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="chip${wq.k==='p'?' on':''}" data-w="kind" data-v="p">国公立</button><button type="button" class="chip${wq.k==='v'?' on':''}" data-w="kind" data-v="v">私立（理・工・農・医系）</button><button type="button" class="chip${wq.k==='c'?' on':''}" data-w="kind" data-v="c">私立（共テ利用）</button></div>
+ <input type="search" id="wq" placeholder="大学名・学部・学科（例：○○大 農、△△ 工）" value="${esc(wq.q)}" style="width:100%;font-size:16px;padding:8px;margin:8px 0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wsearch-q" enterkeyhint="search">
  <div class="g2"><label>${wq.k==='v'?'分野':'地区'}<select id="wr"><option value="">すべて</option>${rs.map((x,i)=>opt(i,x,wq.r!==''&&+wq.r===i)).join('')}</select></label>
  ${wq.k==='p'?`<label>日程<select id="wd"><option value="">すべて</option>${[['前','前期日程'],['中','中期日程'],['後','後期日程'],['別','別日程']].map(x=>opt(x[0],x[1],wq.d===x[0])).join('')}</select></label>`:'<span></span>'}</div>
  <div id="wstat">${wishStat()}</div>
  <div class="wscroll" id="wscroll"><div id="wres">${wishResults()}</div>
- <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b>リストにない学校を自分で書く</b>
+ <div style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><b>リストにない学校を自分で書く</b>
  <div class="scrow"><input type="text" id="wfree" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wfree-x" placeholder="例：○○大学 △△学部" style="flex:1;font-size:16px;padding:8px"><button class="sec" type="button" data-w="addfree">追加</button></div></div></div></div>`;
  wishFit();
 }
@@ -2056,21 +2304,22 @@ document.addEventListener('change',e=>{
 /* ---------- アカウント表示・科目の選択 ---------- */
 function renderAcct(){
  const b=document.getElementById('acctbtn');
- if(b){b.className=acct.state==='in'?'':'out';b.textContent=acct.state==='in'?('👤 '+(acct.name||'ログイン中')):(acct.state==='out'?(STANDALONE?'💾 この端末':'未ログイン'):'…');if(STANDALONE&&acct.state==='out')b.className='';}
+ if(b){b.className=acct.state==='in'?'':'out';b.innerHTML=acct.state==='in'?(ICO.user+esc(acct.name||'ログイン中')):(acct.state==='out'?(STANDALONE?ICO.disk+'この端末':'未ログイン'):'…');if(STANDALONE&&acct.state==='out')b.className='';}
  const c=document.getElementById('acctcard');if(!c)return;
  let h='<h2>'+(STANDALONE?'保存先':'アカウント')+'</h2>';
  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中${acct.name?'：'+esc(acct.name):''}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。別の端末でも同じ内容が見られます。ほかの人の記録とは分かれていて、見えません。</div><p class="muted" style="font-size:12px">別のアカウントでログインすると、この端末の表示はそのアカウントのものに切り替わります（前のアカウントの記録は混ざりません）。</p>`;
  else if(acct.state==='out'&&STANDALONE)h+=NEUTRAL;
  else if(acct.state==='out')h+=`<div class="wst" style="border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))"><b>ログインしていません</b><br>記録はこの端末のブラウザにだけ保存されます。Claude にログインして開くと、アカウントに保存されます。${acct.prevOwner?'<br><b>この端末には、以前ログインしたアカウントの記録が残っています。</b>ほかの人と端末を共有している場合は、下のボタンで消してください。':''}</div>`;
  else h+='<p class="muted">確認しています…</p>';
- h+=`<label style="margin-top:10px">メールアドレス<input type="email" id="emailin" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow"><span class="muted" id="emailmsg" style="font-size:12px">${prof.email?'登録済みです':'未登録'}。このアプリはメールを送りません。${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。':'この端末にだけ保存します。'}</span><button class="sec sm" type="button" data-set="email">保存</button></div>`;
- h+=`<div class="scrow" style="margin-top:6px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
+ h+=`<label style="margin-top:8px">メールアドレス<input type="email" id="emailin" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow"><span class="muted" id="emailmsg" style="font-size:12px">${prof.email?'登録済みです':'未登録'}。このアプリはメールを送りません。${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。':'この端末にだけ保存します。'}</span><button class="sec sm" type="button" data-set="email">保存</button></div>`;
+ h+=`<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
  c.innerHTML=h;
 }
+const RULE_NOTE='<p class="muted" style="font-size:12px;margin:8px 0 0">本番では、地歴公民は最大2科目、理科は最大2科目まで受けられます（令和9年度実施要項）。このアプリは練習用なので、どの科目も選べます。</p>';
 function subjChips(on){return SGROUPS.map(g=>`<div class="sgh">${g[0]}</div><div class="sjchips">${g[1].map(k=>{const ix=ORDER.indexOf(k);return `<button type="button" class="chip sj${subjOn(k)?' on':' off'}" data-sj="${k}" style="--c:${COLS[ix]}">${esc(SUBJ[k].replace(/（.*/,''))}</button>`;}).join('')}</div>`).join('');}
 function subjDraw(){
  const c=document.getElementById('subjcard');if(!c)return;
- c.innerHTML=`<h2>受ける科目</h2><p class="muted" style="margin:0 0 4px">共通テストで受ける科目だけを選びます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。外した科目の記録は消えません（また選べば出ます）。</p>${subjChips()}<div class="scrow"><button class="sec sm" type="button" data-sj="all">すべて選ぶ</button></div>`;
+ c.innerHTML=`<h2>受ける科目</h2><p class="muted" style="margin:0 0 4px">共通テストで受ける科目だけを選びます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。外した科目の記録は消えません（また選べば出ます）。</p>${subjChips()}<div class="scrow"><button class="sec sm" type="button" data-sj="all">すべて選ぶ</button>${wishReq(wish[0])?'<button class="sec sm" type="button" data-sj="req">第1志望の必要科目を選ぶ</button>':''}</div>${RULE_NOTE}${wish[0]?`<p class="muted" style="font-size:12px;margin:8px 0 0">${reqText(wish[0])}</p>`:''}`;
 }
 document.addEventListener('click',e=>{
  const w=e.target.closest&&e.target.closest('[data-acct=wipe]');
@@ -2079,6 +2328,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-sj]');if(!b)return;const v=b.dataset.sj;
  let cur_=Array.isArray(prefs.subj)?prefs.subj.slice():ORDER.slice();
  if(v==='all')cur_=ORDER.slice();
+ else if(v==='req'){const r=wishReq(wish[0]);if(!r)return;r.fixed.forEach(k=>{if(!cur_.includes(k))cur_.push(k);});cur_=ORDER.filter(k=>cur_.includes(k));}
  else{const i=cur_.indexOf(v);if(i>=0){if(cur_.length<=1&&!setupOpen()){toast('少なくとも1科目は選んでください');return;}cur_.splice(i,1);}else cur_.push(v);}
  prefs.subj=cur_.length===ORDER.length?null:ORDER.filter(k=>cur_.includes(k));if(!setupOpen())prefSave();
  subjDraw();if(document.getElementById('onbov')&&!document.getElementById('onbov').hidden)drawOnb();if(setupOpen())drawSetup();
@@ -2090,7 +2340,7 @@ document.addEventListener('click',e=>{
 function renderSet(){
  renderAcct();subjDraw();
  const w=document.getElementById('wishsum');
- if(w)w.innerHTML=`<h2>志望校</h2>${wish.length?wish.map((x,i)=>`<div class="muted" style="margin:3px 0">${i+1}. ${esc(wishLabel(x))}</div>`).join(''):'<p class="muted" style="margin:0 0 6px">まだ登録していません。</p>'}<div class="scrow" style="margin-top:8px"><button class="sec" type="button" data-act="wishopen">志望校を追加・変更する</button><button class="sec" type="button" data-go="goal">志望校タブを見る</button></div>`;
+ if(w)w.innerHTML=`<h2>志望校</h2>${wish.length?wish.map((x,i)=>`<div class="muted" style="margin:3px 0">${i+1}. ${esc(wishLabel(x))}</div>`).join(''):'<p class="muted" style="margin:0 0 8px">まだ登録していません。</p>'}<div class="scrow" style="margin-top:8px"><button class="sec" type="button" data-act="wishopen">志望校を追加・変更する</button><button class="sec" type="button" data-go="goal">志望校タブを見る</button></div>`;
  const g=document.getElementById('setguide');
  if(g)g.innerHTML=`<h2>使い方・初期設定</h2><p class="muted" style="margin:0 0 8px">使い方のガイドと、操作のデモを見られます。初期設定（志望校→受ける科目→メールアドレス）もやり直せます。</p><div class="scrow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="sec" type="button" data-act="guide">ガイドを開く</button><button class="sec" type="button" data-set="demo">操作のデモ</button><button class="sec" type="button" data-set="setup">初期設定をやり直す</button></div>`;
 }
@@ -2121,20 +2371,27 @@ const setupOpen=()=>{const o=document.getElementById('setupov');return !!(o&&!o.
 function drawSetup(){
  let ov=document.getElementById('setupov');if(!ov){ov=document.createElement('div');ov.id='setupov';document.body.appendChild(ov);}
  ov.hidden=false;document.body.style.overflow='hidden';
- const bar=`<div class="sbar">${[0,1,2].map(i=>`<i class="${i<=setupPage?'on':''}"></i>`).join('')}</div><div class="muted" style="font-size:12px;margin-bottom:4px">初期設定 ${setupPage+1} / 3</div>`;
- const nSel=Array.isArray(prefs.subj)?prefs.subj.length:ORDER.length;
+ const NP=4;
+ const bar=setupPage===0?'':`<div class="sbar">${[1,2,3].map(i=>`<i class="${i<=setupPage?'on':''}"></i>`).join('')}</div><div class="muted" style="font-size:12px;margin-bottom:8px">初期設定 ${setupPage} / 3</div>`;
  let body='',nextOk=true,nextLab='次へ',skip='';
  if(setupPage===0){
-  body=`<h1>① 志望校を登録</h1><p class="onbp">志望校を登録すると、河合塾のボーダー（合否50%のライン）と、あなたの過去問の結果を並べて見られます。第1志望から順に登録してください（12件まで）。</p><div id="setwish">${wish.length?`<div class="wstrip"><b>登録中 ${wish.length}/12</b>${wish.map((w,i)=>`<div class="wsr"><span>${i+1}. ${esc(wishLabel(w))}</span></div>`).join('')}</div>`:'<div class="muted" style="margin:8px 0">まだ登録していません</div>'}</div><button class="pri" type="button" data-su="wish" style="width:100%;margin-top:8px">${wish.length?'志望校を追加・変更する':'志望校を登録する'}</button>`;
-  skip=wish.length?'':'<button class="sec" type="button" data-su="next">あとで登録する</button>';
+  const fr=(ic,t,d)=>`<div class="wlc-r"><span class="wlc-i">${ICO[ic]}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`;
+  body=`<div class="wlc"><span class="wlc-logo"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>共テ過去問記録</h1><p class="wlc-sub">共通テストの過去問を解いたあとに、点数・時間・ミスの原因を記録して、弱点を見つけるアプリです。</p></div>
+  <div class="wlc-f">${fr('pen','記録する','年度と科目を選び、大問ごとの点数と時間、失点の原因（知識不足・計算ミスなど）を残します。')}${fr('cam','自動で採点する','答案の写真、または解答番号の入力から、大問ごとの点数を自動で入れます（正解表を登録してある年度）。')}${fr('chart','分析する','履歴と分析で、弱い分野や時間の使い方を見つけます。')}${fr('goal','志望校と比べる','河合塾のボーダーと、いまの得点率を並べて見られます。')}</div>
+  <p class="muted" style="font-size:12px;margin:8px 0 0">国語・英語・数学・理科・地歴公民・情報の全科目に対応しています。設定は約1分で、あとから変えられます。</p>`;
+  nextLab='はじめる';
  }else if(setupPage===1){
-  body=`<h1>② 共通テストで受ける科目</h1><p class="onbp">共通テストで受ける科目を、すべて選んでください。物理・地学・地理・歴史・倫理・外国語（英語以外）も選べます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p><p class="muted" style="font-size:12px">地歴公民・理科は、受ける科目すべてを選んでかまいません。あとから「設定」で変えられます。</p>${subjChips()}`;
+  body=`<h1>志望校を登録</h1><p class="onbp">志望校を登録すると、河合塾のボーダー（合否50%のライン）と、あなたの過去問の結果を並べて見られます。第1志望から順に登録してください（12件まで）。</p><div id="setwish">${wish.length?`<div class="wstrip"><b>登録中 ${wish.length}/12</b>${wish.map((w,i)=>`<div class="wsr"><span>${i+1}. ${esc(wishLabel(w))}</span></div>`).join('')}</div>`:'<div class="muted" style="margin:8px 0">まだ登録していません</div>'}</div><button class="pri" type="button" data-su="wish" style="width:100%;margin-top:8px">${wish.length?'志望校を追加・変更する':'志望校を登録する'}</button><p class="muted" style="font-size:12px;margin:8px 0 0">第1志望の入試科目が分かる大学（いまは東北大の農・理）は、次の画面で受ける科目を自動で選びます。</p>`;
+  skip=wish.length?'':'<button class="sec" type="button" data-su="next">あとで登録する</button>';
+ }else if(setupPage===2){
+  const rt=wish[0]?`<div class="wst" style="margin:8px 0">${reqText(wish[0])}</div>`:'';
+  body=`<h1>共通テストで受ける科目</h1><p class="onbp">共通テストで受ける科目を、すべて選んでください。物理・地学・地理・歴史・倫理も選べます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p>${rt}${RULE_NOTE}<p class="muted" style="font-size:12px">あとから「設定」で変えられます。</p>${subjChips()}`;
   nextOk=Array.isArray(prefs.subj)?prefs.subj.length>0:true;
  }else{
-  body=`<h1>③ メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:10px;margin-top:6px"><div class="muted bad" id="sumsg" style="min-height:20px;margin-top:4px"></div>`;
+  body=`<h1>メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px;margin-top:8px"><div class="muted bad" id="sumsg" style="min-height:24px;margin-top:4px"></div>`;
   nextLab='保存して、操作のデモを見る';skip='<button class="sec" type="button" data-su="noemail">入力しない</button>';
  }
- ov.innerHTML=`${bar}${body}<div class="sfoot"><span>${setupPage?'<button class="sec" type="button" data-su="back">戻る</button>':(setupRedo?'<button class="sec" type="button" data-su="cancel">やめる</button>':'')}</span><span style="display:flex;gap:8px">${skip}<button class="pri" type="button" data-su="${setupPage===2?'fin':'next'}"${nextOk?'':' disabled'}>${nextLab}</button></span></div>`;
+ ov.innerHTML=`${bar}${body}<div class="sfoot"><span>${setupPage?'<button class="sec" type="button" data-su="back">戻る</button>':(setupRedo?'<button class="sec" type="button" data-su="cancel">やめる</button>':'')}</span><span style="display:flex;gap:8px${setupPage===0?';flex:1':''}">${skip}<button class="pri" type="button"${setupPage===0?' style="flex:1"':''} data-su="${setupPage===NP-1?'fin':'next'}"${nextOk?'':' disabled'}>${nextLab}</button></span></div>`;
 }
 function openSetup(redo){setupRedo=!!redo;setupPage=0;if(!redo&&!Array.isArray(prefs.subj)){prefs.subj=[];}drawSetup();}
 function closeSetup(){const o=document.getElementById('setupov');if(o)o.hidden=true;document.body.style.overflow='';}
@@ -2166,20 +2423,20 @@ function drawOnb(){
    ?`<div class="wst"><b>ログイン済み</b><br>記録はあなたのアカウントに保存されます。別の端末で開いても同じ記録が見られます（ほかの人には見えません）。</div>`
    :STANDALONE?NEUTRAL
    :`<div class="wst" style="border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))"><b>ログインしていません</b><br>このままだと、記録はこの端末のブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると、記録は見えなくなります。Claude にログインした状態でこのページを開くと、アカウントに保存されて端末をまたいで使えます。</div>`;
-  body=`<h2 style="margin:0 0 6px">はじめに</h2><p class="onbp">共通テストの過去問を解いたあとに、点数・時間・ミスの原因を記録して、弱点を見つけるためのページです。</p>${login}<p class="muted" style="font-size:12px">この画面は、右上の「？」からいつでも開き直せます。</p>`;
+  body=`<h2 style="margin:0 0 8px">はじめに</h2><p class="onbp">共通テストの過去問を解いたあとに、点数・時間・ミスの原因を記録して、弱点を見つけるためのページです。</p>${login}<p class="muted" style="font-size:12px">この画面は、右上の「？」からいつでも開き直せます。</p>`;
  }else if(onbPage===1){
-  body=`<h2 style="margin:0 0 6px">受ける科目を選ぶ</h2><p class="onbp">共通テストで受ける科目を選んでください。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p><p class="muted" style="font-size:13px">はじめは全部選ばれています。受けない科目をタップして外してください（あとから「資料」タブで変えられます）。</p>${subjChips()}`;
+  body=`<h2 style="margin:0 0 8px">受ける科目を選ぶ</h2><p class="onbp">共通テストで受ける科目を選んでください。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p><p class="muted" style="font-size:13px">はじめは全部選ばれています。受けない科目をタップして外してください（あとから「資料」タブで変えられます）。</p>${subjChips()}`;
  }else if(onbPage===2){
-  body=`<h2 style="margin:0 0 6px">志望校を登録する</h2><p class="onbp">志望校を登録すると、河合塾のボーダー（合否50%のライン）と、あなたの記録から出した得点率を並べて見られます。</p><p class="onbp muted" style="font-size:13px">国公立は全大学、私立は理・工・農・医歯薬保健系が検索できます（12件まで）。リストにない学校は自分で書いて追加できます。登録は「志望校」タブからあとで変えられます。</p><div class="scrow" style="margin-top:12px"><button class="pri" type="button" data-onb="wish" style="width:100%">志望校を登録する</button></div>`;
+  body=`<h2 style="margin:0 0 8px">志望校を登録する</h2><p class="onbp">志望校を登録すると、河合塾のボーダー（合否50%のライン）と、あなたの記録から出した得点率を並べて見られます。</p><p class="onbp muted" style="font-size:13px">国公立は全大学、私立は理・工・農・医歯薬保健系が検索できます（12件まで）。リストにない学校は自分で書いて追加できます。登録は「志望校」タブからあとで変えられます。</p><div class="scrow" style="margin-top:12px"><button class="pri" type="button" data-onb="wish" style="width:100%">志望校を登録する</button></div>`;
  }else{
-  body=`<h2 style="margin:0 0 6px">記録のしかた</h2>
+  body=`<h2 style="margin:0 0 8px">記録のしかた</h2>
   <div class="onbs"><span class="stp">1</span><div><b>何を解いたか選ぶ</b><br><span class="muted">「記録」タブで年度・科目を選びます。</span></div></div>
   <div class="onbs"><span class="stp">2</span><div><b>点数を入れる</b><br><span class="muted">数学は答案の写真で自動採点、国語・英語・理科・政経・情報は解答番号を打って採点できます。大問ごとの点数と時間を直接入れる方法もあります。</span></div></div>
   <div class="onbs"><span class="stp">3</span><div><b>原因を選んで保存</b><br><span class="muted">失点した問題に原因（知識不足・計算ミスなど）を選ぶと、あとで傾向が分かります。</span></div></div>
   <div class="onbs"><span class="stp">4</span><div><b>見返す</b><br><span class="muted">「履歴」で振り返り、「分析」で傾向、「志望校」でボーダーとの差を見ます。</span></div></div>
-  <div class="scrow" style="margin-top:10px"><button class="pri" type="button" data-onb="demo" style="width:100%">▶ 実際の操作を見る（約1分）</button></div>`;
+  <div class="scrow" style="margin-top:8px"><button class="pri" type="button" data-onb="demo" style="width:100%">${ICO.play}実際の操作を見る（約1分）</button></div>`;
  }
- ov.innerHTML=`<div class="scbox">${dots}${body}<div class="scrow" style="margin-top:14px"><button class="sec" type="button" data-onb="${onbPage?'back':'skip'}">${onbPage?'戻る':'スキップ'}</button><button class="pri" type="button" data-onb="${onbPage<N-1?'next':'end'}">${onbPage<N-1?'次へ':'はじめる'}</button></div></div>`;
+ ov.innerHTML=`<div class="scbox">${dots}${body}<div class="scrow" style="margin-top:16px"><button class="sec" type="button" data-onb="${onbPage?'back':'skip'}">${onbPage?'戻る':'スキップ'}</button><button class="pri" type="button" data-onb="${onbPage<N-1?'next':'end'}">${onbPage<N-1?'次へ':'はじめる'}</button></div></div>`;
 }
 function openOnb(){onbPage=0;drawOnb();}
 function closeOnb(){const ov=document.getElementById('onbov');if(ov)ov.hidden=true;document.body.style.overflow='';onbDone();}
@@ -2207,7 +2464,7 @@ async function runTour(first){
  const onScr=()=>{if(tourCur)place(tourCur(),true);};addEventListener('scroll',onScr,{passive:true});
  document.body.style.overflow='hidden';
  const spot=document.createElement('div');spot.className='tspot';
- const fin=document.createElement('div');fin.className='tfin';fin.textContent='👆';
+ const fin=document.createElement('div');fin.className='tfin';fin.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff" stroke="#15202b" stroke-width="1.5"><circle cx="12" cy="12" r="8"/></svg>';
  const cap=document.createElement('div');cap.className='tcap';
  document.body.append(blk,spot,fin,cap);
  const capPos=r=>{const low=r&&(r.top+r.height/2)>innerHeight*0.5;cap.style.top=low?'12px':'auto';cap.style.bottom=low?'auto':'14px';};
@@ -2271,11 +2528,13 @@ document.addEventListener('click',e=>{
  else if(b.dataset.tour==='stop'){tourAbort=true;const f=tourNext;tourNext=null;if(f)f();}
 });
 function onbMaybe(){let st=false;try{st=localStorage.getItem(SETK)==='1';}catch(e){}if(st||onbSeen()||sessions.length||wish.length)return;const o=document.getElementById('wishov');if(o&&!o.hidden)return;if(setupOpen())return;openSetup(false);}
-storeReady.then(()=>setTimeout(onbMaybe,1500));
+if(STANDALONE){onbMaybe();}
+else storeReady.then(()=>setTimeout(onbMaybe,300));
+setTimeout(()=>{try{needS(()=>{});}catch(e){}},2500);
 function wishBanner(){
  let skip=false;try{skip=localStorage.getItem('kyotsu-wish-skip')==='1';}catch(e){}
  if(wish.length||skip)return '';
- return `<div class="card"><b>志望校を教えてください</b><p class="muted" style="margin:4px 0 8px">登録すると、河合塾のボーダーと自分の得点を比べられます（あとから「目標」タブでも変えられます）。</p><div class="scrow"><button class="sec" type="button" data-act="wishskip">あとで</button><button class="pri" type="button" data-act="wishopen">志望校を登録する</button></div></div>`;
+ return `<div class="card"><b>志望校を教えてください</b><p class="muted" style="margin:4px 0 8px">登録すると、河合塾のボーダーと自分の得点を比べられます（あとから「志望校」タブでも変えられます）。</p><div class="scrow"><button class="sec" type="button" data-act="wishskip">あとで</button><button class="pri" type="button" data-act="wishopen">志望校を登録する</button></div></div>`;
 }
 /* ---------- goal ---------- */
 const goalSel={};
@@ -2285,7 +2544,7 @@ function renderGoal(){
  const pick={};ORDER.forEach(sb=>{const arr=subjOn(sb)?full.filter(x=>x.s.subject===sb):[];const ch=arr.find(x=>x.s.id===goalSel[sb]);pick[sb]={arr,x:ch||arr[arr.length-1]||null};});
  const sel=sb=>{const p=pick[sb];return `<label>${esc(SUBJ[sb])}<select data-g="${sb}">${p.arr.length?p.arr.slice().reverse().map(x=>opt(x.s.id,x.s.date+' '+setLabel(x.s)+'（'+f1(x.c.norm)+'点）',p.x&&x.s.id===p.x.s.id)).join(''):opt('','（通しの記録なし）',true)}</select></label>`;};
  const raw=sb=>pick[sb].x?pick[sb].x.c.norm/100*CFG[sb].maxp:null;
- let h=`<div class="card"><h2>換算に使う記録</h2><p class="muted" style="margin:0 0 6px">科目ごとに、通しで全問を入力した新課程の記録から選びます（初期値は最新）。</p><div class="g2">${ORDER.filter(subjOn).map(sel).join('')}</div></div>`;
+ let h=`<div class="card"><h2>換算に使う記録</h2><p class="muted" style="margin:0 0 8px">科目ごとに、通しで全問を入力した新課程の記録から選びます（初期値は最新）。</p><div class="g2">${ORDER.filter(subjOn).map(sel).join('')}</div></div>`;
  /* tohoku */
  let got=0,mx=0,n=0,nOn=0;const rows=[];
  STDW.forEach(([name,sbs,max,w])=>{
@@ -2296,7 +2555,7 @@ function renderGoal(){
   got+=g;mx+=m;n+=k;nOn+=want;rows.push([name,g,m,k,want,max]);});
  h+=`<div class="card"><h2>共通テスト総合（標準配点・950点満点）</h2>`;
  if(n){rows.forEach(r=>{h+=hbar(r[0]+'　'+(r[3]?f1(Math.round(r[1]*10)/10)+' / '+r[2]:'—')+(r[3]<r[4]&&r[3]>0?'（一部のみ）':''),r[3]?r[1]/r[2]*100:0,r[3]?Math.round(r[1]/r[2]*100)+'%':'未入力');});
-  h+=`<p style="margin:10px 0 2px">入力済み${n}/${nOn}科目の合計：<b>${f1(Math.round(got*10)/10)}</b> / ${f1(mx)}点（受ける科目すべてなら${nOn===9?'950点満点':'満点が変わります'}）</p>`;
+  h+=`<p style="margin:8px 0 2px">入力済み${n}/${nOn}科目の合計：<b>${f1(Math.round(got*10)/10)}</b> / ${f1(mx)}点（受ける科目すべてなら${nOn===9?'950点満点':'満点が変わります'}）</p>`;
   if(n===nOn)h+=`<p style="margin:0">得点率 <b>${Math.round(got/mx*1000)/10}%</b></p>`;}
  else h+='<p class="muted">記録がまだありません。</p>';
  h+='<p class="muted">標準配点（国200・地公100・数200・理200・外200・情50）で計算した目安です。大学ごとの配点・必要科目は違うので、出願前に入学者選抜要項で確認してください（志望校の満点は、河合塾の表の満点を使っています）。</p></div>';
@@ -2340,6 +2599,21 @@ addEventListener('pagehide',draftTick);
  const sv=sessions.find(x=>x.id===d.id);if(sv&&fp(sv)===fp(d)){localStorage.removeItem(DRAFT);return;}
  cur=d;draftLast=js;setTimeout(()=>{toast('前回の入力途中の記録を復元しました');},800);
 }catch(e){}})();
+
+function refNew(){
+ const el=document.getElementById('refnew');if(!el)return;
+ const subs=['PH','ES','KS','GE','JH','WH','ET','GS'];
+ let h='<h2>物理・地学・理科基礎・地歴公民の大問構成（R7・R8）</h2><p class="muted">出典：東進「自己採点シート」「全体概観」（二次情報）。配点と大問のテーマを、公開資料から入れてあります。分野名は、テーマから分けた目安です。</p>';
+ subs.forEach(sb=>{
+  h+='<h3>'+esc(SUBJ[sb])+'</h3>';
+  [['R8H','R8（2026）'],['R7H','R7（2025）']].forEach(([id,nm])=>{
+   let rows;try{rows=newSession(id,sb).rows;}catch(e){return;}
+   if(!rows||!rows.length)return;
+   h+='<p class="muted" style="margin:0 0 8px"><b>'+nm+'</b>：'+rows.map(r=>'第'+r.sec+'問 '+(r.tag&&r.tag!==UNSET?esc(r.tag):'')+(r.hint?'（'+esc(r.hint)+'）':'')+' '+r.pts).join('／')+'</p>';
+  });
+ });
+ el.innerHTML=h;
+}
 function wrapTables(){document.querySelectorAll('main table').forEach(t=>{if(!t.parentElement.classList.contains('sx')){const w=document.createElement('div');w.className='sx';t.parentNode.insertBefore(w,t);w.appendChild(t);}});}
 
 /* ---------- app-like behaviours ---------- */
@@ -2351,6 +2625,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
  mt('apple-mobile-web-app-capable','yes');mt('mobile-web-app-capable','yes');mt('apple-mobile-web-app-status-bar-style','default');mt('apple-mobile-web-app-title','共テ過去問記録');
  const q=window.matchMedia('(prefers-color-scheme:dark)');const th=()=>mt('theme-color',q.matches?'#12161c':'#f5f6f8');th();if(q.addEventListener)q.addEventListener('change',th);})();
 try{foldRef();}catch(e){}
+try{refNew();}catch(e){}
 renderForm();renderAll();wrapTables();
 </script>
 </body>
