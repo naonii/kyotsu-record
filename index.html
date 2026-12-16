@@ -2191,6 +2191,7 @@ function wishSave(keepTs){if(!keepTs||!wishTs)wishTs=Date.now();try{localStorage
 /* ---------- 第1志望の必要科目（公開情報で確認できた大学・学部だけ） ---------- */
 const RQ6=['JA','ER','EL','IA','IIBC','JO'],RQ5=['JA','ER','EL','IA','IIBC'];
 const SC_B='基礎1科目（物化生地から2科目でも代替可）',SC_2='専門2科目（物理・化学・生物・地学）',SO_2='2科目',SO_1='1科目';
+const SEL='方式で異なります（選択式）';
 const REQ_SRC='2027年度入試情報（Kei-Net）で確認';
 const REQ=[
  {u:'東北',f:'農',fixed:RQ6,sci:'2科目（物理・化学・生物・地学。基礎は不可）',soc:'1科目（第1解答科目で判定）',src:'2027年度入試情報（Benesse マナビジョン）で確認'},
@@ -2286,20 +2287,86 @@ const REQ=[
  {u:'信州',f:'繊維',fixed:RQ6,sci:'2科目（専門科目）',soc:SO_1},
  {u:'信州',f:'農',fixed:RQ6,sci:'専門2科目（物理・化学・生物・地学から）',soc:SO_1},
  {u:'信州',f:'医',fixed:RQ6,sci:'医学科・看護・検査技術は専門2科目（物理・化学・生物）。理学療法・作業療法は理科基礎1科目でも可',soc:SO_1},
- {u:'信州',f:'サステナ',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'}
+ {u:'信州',f:'サステナ',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'},
+ /* 私立（共通テスト利用）。f=学部、re=方式名（学科+方式）の判定。確認できた方式だけ */
+ {c:1,u:'早稲田',fs:['教育'],re:'共テＣ',fixed:RQ6,sci:'学科で異なります（文系の学科は理科1科目、理系の学科は理科2科目）',soc:'学科で異なります（文系の学科は2科目、理系の学科は1科目）'},
+ {c:1,u:'法政',fs:['文','グローバル','社会','現代福祉','法','経済','経営','スポーツ','キャリア','人間環境','情報科学','理工'],re:'共テＣ６',fixed:RQ6,sci:'1科目',soc:SO_1},
+ {c:1,u:'法政',fs:['文','社会','現代福祉','国際文化','法','経済','経営','キャリア'],re:'共テＢ３',nre:'^(英文|地理)',fixed:['JA','ER','EL'],sci:'数学・理科・地歴公民・情報Ⅰから1科目（学科により組み合わせが違います）',soc:'同上'},
+ {c:1,u:'明治',fs:['文','法','政治経済','経営','商','農'],re:'(共テ前|共通テスト前|共テ$)',nre:'併',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'明治',fs:['理工','総合数理'],re:'共テ(前|後)?',nre:'併',fixed:['JA','ER','EL','IA','IIBC'],sci:'理科・地歴公民は方式で異なります',soc:'方式で異なります（選択式）'},
+ {c:1,u:'明治',fs:['情報コミュ'],re:'前６',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['文','教育人間','総合文化','地球社会共','国際政経','経済'],re:'(共テ|共通テスト)[３４５６]$',fixed:['ER','EL'],sci:SEL,soc:SEL,note:'国語や数学が必要かは、方式によって違うため、自動では選んでいません。'},
+ {c:1,u:'上智',fs:['文','神'],re:'共テ',fixed:['JA','ER','EL'],sci:'方式で異なります（選択式）',soc:'地歴公民は1科目（学科・方式で異なります）'},
+ {c:1,u:'学習院',fs:['文','法','経済','国際社会'],re:'共テ',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'東京理科',fs:['経営'],re:'^経営共テＡ[３４]',fixed:['JA','ER','EL','IA','IIBC'],sci:'理科・地歴公民・情報Ⅰから1科目（4教科型）',soc:'同上'},
+ {c:1,u:'東京理科',fs:['経営'],re:'^経営共テＡ２英',fixed:['IA','IIBC'],sci:'選択なし',soc:'選択なし',note:'英語は資格・検定試験を使う方式のため、英語は自動では選んでいません。'},
+ {c:1,u:'立教',fs:['文','現代心理'],re:'共テ３',fixed:['JA','ER','EL'],sci:'数学・理科・地歴公民から1科目',soc:'同上'},
+ {c:1,u:'立教',fs:['文'],re:'共テ６',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'立教',fs:['異文化コミ','社会','観光','コミュ福祉','法','経済','経営','スポーツ','環境'],re:'共テ３',fixed:['JA','ER','EL'],sci:'数学・理科・地歴公民から1科目',soc:'同上'},
+ {c:1,u:'立教',fs:['経済'],re:'共テ６',fixed:['JA','ER','EL','IA','IIBC'],sci:SEL,soc:SEL},
+ {c:1,u:'立教',fs:['異文化コミ','社会','観光','コミュ福祉','法','経営'],re:'共テ６',fixed:['JA','ER','EL','IA'],sci:SEL,soc:SEL},
+ {c:1,u:'立教',fs:['現代心理'],re:'^映像.*共テ６',fixed:['JA','ER','EL','IA'],sci:SEL,soc:SEL},
+ {c:1,u:'立教',fs:['スポーツ'],re:'共テ６',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'立教',fs:['理','スポーツ','環境'],re:'共テ４',fixed:['ER','EL','IA','IIBC'],sci:'理科1科目（学科により科目指定あり）',soc:'選択なし'},
+ {c:1,u:'立教',fs:['理','環境'],re:'共テ６',fixed:['JA','ER','EL','IA','IIBC'],sci:SEL,soc:SEL},
+ {c:1,u:'上智',fs:['外国語','総合人間','総合グロ','法'],re:'共テ',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'上智',fs:['経済'],re:'^経済',fixed:['JA','ER','EL','IA','IIBC'],sci:SEL,soc:SEL},
+ {c:1,u:'上智',fs:['理工'],re:'共テ',fixed:['ER','EL','IA','IIBC'],sci:'物理・化学・生物から1〜2科目（方式で異なります）',soc:'選択なし',note:'国語は併用方式と3教科型では不要で、4教科型では必要です。'},
+ {c:1,u:'東京理科',fs:['先進工','創域理工','創域情報','薬'],re:'Ａ[３４]',fixed:['ER','EL','IA','IIBC'],sci:'理科1科目（学科により指定あり）',soc:'4教科型は国語か情報Ⅰから1つ'},
+ {c:1,u:'東京理科',fs:['先進工','創域理工','創域情報'],re:'Ａ２英',fixed:['IA','IIBC'],sci:'学科により異なります',soc:'選択なし',note:'英語は資格・検定試験を使う方式のため、英語は自動では選んでいません。'},
+ {c:1,u:'早稲田',fs:['社会科学'],re:'共テ$',fixed:['JA','ER','EL','IA'],sci:SEL,soc:SEL},
+ {c:1,u:'早稲田',fs:['社会科学'],re:'併',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'早稲田',fs:['法'],re:'共通テスト',fixed:['JA','ER','EL','IA'],sci:SEL,soc:SEL},
+ {c:1,u:'早稲田',fs:['政治経済'],re:'併用',fixed:['JA','ER','EL','IA'],sci:SEL,soc:SEL},
+ {c:1,u:'早稲田',fs:['政治経済'],re:'共テ$',fixed:['JA','ER','EL','IA','IIBC'],sci:'理科・地歴公民・情報Ⅰから2科目',soc:'同上'},
+ {c:1,u:'早稲田',fs:['人間科学'],re:'(併数学|共テ$)',fixed:['JA','ER','EL','IA','IIBC'],sci:'1科目',soc:SO_1},
+ {c:1,u:'早稲田',fs:['人間科学'],re:'併国英',fixed:['JA'],sci:SEL,soc:SEL,note:'国語だけが必須です。'},
+ {c:1,u:'早稲田',fs:['人間科学'],re:'併数英',fixed:['IA','IIBC'],sci:SEL,soc:SEL,note:'数学だけが必須です。'},
+ {c:1,u:'早稲田',fs:['スポーツ'],re:'.',fixed:['ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['法'],re:'共テ([３５]|個別[ＡＢ])$',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['経営'],re:'共テ([３]|個別Ａ)$',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['経営'],re:'共テ個別Ｂ$',fixed:['ER','EL','IA','IIBC'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['理工','統計データ'],re:'(共テ|共通テスト)４$',fixed:['ER','EL','IA','IIBC'],sci:'理科1科目（学科により指定あり）',soc:'選択なし'},
+ {c:1,u:'青山学院',fs:['コミュニテ'],re:'共テ([３４５]|個別)$',fixed:['JA','ER','EL'],sci:SEL,soc:SEL},
+ {c:1,u:'青山学院',fs:['社会情報'],re:'共テ３$',fixed:['ER','EL'],sci:SEL,soc:SEL},
+ /* 国立の追加 */
+ {u:'東北',f:'文',fixed:RQ6,sci:'1科目',soc:SO_2},
+ {u:'東北',f:'教育',fixed:RQ6,sci:'1科目',soc:SO_2},
+ {u:'東北',f:'法',fixed:RQ6,sci:'1科目',soc:SO_2},
+ {u:'東北',f:'経済',fixed:RQ6,sci:'文系は1科目、理系は2科目',soc:'文系は2科目、理系は1科目',note:'前期の文系・理系で異なります。後期は英語・数学などが第1段階選抜のみに使われます。'},
+ {u:'東北',f:'工',fixed:RQ6,sci:'2科目',soc:SO_1},
+ {u:'東北',f:'医',fixed:RQ6,sci:'2科目',soc:SO_1},
+ {u:'東北',f:'歯',fixed:RQ6,sci:'2科目',soc:SO_1},
+ {u:'東北',f:'薬',fixed:RQ6,sci:'2科目',soc:SO_1},
+ {u:'北海道',f:'理',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'工',fixed:RQ6,sci:SC_2,soc:SO_1},
+ {u:'北海道',f:'医',fixed:RQ6,sci:'専門2科目（物理・化学・生物。保健は地学も可）',soc:SO_1},
+ {u:'名古屋',f:'教育',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'},
+ {u:'名古屋',f:'情報',fixed:RQ6,sci:'学科で異なります（自然情報は専門2、人間・社会情報は基礎1、コンピュータ科学は物理が必須）',soc:'学科で異なります（人間・社会情報は2科目、他は1科目）'},
+ {u:'京都',f:'総合人間',fixed:RQ6,sci:'文系は基礎1科目、理系は募集要項で確認',soc:'文系は2科目、理系は1科目',note:'英語・数学・国語（理系は理科も）は第1段階選抜のみに使われます。'},
+ {u:'大阪',f:'経済',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'},
+ {u:'大阪',f:'医',fixed:RQ6,sci:'専門2科目（医学科は物理・化学・生物、保健は地学も可）',soc:SO_1},
+ {u:'大阪',f:'人間科学',fixed:RQ6,sci:'Aパターンは1科目、Bパターンは2科目',soc:'Aパターンは2科目、Bパターンは1科目'},
+ {u:'神戸',f:'海洋政策',fixed:RQ6,sci:'理系は2科目（物理が必須）、文系は基礎1科目',soc:'理系は1科目、文系は2科目'},
+ {u:'神戸',f:'医',fixed:RQ6,sci:'専門2科目（学科により異なります）',soc:SO_1},
+ {u:'神戸',f:'国際人間',fixed:RQ6,sci:'学科・日程で異なります',soc:'学科・日程で異なります'},
+ {u:'九州',f:'共創',fixed:RQ6,sci:'選択型（理科・地歴公民の組み合わせで決まります）',soc:'選択型',note:'「理科2・地歴公民2なら3科目」のように、組み合わせで決まります。'}
 ];
 const REQK='kyotsu-req-v1';
 const RQN={JA:'国語',IA:'数学ⅠA',IIBC:'数学ⅡBC',JO:'情報Ⅰ'};
 function reqNames(fx){const o=[];if(fx.includes('JA'))o.push('国語');const r=fx.includes('ER'),l=fx.includes('EL');if(r&&l)o.push('英語（リーディングとリスニング）');else if(r)o.push('英語リーディング');else if(l)o.push('英語リスニング');['IA','IIBC','JO'].forEach(k=>{if(fx.includes(k))o.push(RQN[k]);});return o.join('・');}
-function wishReq(w){return (w&&w.t==='p')?(REQ.find(r=>r.u===w.u&&r.f===w.f)||null):null;}
+function wishReq(w){if(!w)return null;
+ if(w.t==='p')return REQ.find(r=>!r.c&&r.u===w.u&&r.f===w.f)||null;
+ if(w.t==='c'){const sx=String(w.s||'');return REQ.find(r=>{if(!r.c||r.u!==w.u||!(r.fs||[]).includes(w.f))return false;try{return new RegExp(r.re).test(sx)&&!(r.nre&&new RegExp(r.nre).test(sx));}catch(e){return false;}})||null;}
+ return null;}
 function reqText(w){
  const r=wishReq(w);
  if(!r)return w?`第1志望（${esc(wishLabel(w))}）の必要科目は、まだ自動入力に対応していません（確認できていません）。受ける科目を自分で選んでください。`:'';
- return `第1志望（${esc(w.u)}　${esc(w.f)}）の共通テストでは、${esc(reqNames(r.fixed))}が必要です。これらを自動で選びました。<br><b>理科：${esc(r.sci)}　地歴公民：${esc(r.soc)}</b>${r.note?'<br>'+esc(r.note):''}<br><span class="muted" style="font-size:12px">${esc(r.src||REQ_SRC)}。学科・日程で違うことがあるので、出願前に必ず大学の募集要項で確認してください。</span>`;
+ return `第1志望（${esc(w.t==='c'?wishLabel(w):w.u+'　'+w.f)}）の共通テストでは、${esc(reqNames(r.fixed))}が必要です。これらを自動で選びました。<br><b>理科：${esc(r.sci)}　地歴公民：${esc(r.soc)}</b>${r.note?'<br>'+esc(r.note):''}<br><span class="muted" style="font-size:12px">${esc(r.src||REQ_SRC)}。${r.c?'私立の共通テスト利用は、方式・学科ごとに必要科目が違います。':'学科・日程で違うことがあります。'}出願前に必ず大学の募集要項で確認してください。</span>`;
 }
 function reqApply(force){
  const w=wish[0],r=wishReq(w);if(!r)return false;
- const key=r.u+'|'+r.f;let last='';try{last=localStorage.getItem(REQK)||'';}catch(e){}
+ const key=w.t+'|'+w.u+'|'+w.f+'|'+(w.s||'');let last='';try{last=localStorage.getItem(REQK)||'';}catch(e){}
  if(!force&&key===last)return false;
  try{localStorage.setItem(REQK,key);}catch(e){}
  if(!Array.isArray(prefs.subj))return false;
