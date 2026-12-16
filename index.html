@@ -663,43 +663,92 @@ function removeSession(id){
 }
 const STANDALONE=(typeof claude==='undefined'||!claude.use);
 const NEUTRAL='<div class="wst"><b>この端末に保存されます</b><br>記録・志望校・設定は、いま使っているブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると見えなくなります。「資料」の「バックアップ」で、ときどき「コピー」して取っておいてください。</div>';
-let authState='checking';
+let authState='checking',dbUnsub=null;
+async function startSync(db,uid,name,path){
+ authState='in';acct.state='in';
+  let prev=null;try{prev=localStorage.getItem(OWN);}catch(e){}
+ if(prev&&prev!==uid){
+  acct.switched=true;sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
+  ['kyotsu-math-rec-v1','kyotsu-wish-v1','kyotsu-wish-skip','kyotsu-prefs-v1','kyotsu-draft-v1','kyotsu-prof-v1','kyotsu-setup-v1'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+  try{draftLast='';}catch(e){}
+  try{cur=newSession(cur.setId,cur.subject);}catch(e){}
+ }
+ try{localStorage.setItem(OWN,uid);}catch(e){}
+ acct.name=name||'';
+ dbPath=path;window.__db=db;uploaded=false;dbCol=db.collection(dbPath);
+ if(dbUnsub){try{dbUnsub();}catch(e){}}
+ dbUnsub=dbCol.onSnapshot(snap=>{
+  const fromCache=!!(snap.metadata&&snap.metadata.fromCache);
+  const remote=snap.docs.map(d=>d.data()).filter(x=>x&&x.id&&Array.isArray(x.rows));
+  try{const w=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__wish');
+   if(w&&Array.isArray(w.list)&&(w.ts||0)>wishTs){wish=w.list;wishTs=w.ts;try{localStorage.setItem(WLS,JSON.stringify({list:wish,ts:wishTs}));}catch(e){}}
+   else if(!fromCache&&!w&&wish.length)wishSave(true);}catch(e){}
+  try{const pf=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__prefs');
+   if(pf&&Array.isArray(pf.subj)&&(pf.ts||0)>(prefs.ts||0)){prefs={subj:pf.subj,ts:pf.ts};try{localStorage.setItem(PRF,JSON.stringify(prefs));}catch(x){}}
+   else if(!fromCache&&!pf&&Array.isArray(prefs.subj))prefSave();}catch(e){}
+  try{const pr=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__prof');
+   if(pr&&typeof pr.email==='string'&&(pr.ts||0)>(prof.ts||0)){prof={email:pr.email,ts:pr.ts};try{localStorage.setItem(PROF,JSON.stringify(prof));}catch(x){}}
+   else if(!fromCache&&!pr&&prof.email)profSave();}catch(e){}
+  const map=new Map(sessions.map(x=>[x.id,x]));
+  remote.forEach(x=>map.set(x.id,clone(x)));
+  if(!fromCache&&!uploaded){uploaded=true;const rid=new Set(remote.map(x=>x.id));sessions.forEach(x=>{if(!rid.has(x.id))dbSet(clone(x));});}
+  sessions=[...map.values()];lsSave();
+  $('#store').textContent=fromCache?'クラウド（同期中）':'クラウド（アカウントに保存）';
+  renderAll();renderForm();renderAcct();subjDraw();if(acct.switched){acct.switched=false;toast('別のアカウントでログインしたので、この端末の表示を切り替えました');}
+ },()=>{});
+}
+const FBCFG={apiKey:"AIzaSyC-qidhbqK_pQeE3DpyHeiGq1Gi0UmTRPc",authDomain:"kyotsu-record.firebaseapp.com",projectId:"kyotsu-record",storageBucket:"kyotsu-record.firebasestorage.app",messagingSenderId:"69808845196",appId:"1:69808845196:web:8c06a3b511cbb489aba6a9"};
+const FBK='kyotsu-fb-on';let FB=null,fbP=null;
+async function fbLoad(){
+ if(FB)return FB;
+ if(window.__fbLoader)return FB=await window.__fbLoader();
+ const B='https://www.gstatic.com/firebasejs/13.5.1/';
+ const [A,AU,FS]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+ const app=A.initializeApp(FBCFG);let fs;
+ try{fs=FS.initializeFirestore(app,{localCache:FS.persistentLocalCache({tabManager:FS.persistentMultipleTabManager()})});}catch(e){fs=FS.getFirestore(app);}
+ const auth=AU.getAuth(app);
+ const adapter={
+  doc:p=>{const r=FS.doc(fs,p);return {set:d=>FS.setDoc(r,d),delete:()=>FS.deleteDoc(r)};},
+  collection:p=>({onSnapshot:(cb,er)=>FS.onSnapshot(FS.collection(fs,p),{includeMetadataChanges:true},sn=>cb({docs:sn.docs.map(d=>({data:()=>d.data()})),metadata:{fromCache:sn.metadata.fromCache}}),er)})};
+ return FB={adapter,onAuth:cb=>AU.onAuthStateChanged(auth,cb),
+  signIn:(e,p)=>AU.signInWithEmailAndPassword(auth,e,p),signUp:(e,p)=>AU.createUserWithEmailAndPassword(auth,e,p),
+  reset:e=>AU.sendPasswordResetEmail(auth,e),out:()=>AU.signOut(auth)};
+}
+function fbStart(){
+ if(fbP)return fbP;
+ fbP=(async()=>{
+  const f=await fbLoad();
+  f.onAuth(u=>{
+   if(u){try{localStorage.setItem(FBK,'1');}catch(e){}
+    startSync(f.adapter,u.uid,u.email||'','users/'+u.uid+'/rec').catch(()=>{});
+   }else{
+    const was=acct.state;
+    try{localStorage.removeItem(FBK);}catch(e){}
+    if(dbUnsub){try{dbUnsub();}catch(e){}dbUnsub=null;}
+    dbCol=null;window.__db=null;uploaded=false;authState='out';acct.state='out';acct.name='';
+    try{acct.prevOwner=!!localStorage.getItem(OWN);}catch(e){}
+    const st=document.getElementById('store');if(st)st.textContent='このブラウザ';
+    if(was!=='out')try{renderAcct();subjDraw();}catch(e){}
+   }
+  });
+  return f;
+ })();
+ fbP.catch(()=>{fbP=null;});
+ return fbP;
+}
 const storeReady=(async()=>{
  try{
+  if(STANDALONE){
+   let on=false;try{on=!!localStorage.getItem(FBK);}catch(e){}
+   if(on){acct.state='checking';fbStart().catch(()=>{acct.state='out';try{renderAcct();}catch(e){}});return;}
+   throw 0;
+  }
   if(typeof claude==='undefined'||!claude.use){authState='out';throw 0;}
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!db||!user){authState='out';throw 0;}
   const uid=await user.id();if(!uid){authState='out';throw 0;}
-  authState='in';acct.state='in';
-  let prev=null;try{prev=localStorage.getItem(OWN);}catch(e){}
-  if(prev&&prev!==uid){
-   acct.switched=true;sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
-   ['kyotsu-math-rec-v1','kyotsu-wish-v1','kyotsu-wish-skip','kyotsu-prefs-v1','kyotsu-draft-v1','kyotsu-prof-v1','kyotsu-setup-v1'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
-   try{draftLast='';}catch(e){}
-   try{cur=newSession(cur.setId,cur.subject);}catch(e){}
-  }
-  try{localStorage.setItem(OWN,uid);}catch(e){}
-  try{const ps=await user.profiles([uid]);acct.name=(ps&&ps[uid]&&ps[uid].name)||'';}catch(e){}
-  dbPath='data/users/'+uid;window.__db=db;dbCol=db.collection(dbPath);
-  dbCol.onSnapshot(snap=>{
-   const fromCache=!!(snap.metadata&&snap.metadata.fromCache);
-   const remote=snap.docs.map(d=>d.data()).filter(x=>x&&x.id&&Array.isArray(x.rows));
-   try{const w=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__wish');
-    if(w&&Array.isArray(w.list)&&(w.ts||0)>wishTs){wish=w.list;wishTs=w.ts;try{localStorage.setItem(WLS,JSON.stringify({list:wish,ts:wishTs}));}catch(e){}}
-    else if(!fromCache&&!w&&wish.length)wishSave(true);}catch(e){}
-   try{const pf=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__prefs');
-    if(pf&&Array.isArray(pf.subj)&&(pf.ts||0)>(prefs.ts||0)){prefs={subj:pf.subj,ts:pf.ts};try{localStorage.setItem(PRF,JSON.stringify(prefs));}catch(x){}}
-    else if(!fromCache&&!pf&&Array.isArray(prefs.subj))prefSave();}catch(e){}
-   try{const pr=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__prof');
-    if(pr&&typeof pr.email==='string'&&(pr.ts||0)>(prof.ts||0)){prof={email:pr.email,ts:pr.ts};try{localStorage.setItem(PROF,JSON.stringify(prof));}catch(x){}}
-    else if(!fromCache&&!pr&&prof.email)profSave();}catch(e){}
-   const map=new Map(sessions.map(x=>[x.id,x]));
-   remote.forEach(x=>map.set(x.id,clone(x)));
-   if(!fromCache&&!uploaded){uploaded=true;const rid=new Set(remote.map(x=>x.id));sessions.forEach(x=>{if(!rid.has(x.id))dbSet(clone(x));});}
-   sessions=[...map.values()];lsSave();
-   $('#store').textContent=fromCache?'クラウド（同期中）':'クラウド（アカウントに保存）';
-   renderAll();renderForm();renderAcct();subjDraw();if(acct.switched){acct.switched=false;toast('別のアカウントでログインしたので、この端末の表示を切り替えました');}
-  },()=>{});
+  let name='';try{const ps=await user.profiles([uid]);name=(ps&&ps[uid]&&ps[uid].name)||'';}catch(e){}
+  await startSync(db,uid,name,'data/users/'+uid);
  }catch(e){authState='out';}
  if(authState!=='in'){acct.state='out';try{acct.prevOwner=!!localStorage.getItem(OWN);}catch(e){}}
  try{renderAcct();subjDraw();}catch(e){}
@@ -2307,6 +2356,13 @@ function renderAcct(){
  if(b){b.className=acct.state==='in'?'':'out';b.innerHTML=acct.state==='in'?(ICO.user+esc(acct.name||'ログイン中')):(acct.state==='out'?(STANDALONE?ICO.disk+'この端末':'未ログイン'):'…');if(STANDALONE&&acct.state==='out')b.className='';}
  const c=document.getElementById('acctcard');if(!c)return;
  let h='<h2>'+(STANDALONE?'保存先':'アカウント')+'</h2>';
+ if(STANDALONE){
+  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中：${esc(acct.name)}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。同じメールアドレスとパスワードでログインすれば、別のスマホやパソコンでも同じ記録が見られます。</div><div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">ログアウトしても、この端末には記録が残ります。端末を共有する場合は、ログアウトのあとに下の「この端末の記録を消す」を押してください。</span><button class="sec sm" type="button" data-fb="out">ログアウト</button></div>`;
+  else if(acct.state==='checking')h+='<p class="muted">確認しています…</p>';
+  else h+=`<div class="wst"><b>いまは、この端末にだけ保存されています</b><br>メールアドレスとパスワードで登録（ログイン）すると、記録がアカウントに保存され、別のスマホでも見られます。登録しなくても、このまま使えます。</div><form id="fbform" autocomplete="on" style="margin-top:8px"><label>メールアドレス<input type="email" id="fbem" name="username" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><label style="margin-top:8px">パスワード（6文字以上）<input type="password" id="fbpw" name="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow" style="margin-top:8px"><button class="pri" type="submit" data-fb="in">ログイン</button><button class="sec" type="button" data-fb="up">新規登録</button></div><div class="scrow"><span class="muted" id="fbmsg" style="font-size:12px" role="status"></span><button class="sec sm" type="button" data-fb="rst">パスワードを忘れた</button></div></form><p class="muted" style="font-size:12px;margin:8px 0 0">メールアドレスはログインにだけ使います。パスワードはこのアプリには保存されず、Google（Firebase）が管理します。このアプリが自分からメールを送ることはなく、「パスワードを忘れた」を押したときだけ、再設定のメールが届きます。この端末にすでにある記録は、ログインするとアカウントに追加されます。</p>`;
+  h+=`<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
+  c.innerHTML=h;return;
+ }
  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中${acct.name?'：'+esc(acct.name):''}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。別の端末でも同じ内容が見られます。ほかの人の記録とは分かれていて、見えません。</div><p class="muted" style="font-size:12px">別のアカウントでログインすると、この端末の表示はそのアカウントのものに切り替わります（前のアカウントの記録は混ざりません）。</p>`;
  else if(acct.state==='out'&&STANDALONE)h+=NEUTRAL;
  else if(acct.state==='out')h+=`<div class="wst" style="border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))"><b>ログインしていません</b><br>記録はこの端末のブラウザにだけ保存されます。Claude にログインして開くと、アカウントに保存されます。${acct.prevOwner?'<br><b>この端末には、以前ログインしたアカウントの記録が残っています。</b>ほかの人と端末を共有している場合は、下のボタンで消してください。':''}</div>`;
@@ -2315,6 +2371,32 @@ function renderAcct(){
  h+=`<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
  c.innerHTML=h;
 }
+
+/* ---------- ログイン（GitHub 版のみ） ---------- */
+const FBERR={'auth/invalid-credential':'メールアドレスかパスワードが違います','auth/wrong-password':'メールアドレスかパスワードが違います','auth/user-not-found':'メールアドレスかパスワードが違います','auth/invalid-email':'メールアドレスの形が正しくありません','auth/email-already-in-use':'このメールアドレスはすでに登録されています。「ログイン」を押してください','auth/weak-password':'パスワードは6文字以上にしてください','auth/too-many-requests':'何度も失敗したため、しばらく待ってからやり直してください','auth/network-request-failed':'通信できませんでした。ネットワークを確認してください','auth/operation-not-allowed':'この方法のログインが有効になっていません','auth/unauthorized-domain':'このサイトのドメインがFirebaseで許可されていません','auth/missing-password':'パスワードを入力してください'};
+function fbMsg(t,bad){const m=document.getElementById('fbmsg');if(m){m.textContent=t;m.style.color=bad?'var(--bad,#dc2626)':'';}}
+let fbBusy=false;
+async function fbAct(kind){
+ if(fbBusy)return;
+ const em=((document.getElementById('fbem')||{}).value||'').trim(),pw=(document.getElementById('fbpw')||{}).value||'';
+ if(kind!=='out'&&!emailOk(em)){fbMsg('メールアドレスを入力してください',1);return;}
+ if((kind==='in'||kind==='up')&&!pw){fbMsg('パスワードを入力してください',1);return;}
+ if(kind==='up'&&pw.length<6){fbMsg('パスワードは6文字以上にしてください',1);return;}
+ fbBusy=true;document.querySelectorAll('[data-fb]').forEach(b=>b.disabled=true);
+ try{
+  fbMsg('通信しています…');
+  const f=await fbStart();
+  if(kind==='in')await f.signIn(em,pw);
+  else if(kind==='up')await f.signUp(em,pw);
+  else if(kind==='rst'){await f.reset(em);fbMsg('再設定のメールを送りました。届かない場合は、迷惑メールも確認してください');}
+  else if(kind==='out')await f.out();
+  if(kind==='in'||kind==='up')toast(kind==='up'?'登録しました。記録をアカウントに保存します':'ログインしました');
+ }catch(e){
+  const c=e&&e.code;fbMsg(FBERR[c]||(c?'うまくいきませんでした（'+c+'）':'読み込めませんでした。ネットワークを確認して、もう一度お試しください'),1);
+ }finally{fbBusy=false;document.querySelectorAll('[data-fb]').forEach(b=>b.disabled=false);}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fb]');if(!b||b.type==='submit')return;e.preventDefault();fbAct(b.dataset.fb);});
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='fbform'){e.preventDefault();fbAct('in');}});
 const RULE_NOTE='<p class="muted" style="font-size:12px;margin:8px 0 0">本番では、地歴公民は最大2科目、理科は最大2科目まで受けられます（令和9年度実施要項）。このアプリは練習用なので、どの科目も選べます。</p>';
 function subjChips(on){return SGROUPS.map(g=>`<div class="sgh">${g[0]}</div><div class="sjchips">${g[1].map(k=>{const ix=ORDER.indexOf(k);return `<button type="button" class="chip sj${subjOn(k)?' on':' off'}" data-sj="${k}" style="--c:${COLS[ix]}">${esc(SUBJ[k].replace(/（.*/,''))}</button>`;}).join('')}</div>`).join('');}
 function subjDraw(){
@@ -2388,7 +2470,7 @@ function drawSetup(){
   body=`<h1>共通テストで受ける科目</h1><p class="onbp">共通テストで受ける科目を、すべて選んでください。物理・地学・地理・歴史・倫理も選べます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p>${rt}${RULE_NOTE}<p class="muted" style="font-size:12px">あとから「設定」で変えられます。</p>${subjChips()}`;
   nextOk=Array.isArray(prefs.subj)?prefs.subj.length>0:true;
  }else{
-  body=`<h1>メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px;margin-top:8px"><div class="muted bad" id="sumsg" style="min-height:24px;margin-top:4px"></div>`;
+  body=`<h1>メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。別のスマホでも記録を見たいときは、あとで「設定」の「保存先」からログイン（新規登録）できます。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px;margin-top:8px"><div class="muted bad" id="sumsg" style="min-height:24px;margin-top:4px"></div>`;
   nextLab='保存して、操作のデモを見る';skip='<button class="sec" type="button" data-su="noemail">入力しない</button>';
  }
  ov.innerHTML=`${bar}${body}<div class="sfoot"><span>${setupPage?'<button class="sec" type="button" data-su="back">戻る</button>':(setupRedo?'<button class="sec" type="button" data-su="cancel">やめる</button>':'')}</span><span style="display:flex;gap:8px${setupPage===0?';flex:1':''}">${skip}<button class="pri" type="button"${setupPage===0?' style="flex:1"':''} data-su="${setupPage===NP-1?'fin':'next'}"${nextOk?'':' disabled'}>${nextLab}</button></span></div>`;
