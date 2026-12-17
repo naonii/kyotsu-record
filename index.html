@@ -118,7 +118,7 @@ details.more{margin-top:8px}details.more summary{margin-top:0;font-size:13px}
 .hc{border-left:6px solid var(--c)}
 </style>
 
-<div class="appbar"><div class="ab-in"><span class="ab-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="ab-name">共テ過去問記録</b><button id="acctbtn" type="button" data-go="set" aria-label="アカウント">…</button><button id="setbtn" type="button" data-go="set" aria-label="設定"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><button id="helpbtn" type="button" data-act="guide" aria-label="使い方">？</button></div></div>
+<div class="appbar"><div class="ab-in"><span class="ab-logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b class="ab-name">共テ過去問記録</b><button id="acctbtn" type="button" data-go="set" aria-label="アカウント">…</button><button id="setbtn" type="button" data-go="set" aria-label="設定（保存先・みんなの平均・受ける科目）"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>設定</span></button><button id="helpbtn" type="button" data-act="guide" aria-label="使い方">？</button></div></div>
 <div class="ltitle"><h1 id="vt">記録</h1><div class="sub" id="cd" hidden></div><div class="sub">保存先：<span id="store">このブラウザ</span></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" data-tab="rec" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>記録</button>
@@ -256,6 +256,21 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <style>.g2>*,.g3>*,.g4>*{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;text-align:left;height:40px}select{max-width:100%;box-sizing:border-box}</style>
 <style>.ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none}#setbtn .ico,#helpbtn .ico{margin:0;width:20px;height:20px;vertical-align:middle}#setbtn{display:grid;place-items:center}#acctbtn{display:inline-flex;align-items:center;gap:4px}#acctbtn .ico{width:14px;height:14px;margin:0}.tfin svg{display:block;opacity:.85}.card h2{margin:0 0 8px}.card h3{margin:16px 0 8px}</style>
 <style>@media (prefers-color-scheme:dark){button.pri,#acctbtn{color:#0b1220}.ab-logo svg{stroke:#0b1220}}</style>
+<style id="dsg">
+.ab-name{white-space:nowrap}
+#setbtn{width:auto;height:32px;border-radius:16px;padding:0 11px 0 9px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700}
+#setbtn .ico{width:16px;height:16px}
+#acctbtn{max-width:30vw}
+@media (max-width:400px){.ab-logo{display:none}.ab-in{gap:6px;padding:0 12px}#setbtn,#acctbtn{margin-right:4px}}
+.nw1 th,.nw1 td:first-child,.nw1 td:nth-child(3),.nw1 td:nth-child(4),.nw1 td:nth-child(5){white-space:nowrap}
+.setnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.setnav button{border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;min-height:34px}
+#v-set .card{scroll-margin-top:60px}
+@keyframes flashc{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.flashc{animation:flashc 1.6s ease-out}
+.pgo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pgo p{margin:0;flex:1;min-width:250px}.nw1 td:nth-child(2){word-break:keep-all}
+</style>
 <style id="poolcss">
 .pswitch{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);cursor:pointer}
 .pswitch b{display:block;font-size:15px}.pswitch small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
@@ -484,12 +499,13 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 </ul></div>
 </section>
 <section id="v-set" hidden>
+<div class="setnav" role="navigation" aria-label="設定の項目"><button type="button" data-jump="acctcard">保存先・ログイン</button><button type="button" data-jump="poolcard">みんなの平均</button><button type="button" data-jump="subjcard">受ける科目</button><button type="button" data-jump="wishsum">志望校</button><button type="button" data-jump="setguide">使い方</button></div>
 <div class="card" id="acctcard"></div>
 <div class="card" id="poolcard" hidden></div>
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-9（みんなの平均：見た目を整理）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-10（設定の見つけやすさ・見切れの修正）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -726,7 +742,7 @@ function removeSession(id){
  if(dbCol){try{window.__db.doc(dbPath+'/'+id).delete().catch(()=>{});}catch(e){}}
 }
 const STANDALONE=(typeof claude==='undefined'||!claude.use);
-const NEUTRAL='<div class="wst"><b>この端末に保存されます</b><br>記録・志望校・設定は、いま使っているブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると見えなくなります。「資料」の「バックアップ」で、ときどき「コピー」して取っておいてください。</div>';
+const NEUTRAL='<div class="wst"><b>この端末に保存されます</b><br>記録・志望校・設定は、いま使っているブラウザにだけ保存されます。ブラウザのデータを消したり、別の端末で開いたりすると見えなくなります。「履歴」タブの下のほうにある「バックアップ」で、ときどき「コピー」して取っておいてください。</div>';
 let authState='checking',dbUnsub=null;
 async function startSync(db,uid,name,path){
  authState='in';acct.state='in';
@@ -1958,7 +1974,7 @@ function renderForm(){
  ${locked?'<p class="muted" style="margin:-4px 0 8px">保存済み・入力済みの記録は科目を変えられません。「新規」から作り直してください。</p>':''}
  <label>試験の種類<select data-s="setId">${sets}</select></label>
  <div class="g2" style="margin-top:8px"><label>演習日<input type="date" data-s="date" value="${esc(s.date)}"></label>
- <label>形式<select data-s="mode">${opt('full','通し（全体を解いた）',s.mode==='full')}${opt('part','大問単位（解いた所だけ）',s.mode==='part')}</select></label></div>
+ <label>形式<select data-s="mode">${opt('full','通し（全体）',s.mode==='full')}${opt('part','大問単位（一部）',s.mode==='part')}</select></label></div>
  <details class="more"><summary>予備時間・見直し・解き直し（任意）</summary>
  <div class="g3" style="margin-top:8px"><div class="fl"><span>予備時間(分)</span>${pk('s','reserve',s.reserve)}</div>
  <div class="fl"><span>見直し(分)</span>${pk('s','review',s.review)}</div>
@@ -2422,7 +2438,7 @@ function renderAna(){
  /* avg diff */
  const ad=l.map(s=>({s,c:calc(s),a:(setOf(s.setId).avg||{})[s.subject]})).filter(x=>x.c.complete&&x.a!=null);
  h+=`<div class="card"><h2>公式平均点との差</h2>`;
- h+=ad.length?`<table><tr><th>日付</th><th>試験</th><th>得点</th><th>平均</th><th>差</th></tr>${ad.map(x=>{const d=Math.round((x.c.norm-x.a)*10)/10;return `<tr><td>${esc(x.s.date)}</td><td>${esc(setLabel(x.s))} ${SS[x.s.subject]}${x.s.setId==='R3H2'?'<div class="muted">平均は追・再試験を含む</div>':''}</td><td>${f1(x.c.norm)}</td><td>${x.a}</td><td class="${d>=0?'ok':'bad'}">${d>=0?'+':''}${f1(d)}</td></tr>`;}).join('')}</table>`:'<p class="muted">R7・R8本試験を通しで記録すると表示されます（追試験の平均点は未確認）。</p>';
+ h+=ad.length?`<table class="nw1"><tr><th>日付</th><th>試験</th><th>得点</th><th>平均</th><th>差</th></tr>${ad.map(x=>{const d=Math.round((x.c.norm-x.a)*10)/10;return `<tr><td>${esc(x.s.date)}</td><td>${esc(setLabel(x.s))} ${SS[x.s.subject]}${x.s.setId==='R3H2'?'<div class="muted">平均は追・再試験を含む</div>':''}</td><td>${f1(x.c.norm)}</td><td>${x.a}</td><td class="${d>=0?'ok':'bad'}">${d>=0?'+':''}${f1(d)}</td></tr>`;}).join('')}</table>`:'<p class="muted">R7・R8本試験を通しで記録すると表示されます（追試験の平均点は未確認）。</p>';
  h+='</div>';
  try{h+=poolAnaCard(l);}catch(e){}
  /* R8 nat */
@@ -2850,9 +2866,9 @@ function renderAcct(){
  const b=document.getElementById('acctbtn');
  if(b){b.className=acct.state==='in'?'':'out';b.innerHTML=acct.state==='in'?(ICO.user+esc(acct.name||'ログイン中')):(acct.state==='out'?(STANDALONE?ICO.disk+'この端末':'未ログイン'):'…');if(STANDALONE&&acct.state==='out')b.className='';}
  const c=document.getElementById('acctcard');if(!c)return;
- let h='<h2>'+(STANDALONE?'保存先':'アカウント')+'</h2>';
+ let h='<h2>'+(STANDALONE?'保存先・ログイン':'アカウント')+'</h2>';
  if(STANDALONE){
-  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中：${esc(acct.name)}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。同じメールアドレスとパスワードでログインすれば、別のスマホやパソコンでも同じ記録が見られます。</div><div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">ログアウトしても、この端末には記録が残ります。端末を共有する場合は、ログアウトのあとに下の「この端末の記録を消す」を押してください。</span><button class="sec sm" type="button" data-fb="out">ログアウト</button></div>`;
+  if(acct.state==='in')h+=`<div class="wst"><b>ログイン中：${esc(acct.name)}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。別のスマホやパソコンでも、同じメールアドレスでログインすれば見られます。</div><div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">ログアウトしても、この端末には記録が残ります。ほかの人と端末を共有しているときは、ログアウトしたあと、下の「この端末の記録を消す」も押してください。</span><button class="sec sm" type="button" data-fb="out">ログアウト</button></div>`;
   else if(acct.state==='checking')h+='<p class="muted">確認しています…</p>';
   else h+=`<div class="wst"><b>いまは、この端末にだけ保存されています</b><br>メールアドレスとパスワードで登録（ログイン）すると、記録がアカウントに保存され、別のスマホでも見られます。登録しなくても、このまま使えます。</div><form id="fbform" autocomplete="on" style="margin-top:8px"><label>メールアドレス<input type="email" id="fbem" name="username" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><label style="margin-top:8px">パスワード（6文字以上）<input type="password" id="fbpw" name="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow" style="margin-top:8px"><button class="pri" type="submit" data-fb="in">ログイン</button><button class="sec" type="button" data-fb="up">新規登録</button></div><div class="scrow"><span class="muted" id="fbmsg" style="font-size:12px" role="status"></span><button class="sec sm" type="button" data-fb="rst">パスワードを忘れた</button></div></form><p class="muted" style="font-size:12px;margin:8px 0 0">メールアドレスはログインにだけ使います。パスワードはこのアプリには保存されず、Google（Firebase）が管理します。このアプリが自分からメールを送ることはなく、「パスワードを忘れた」を押したときだけ、再設定のメールが届きます。この端末にすでにある記録は、ログインするとアカウントに追加されます。</p>`;
   h+=`<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
@@ -2910,9 +2926,9 @@ function renderPool(){
  if(!STANDALONE){c.hidden=true;return;}
  c.hidden=false;
  let h='<h2>みんなの平均（任意・匿名）</h2>';
- if(authState!=='in'){c.innerHTML=h+'<p class="muted">ログインすると使えます。参加すると、ほかの参加者の平均点と自分の得点を比べられます。参加は任意で、ログインしただけでは何も送られません。</p>';return;}
+ if(authState!=='in'){c.innerHTML=h+'<div class="pgo"><p class="muted">ログインすると使えます。参加すると、ほかの参加者の平均点と自分の得点を比べられます。参加は任意で、ログインしただけでは何も送られません。</p><button class="sec" type="button" data-jump="acctcard">ログイン欄へ</button></div>';return;}
  const nT=Object.keys(poolLatest(sessions)).length,nS=Object.keys(poolSt.c||{}).length;
- h+=`<p class="muted" style="margin:0 0 10px">参加すると、同じ回・科目の「参加者の平均点」と自分の得点を、分析タブで比べられます。送るのは、回・科目・100点換算の得点だけです（名前・メール・志望校などは送りません）。</p>
+ h+=`<p class="muted" style="margin:0 0 10px">参加すると、同じ回・科目の「参加者の平均点」と自分の得点を、<b>「分析」タブの「みんなの平均」の欄</b>で比べられます。送るのは、回・科目・100点換算の得点だけです（名前・メール・志望校などは送りません）。</p>
  <label class="pswitch"><span><b>匿名の平均集計に参加する</b><small>${poolSt.on?'参加中。いつでもやめられます':'いまは参加していません'}</small></span><input type="checkbox" id="poolchk" role="switch" ${poolSt.on?'checked':''}></label>
  <div class="pchips"><span class="badge">対象の記録 ${nT}件</span><span class="badge">送信済み ${nS}件</span><span class="badge">接続 ${poolReady?'OK':'確認中'}${poolBusy?'・送信中…':''}</span></div>
  ${poolMsg?'<div class="pmsg">'+esc(poolMsg)+'</div>':''}
@@ -2932,8 +2948,10 @@ document.addEventListener('change',e=>{
  toast(poolSt.on?'匿名の平均集計に参加しました':'参加をやめました。送った分を取り消します');
 });
 function poolAnaCard(l){
- if(!STANDALONE||authState!=='in')return '';
- if(!poolSt.on)return `<div class="card"><h2>みんなの平均</h2><p class="muted">「資料」タブで匿名の平均集計に参加すると、ほかの参加者の平均点と比べられます（参加は任意です）。</p></div>`;
+ if(!STANDALONE)return '';
+ const how='<b>見るには</b>：「設定」の「みんなの平均」で参加します（任意・匿名）。参加すると、同じ回・科目を解いた参加者の平均点と、自分の得点を比べられます。送るのは回・科目・100点換算の得点だけで、名前などは送りません。';
+ if(authState!=='in')return `<div class="card"><h2>みんなの平均</h2><div class="pgo"><p class="muted">${how}<br>参加にはログインが必要です。</p><button class="sec" type="button" data-go="set" data-focus="acctcard">ログインする</button></div></div>`;
+ if(!poolSt.on)return `<div class="card"><h2>みんなの平均</h2><div class="pgo"><p class="muted">${how}</p><button class="pri" type="button" data-go="set" data-focus="poolcard">設定を開く</button></div></div>`;
  if(Date.now()-poolAvgAt>600000)poolLoad();
  const m=poolLatest(l),ks=Object.keys(m).sort((a,b)=>cmp(m[a].s,m[b].s));
  let h='<div class="card"><h2>みんなの平均（参加者・100点換算）</h2>';
@@ -3015,6 +3033,14 @@ document.addEventListener('click',e=>{
  else if(v==='setup')openSetup(true);
 });
 /* ---------- 資料タブを整理 ---------- */
+function foldLate(c){
+ const v=document.getElementById('v-ref');if(!v||!v.dataset.fold||!c||c.tagName==='DETAILS')return;
+ const h=c.querySelector(':scope > h2');if(!h)return;
+ const d=document.createElement('details');d.className='card fold';d.id=c.id;const sm=document.createElement('summary');sm.textContent=h.textContent;h.remove();d.appendChild(sm);
+ const body=document.createElement('div');while(c.firstChild)body.appendChild(c.firstChild);d.appendChild(body);
+ const gh=[...v.querySelectorAll('.refgh')].find(x=>x.textContent==='大問構成・追試験');
+ c.remove();if(gh)gh.after(d);else v.appendChild(d);
+}
 function foldRef(){
  const v=document.getElementById('v-ref');if(!v||v.dataset.fold)return;v.dataset.fold='1';
  const G=['試験のしくみ','大問構成・追試験','平均点','勉強の進め方・失点の分類','その他'];
@@ -3273,12 +3299,14 @@ function refNew(){
    h+='<p class="muted" style="margin:0 0 8px"><b>'+nm+'</b>：'+rows.map(r=>'第'+r.sec+'問 '+(r.tag&&r.tag!==UNSET?esc(r.tag):'')+(r.hint?'（'+esc(r.hint)+'）':'')+' '+r.pts).join('／')+'</p>';
   });
  });
- el.innerHTML=h;
+ el.innerHTML=h;try{foldLate(el);}catch(e){}
 }
 function wrapTables(){document.querySelectorAll('main table').forEach(t=>{if(!t.parentElement.classList.contains('sx')){const w=document.createElement('div');w.className='sx';t.parentNode.insertBefore(w,t);w.appendChild(t);}});}
 
 /* ---------- app-like behaviours ---------- */
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g)showTab(g.dataset.go);});
+function jumpTo(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flashc');void el.offsetWidth;el.classList.add('flashc');}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){showTab(g.dataset.go);if(g.dataset.focus)setTimeout(()=>jumpTo(g.dataset.focus),120);return;}
+ const j=e.target.closest&&e.target.closest('[data-jump]');if(j)jumpTo(j.dataset.jump);});
 (function(){const ids=new Set(['scanov','entov','wishov','onbov','pkov']);
  new MutationObserver(ms=>{ms.forEach(m=>{const t=m.target;if(t.id&&ids.has(t.id)&&!t.hidden){t.classList.remove('ov-in');void t.offsetWidth;t.classList.add('ov-in');setTimeout(()=>t.classList.remove('ov-in'),420);}});})
  .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});})();
