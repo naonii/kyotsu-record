@@ -256,6 +256,27 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <style>.g2>*,.g3>*,.g4>*{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;text-align:left;height:40px}select{max-width:100%;box-sizing:border-box}</style>
 <style>.ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none}#setbtn .ico,#helpbtn .ico{margin:0;width:20px;height:20px;vertical-align:middle}#setbtn{display:grid;place-items:center}#acctbtn{display:inline-flex;align-items:center;gap:4px}#acctbtn .ico{width:14px;height:14px;margin:0}.tfin svg{display:block;opacity:.85}.card h2{margin:0 0 8px}.card h3{margin:16px 0 8px}</style>
 <style>@media (prefers-color-scheme:dark){button.pri,#acctbtn{color:#0b1220}.ab-logo svg{stroke:#0b1220}}</style>
+<style id="resp">
+/* タブレット・パソコン向けの広い画面の配置（幅で自動切り替え） */
+@media (min-width:768px){
+ :root{--w:820px;--sh:820px}
+ header,.ab-in,.ltitle,main{max-width:var(--w)}
+ .tabs{left:50%;right:auto;transform:translateX(-50%);width:min(var(--w),100%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+ .bar{left:50%;right:auto;transform:translateX(-50%);width:min(var(--w),100%);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:12px 12px 0 0}
+ #scanov,#entov,#revov,#wishov,#onbov,#pkov{justify-content:center}
+ .scbox{max-width:var(--sh);width:100%}
+ .kpad{left:50%;right:auto;transform:translateX(-50%);width:min(var(--sh),100%);border-radius:16px 16px 0 0}
+ body{font-size:16px}
+ .card svg[role=img]{display:block;max-width:520px;margin:0 auto}
+}
+@media (min-width:1100px){
+ :root{--w:1120px}
+ #v-rec{max-width:760px;margin:0 auto}
+ .bar{width:min(760px,100%)}
+ #v-hist,#v-ana,#v-goal,#v-set{column-count:2;column-gap:16px}
+ #v-hist>*,#v-ana>*,#v-goal>*,#v-set>*{break-inside:avoid}
+}
+</style>
 <style>#setupov .wlc{text-align:center;padding:24px 0 8px}#setupov .wlc-logo{width:72px;height:72px;border-radius:20px;background:var(--acc);display:grid;place-items:center;margin:0 auto 16px}#setupov .wlc h1{font-size:24px;margin:0 0 8px}#setupov .wlc-sub{font-size:15px;margin:0;color:var(--sub)}#setupov .wlc-f{margin-top:16px}#setupov .wlc-r{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}#setupov .wlc-i{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}#setupov .wlc-i svg{width:22px;height:22px;margin:0}#setupov .wlc-r b{font-size:15px}#setupov .wlc-r .muted{font-size:13px;margin-top:2px}</style>
 <style>.scrow>button,.scrow button.sm,#v-set button.sec,#v-set button.sm{white-space:nowrap;flex:none}.scrow>span:not(.muted){min-width:0}</style>
 <main>
@@ -441,7 +462,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-5（復習の比較・傾向分析・検索・印刷）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-6（タブレット・パソコン表示に自動対応）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
