@@ -459,10 +459,11 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 </section>
 <section id="v-set" hidden>
 <div class="card" id="acctcard"></div>
+<div class="card" id="poolcard" hidden></div>
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-6（タブレット・パソコン表示に自動対応）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-7（みんなの平均：任意・匿名の集計）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -683,6 +684,7 @@ function persist(s){
  if(i>=0)sessions[i]=c;else sessions.push(c);
  lsSave();
  if(dbCol)dbSet(c);
+ poolSoon();
 }
 function dbSet(c){try{window.__db.doc(dbPath+'/'+c.id).set(c).catch(()=>{});}catch(e){}}
 const TRK='kyotsu-trash-v1';let trash=[];
@@ -694,7 +696,7 @@ trashPurge()&&trashSave();setInterval(()=>{if(trashPurge()){trashSave();try{rend
 function removeSession(id){
  const old=sessions.find(x=>x.id===id);
  if(old){trash=trash.filter(x=>x.s.id!==id);trash.unshift({s:clone(old),at:Date.now()});trash=trash.slice(0,100);trashSave();}
- sessions=sessions.filter(x=>x.id!==id);lsSave();
+ sessions=sessions.filter(x=>x.id!==id);lsSave();poolSoon();
  if(dbCol){try{window.__db.doc(dbPath+'/'+id).delete().catch(()=>{});}catch(e){}}
 }
 const STANDALONE=(typeof claude==='undefined'||!claude.use);
@@ -704,8 +706,8 @@ async function startSync(db,uid,name,path){
  authState='in';acct.state='in';
   let prev=null;try{prev=localStorage.getItem(OWN);}catch(e){}
  if(prev&&prev!==uid){
-  acct.switched=true;trash=[];trashSave();sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
-  ['kyotsu-math-rec-v1','kyotsu-wish-v1','kyotsu-wish-skip','kyotsu-prefs-v1','kyotsu-draft-v1','kyotsu-prof-v1','kyotsu-setup-v1'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+  poolReset();acct.switched=true;trash=[];trashSave();sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
+  ['kyotsu-math-rec-v1','kyotsu-wish-v1','kyotsu-wish-skip','kyotsu-prefs-v1','kyotsu-draft-v1','kyotsu-prof-v1','kyotsu-setup-v1','kyotsu-pool-v1'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
   try{draftLast='';}catch(e){}
   try{cur=newSession(cur.setId,cur.subject);}catch(e){}
  }
@@ -725,12 +727,16 @@ async function startSync(db,uid,name,path){
   try{const pr=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__prof');
    if(pr&&typeof pr.email==='string'&&(pr.ts||0)>(prof.ts||0)){prof={email:pr.email,ts:pr.ts};try{localStorage.setItem(PROF,JSON.stringify(prof));}catch(x){}}
    else if(!fromCache&&!pr&&prof.email)profSave();}catch(e){}
+  try{const pl=snap.docs.map(d=>d.data()).find(x=>x&&x.id==='__pool');
+   if(!fromCache){
+    if(pl&&!poolDirty&&!poolBusy&&pl.c&&typeof pl.c==='object'&&(pl.ts||0)>(poolSt.ts||0)){poolSt={on:!!pl.on,c:pl.c,ts:pl.ts};poolSaveLs();}
+    poolReady=true;}}catch(e){}
   const map=new Map(sessions.map(x=>[x.id,x]));
   remote.forEach(x=>map.set(x.id,clone(x)));
   if(!fromCache&&!uploaded){uploaded=true;const rid=new Set(remote.map(x=>x.id));sessions.forEach(x=>{if(!rid.has(x.id))dbSet(clone(x));});}
   sessions=[...map.values()];lsSave();
   $('#store').textContent=fromCache?'クラウド（同期中）':'クラウド（アカウントに保存）';
-  renderAll();renderForm();renderAcct();subjDraw();if(acct.switched){acct.switched=false;toast('別のアカウントでログインしたので、この端末の表示を切り替えました');}
+  renderAll();renderForm();renderAcct();subjDraw();try{poolSoon();}catch(e){}if(acct.switched){acct.switched=false;toast('別のアカウントでログインしたので、この端末の表示を切り替えました');}
  },()=>{});
 }
 const FBCFG={apiKey:"AIzaSyC-qidhbqK_pQeE3DpyHeiGq1Gi0UmTRPc",authDomain:"kyotsu-record.firebaseapp.com",projectId:"kyotsu-record",storageBucket:"kyotsu-record.firebasestorage.app",messagingSenderId:"69808845196",appId:"1:69808845196:web:8c06a3b511cbb489aba6a9"};
@@ -745,6 +751,9 @@ async function fbLoad(){
  const auth=AU.getAuth(app);
  const adapter={
   doc:p=>{const r=FS.doc(fs,p);return {set:d=>FS.setDoc(r,d),delete:()=>FS.deleteDoc(r)};},
+  pool:{
+   getAll:async()=>{const sn=await FS.getDocs(FS.collection(fs,'pool'));return sn.docs.map(d=>Object.assign({id:d.id},d.data()));},
+   apply:async(ops,ownPath,own)=>{const b=FS.writeBatch(fs);ops.forEach(o=>b.set(FS.doc(fs,'pool/'+o.k),{n:FS.increment(o.dn),sum:FS.increment(o.ds)},{merge:true}));b.set(FS.doc(fs,ownPath),own);await b.commit();}},
   collection:p=>({onSnapshot:(cb,er)=>FS.onSnapshot(FS.collection(fs,p),{includeMetadataChanges:true},sn=>cb({docs:sn.docs.map(d=>({data:()=>d.data()})),metadata:{fromCache:sn.metadata.fromCache}}),er)})};
  return FB={adapter,onAuth:cb=>AU.onAuthStateChanged(auth,cb),
   signIn:(e,p)=>AU.signInWithEmailAndPassword(auth,e,p),signUp:(e,p)=>AU.createUserWithEmailAndPassword(auth,e,p),
@@ -761,10 +770,10 @@ function fbStart(){
     const was=acct.state;
     try{localStorage.removeItem(FBK);}catch(e){}
     if(dbUnsub){try{dbUnsub();}catch(e){}dbUnsub=null;}
-    dbCol=null;window.__db=null;uploaded=false;authState='out';acct.state='out';acct.name='';
+    dbCol=null;window.__db=null;uploaded=false;authState='out';acct.state='out';acct.name='';poolReady=false;poolAvg=null;
     try{acct.prevOwner=!!localStorage.getItem(OWN);}catch(e){}
     const st=document.getElementById('store');if(st)st.textContent='このブラウザ';
-    if(was!=='out')try{renderAcct();subjDraw();}catch(e){}
+    if(was!=='out')try{renderAcct();subjDraw();renderPool();renderAna();}catch(e){}
    }
   });
   return f;
@@ -2389,6 +2398,7 @@ function renderAna(){
  h+=`<div class="card"><h2>公式平均点との差</h2>`;
  h+=ad.length?`<table><tr><th>日付</th><th>試験</th><th>得点</th><th>平均</th><th>差</th></tr>${ad.map(x=>{const d=Math.round((x.c.norm-x.a)*10)/10;return `<tr><td>${esc(x.s.date)}</td><td>${esc(setLabel(x.s))} ${SS[x.s.subject]}${x.s.setId==='R3H2'?'<div class="muted">平均は追・再試験を含む</div>':''}</td><td>${f1(x.c.norm)}</td><td>${x.a}</td><td class="${d>=0?'ok':'bad'}">${d>=0?'+':''}${f1(d)}</td></tr>`;}).join('')}</table>`:'<p class="muted">R7・R8本試験を通しで記録すると表示されます（追試験の平均点は未確認）。</p>';
  h+='</div>';
+ try{h+=poolAnaCard(l);}catch(e){}
  /* R8 nat */
  let nh='';
  ['IA','IIBC'].forEach(sb=>{if(ana.subj!=='ALL'&&ana.subj!==sb)return;
@@ -2831,6 +2841,81 @@ function renderAcct(){
  c.innerHTML=h;
 }
 
+/* ---------- みんなの平均（任意・匿名・GitHub 版のログイン中だけ） ---------- */
+const POOLK='kyotsu-pool-v1',POOL_MIN=5;
+let poolSt={on:false,c:{},ts:0},poolReady=false,poolBusy=false,poolDirty=false,poolTm=null,poolAvg=null,poolAvgAt=0,poolMsg='',poolFailAt=0,poolLoading=false;
+try{const o=JSON.parse(localStorage.getItem(POOLK)||'null');if(o&&typeof o==='object')poolSt={on:!!o.on,c:(o.c&&typeof o.c==='object')?o.c:{},ts:o.ts||0};}catch(e){}
+const poolSaveLs=()=>{try{localStorage.setItem(POOLK,JSON.stringify(poolSt));}catch(e){}};
+const poolKey=s=>String(s.setId).replace(/[^A-Za-z0-9]/g,'')+'_'+String(s.subject).replace(/[^A-Za-z0-9]/g,'');
+function poolLatest(list){
+ const m={};
+ list.filter(s=>s.course!=='old').map(s=>({s,c:calc(s)})).filter(x=>x.c.complete&&isNum(x.c.norm)&&x.c.norm>=0&&x.c.norm<=100).sort((a,b)=>cmp(a.s,b.s)).forEach(x=>{m[poolKey(x.s)]={tenths:Math.round(x.c.norm*10),norm:x.c.norm,s:x.s};});
+ return m;
+}
+function poolWant(){const m={};if(!poolSt.on)return m;const l=poolLatest(sessions);Object.keys(l).forEach(k=>{m[k]=l[k].tenths;});return m;}
+function poolSoon(){try{if(!dbCol||!poolReady)return;clearTimeout(poolTm);poolTm=setTimeout(poolSync,1500);}catch(e){}}
+async function poolSync(){
+ if(poolBusy||!dbCol||!poolReady||!window.__db||!window.__db.pool)return;
+ if(Date.now()-poolFailAt<60000)return;
+ const want=poolWant(),old=poolSt.c||{},ops=[];
+ new Set([...Object.keys(want),...Object.keys(old)]).forEach(k=>{const a=old[k],b=want[k];
+  if(a==null&&b!=null)ops.push({k,dn:1,ds:b});
+  else if(a!=null&&b==null)ops.push({k,dn:-1,ds:-a});
+  else if(a!==b)ops.push({k,dn:0,ds:b-a});});
+ if(!ops.length&&!poolDirty)return;
+ poolBusy=true;const prev=poolSt,next={on:poolSt.on,c:want,ts:Date.now()};
+ poolSt=next;poolSaveLs();
+ try{await window.__db.pool.apply(ops,dbPath+'/__pool',{id:'__pool',on:next.on,c:next.c,ts:next.ts});poolDirty=false;poolMsg='';poolAvgAt=0;}
+ catch(e){poolSt=prev;poolSaveLs();poolDirty=true;poolFailAt=Date.now();poolMsg='送信できませんでした。あとでもう一度試します。';}
+ poolBusy=false;try{renderPool();renderAna();}catch(e){}
+}
+async function poolLoad(force){
+ if(!poolSt.on||!dbCol||!window.__db||!window.__db.pool)return;
+ if(!force&&Date.now()-poolAvgAt<600000)return;
+ poolAvgAt=Date.now();poolLoading=true;
+ try{const r=await window.__db.pool.getAll();const m={};r.forEach(x=>{if(x&&typeof x.id==='string'&&typeof x.n==='number'&&typeof x.sum==='number')m[x.id]=x;});poolAvg=m;}
+ catch(e){poolAvg=null;}
+ poolLoading=false;try{renderAna();renderPool();}catch(e){}
+}
+function poolReset(){poolSt={on:false,c:{},ts:0};poolReady=false;poolDirty=false;poolAvg=null;poolAvgAt=0;poolMsg='';try{localStorage.removeItem(POOLK);}catch(e){}}
+function renderPool(){
+ const c=document.getElementById('poolcard');if(!c)return;
+ if(!STANDALONE){c.hidden=true;return;}
+ c.hidden=false;
+ let h='<h2>みんなの平均（任意・匿名）</h2>';
+ if(authState!=='in'){c.innerHTML=h+'<p class="muted">ログインすると使えます。参加すると、ほかの参加者の平均点と自分の得点を比べられます。参加は任意で、ログインしただけでは何も送られません。</p>';return;}
+ h+=`<p class="muted" style="margin:0 0 8px">参加すると、回・科目ごとの「参加者の平均点」を分析タブで見られます。参加しない人には平均を表示しません。</p>
+ <div class="wst"><b>送る内容</b><br>回と科目（例：R7 本試験の数学ⅠA）と、100点換算の得点（小数1桁）だけです。同じ回・科目は最新の1件だけを送ります。通し演習を最後まで入れた記録が対象で、旧課程は対象外です。<br><b>送らない内容</b><br>名前・メールアドレス・志望校・日付・解答・メモ・時間などは送りません。</div>
+ <p class="muted" style="margin:8px 0">集計用の場所には、回・科目ごとの「人数」と「得点の合計」だけが保存され、誰の得点かは分かりません。あなたが送った得点の控えは、あなた自身のアカウントの中にだけ保存されます（このアプリの作者は、管理画面でアカウントごとの保存内容を見られます）。</p>
+ <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="poolchk" ${poolSt.on?'checked':''} style="width:22px;height:22px;flex:none"> 匿名の平均集計に参加する</label>
+ <p class="muted" style="margin:8px 0 0">${poolSt.on?'参加中：送信済み '+Object.keys(poolSt.c||{}).length+'件。':'いまは参加していません。'}オフにすると、送った分を集計から取り消します。人数が${POOL_MIN}人に満たない回は、平均を表示しません。${poolMsg?'<br><b style="color:var(--bad)">'+esc(poolMsg)+'</b>':''}</p>`;
+ c.innerHTML=h;
+}
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t||t.id!=='poolchk')return;
+ if(authState!=='in'){t.checked=false;return;}
+ poolSt={on:!!t.checked,c:poolSt.c||{},ts:Date.now()};poolDirty=true;poolFailAt=0;poolSaveLs();
+ poolAvgAt=0;if(!poolSt.on)poolAvg=null;
+ renderPool();renderAna();poolSync();
+ toast(poolSt.on?'匿名の平均集計に参加しました':'参加をやめました。送った分を取り消します');
+});
+function poolAnaCard(l){
+ if(!STANDALONE||authState!=='in')return '';
+ if(!poolSt.on)return `<div class="card"><h2>みんなの平均</h2><p class="muted">「資料」タブで匿名の平均集計に参加すると、ほかの参加者の平均点と比べられます（参加は任意です）。</p></div>`;
+ if(Date.now()-poolAvgAt>600000)poolLoad();
+ const m=poolLatest(l),ks=Object.keys(m).sort((a,b)=>cmp(m[a].s,m[b].s));
+ let h='<div class="card"><h2>みんなの平均（参加者・100点換算）</h2>';
+ if(!ks.length)return h+'<p class="muted">通し演習を最後まで入れた記録があると、ここに表示されます。</p></div>';
+ if(!poolAvg&&poolLoading)return h+'<p class="muted">読み込んでいます…</p></div>';
+ if(!poolAvg)return h+'<p class="muted">平均を読み込めませんでした（ネットワークか、集計の設定がまだの可能性があります）。</p></div>';
+ h+=`<table><tr><th>試験</th><th>自分</th><th>みんな</th><th>人数</th></tr>${ks.map(k=>{
+  const x=m[k],p=poolAvg[k],n=p&&p.n>0?p.n:0,sent=poolSt.c&&poolSt.c[k]!=null;
+  const av=n>=POOL_MIN?Math.round(p.sum/n)/10:null;
+  return `<tr><td>${esc(setLabel(x.s))} ${SS[x.s.subject]}</td><td>${f1(x.norm)}</td><td>${av!=null?f1(av)+(x.norm-av>=0?'<div class="muted">+':'<div class="muted">')+f1(Math.round((x.norm-av)*10)/10)+'</div>':'<span class="muted">—</span>'}</td><td>${n}${n<POOL_MIN?'<div class="muted">'+POOL_MIN+'人から表示</div>':''}${sent?'':'<div class="muted">送信待ち</div>'}</td></tr>`;}).join('')}</table>
+ <p class="muted">参加した人の得点の平均です。受験者全体の平均ではないので、目安として見てください。自分の得点も含まれます。</p></div>`;
+ return h;
+}
+
 /* ---------- ログイン（GitHub 版のみ） ---------- */
 const FBERR={'auth/invalid-credential':'メールアドレスかパスワードが違います','auth/wrong-password':'メールアドレスかパスワードが違います','auth/user-not-found':'メールアドレスかパスワードが違います','auth/invalid-email':'メールアドレスの形が正しくありません','auth/email-already-in-use':'このメールアドレスはすでに登録されています。「ログイン」を押してください','auth/weak-password':'パスワードは6文字以上にしてください','auth/too-many-requests':'何度も失敗したため、しばらく待ってからやり直してください','auth/network-request-failed':'通信できませんでした。ネットワークを確認してください','auth/operation-not-allowed':'この方法のログインが有効になっていません','auth/unauthorized-domain':'このサイトのドメインがFirebaseで許可されていません','auth/missing-password':'パスワードを入力してください'};
 function fbMsg(t,bad){const m=document.getElementById('fbmsg');if(m){m.textContent=t;m.style.color=bad?'var(--bad,#dc2626)':'';}}
@@ -3106,7 +3191,7 @@ function renderGoal(){
  $('#v-goal').innerHTML=h;
  document.querySelectorAll('[data-g]').forEach(el=>el.onchange=e=>{goalSel[el.dataset.g]=e.target.value;renderGoal();});
 }
-function renderAll(){renderHist();renderAna();renderGoal();try{wrapTables();}catch(e){}}
+function renderAll(){renderHist();renderAna();renderGoal();try{renderPool();}catch(e){}try{wrapTables();}catch(e){}}
 
 /* ---------- extras: countdown, draft, tables ---------- */
 function cdUpdate(){
