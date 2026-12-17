@@ -505,7 +505,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-10（設定の見つけやすさ・見切れの修正）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-11（保存内容の閲覧についての説明を明確化）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2935,7 +2935,7 @@ function renderPool(){
  <details class="pdet"><summary>送る内容・送らない内容を見る</summary><div class="pdb">
  <b>送る内容</b>回と科目（例：R7 本試験の数学ⅠA）と、100点換算の得点（小数1桁）。同じ回・科目は最新の1件だけです。通し演習を最後まで入れた記録が対象で、旧課程は対象外です。
  <b>送らない内容</b>名前・メールアドレス・志望校・日付・解答・メモ・時間など。
- <b>保存のされ方</b>集計用の場所には、回・科目ごとの「人数」と「得点の合計」だけが保存され、誰の得点かは分かりません。送った得点の控えは、あなた自身のアカウントの中にだけ保存されます（このアプリの作者は、管理画面でアカウントごとの保存内容を見られます）。
+ <b>保存のされ方</b>集計用の場所には、回・科目ごとの「人数」と「得点の合計」だけが保存され、誰の得点かは分かりません。送った得点の控えは、あなた自身のアカウントの中にだけ保存されます（運営者である作者は、管理画面で保存内容を見られます。パスワードは見られません）。
  <b>やめるとき</b>スイッチをオフにすると、送った分を集計から取り消します。人数が${POOL_MIN}人に満たない回は、平均を表示しません。</div></details>`;
  c.innerHTML=h;
 }
