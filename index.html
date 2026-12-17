@@ -508,7 +508,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.18-1（第2志望以降にも対応：必要科目・志望校の比較）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.18-2（初期画面からログイン／設定ボタンで元の画面に戻る）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -847,8 +847,10 @@ const storeReady=(async()=>{
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200);}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 const VT={rec:'記録',hist:'履歴',ana:'分析',goal:'志望校',ref:'資料',set:'設定'};
+let tabBack={t:'rec',y:0};
 function showTab(t){
  const was=['rec','hist','ana','goal','ref','set'].find(k=>!$('#v-'+k).hidden);
+ if(t==='set'&&was&&was!=='set')tabBack={t:was,y:window.scrollY||0};
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
  ['rec','hist','ana','goal','ref','set'].forEach(k=>$('#v-'+k).hidden=k!==t);
  const vt=document.getElementById('vt');if(vt)vt.textContent=VT[t]||'';
@@ -2891,7 +2893,7 @@ function renderAcct(){
  if(STANDALONE){
   if(acct.state==='in')h+=`<div class="wst"><b>ログイン中：${esc(acct.name)}</b><br>記録・志望校・受ける科目は、このアカウントに保存されます。別のスマホやパソコンでも、同じメールアドレスでログインすれば見られます。</div><div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">ログアウトしても、この端末には記録が残ります。ほかの人と端末を共有しているときは、ログアウトしたあと、下の「この端末の記録を消す」も押してください。</span><button class="sec sm" type="button" data-fb="out">ログアウト</button></div>`;
   else if(acct.state==='checking')h+='<p class="muted">確認しています…</p>';
-  else h+=`<div class="wst"><b>いまは、この端末にだけ保存されています</b><br>メールアドレスとパスワードで登録（ログイン）すると、記録がアカウントに保存され、別のスマホでも見られます。登録しなくても、このまま使えます。</div><form id="fbform" autocomplete="on" style="margin-top:8px"><label>メールアドレス<input type="email" id="fbem" name="username" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><label style="margin-top:8px">パスワード（6文字以上）<input type="password" id="fbpw" name="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow" style="margin-top:8px"><button class="pri" type="submit" data-fb="in">ログイン</button><button class="sec" type="button" data-fb="up">新規登録</button></div><div class="scrow"><span class="muted" id="fbmsg" style="font-size:12px" role="status"></span><button class="sec sm" type="button" data-fb="rst">パスワードを忘れた</button></div></form><p class="muted" style="font-size:12px;margin:8px 0 0">メールアドレスはログインにだけ使います。パスワードはこのアプリには保存されず、Google（Firebase）が管理します。このアプリが自分からメールを送ることはなく、「パスワードを忘れた」を押したときだけ、再設定のメールが届きます。この端末にすでにある記録は、ログインするとアカウントに追加されます。</p>`;
+  else h+=`<div class="wst"><b>いまは、この端末にだけ保存されています</b><br>メールアドレスとパスワードで登録（ログイン）すると、記録がアカウントに保存され、別のスマホでも見られます。登録しなくても、このまま使えます。</div>${loginFormHtml()}`;
   h+=`<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末に保存した記録を消します${acct.state==='in'?'（アカウントに保存した分は残ります）':'（消すと戻せません）'}</span><button class="sec sm" type="button" data-acct="wipe">この端末の記録を消す</button></div>`;
   c.innerHTML=h;return;
  }
@@ -2992,11 +2994,13 @@ function poolAnaCard(l){
 
 /* ---------- ログイン（GitHub 版のみ） ---------- */
 const FBERR={'auth/invalid-credential':'メールアドレスかパスワードが違います','auth/wrong-password':'メールアドレスかパスワードが違います','auth/user-not-found':'メールアドレスかパスワードが違います','auth/invalid-email':'メールアドレスの形が正しくありません','auth/email-already-in-use':'このメールアドレスはすでに登録されています。「ログイン」を押してください','auth/weak-password':'パスワードは6文字以上にしてください','auth/too-many-requests':'何度も失敗したため、しばらく待ってからやり直してください','auth/network-request-failed':'通信できませんでした。ネットワークを確認してください','auth/operation-not-allowed':'この方法のログインが有効になっていません','auth/unauthorized-domain':'このサイトのドメインがFirebaseで許可されていません','auth/missing-password':'パスワードを入力してください'};
-function fbMsg(t,bad){const m=document.getElementById('fbmsg');if(m){m.textContent=t;m.style.color=bad?'var(--bad,#dc2626)':'';}}
+const fbq=id=>document.querySelector('#setupov:not([hidden]) #'+id)||document.getElementById(id);
+function loginFormHtml(){return `<form id="fbform" autocomplete="on" style="margin-top:8px"><label>メールアドレス<input type="email" id="fbem" name="username" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px"></label><label style="margin-top:8px">パスワード（6文字以上）<input type="password" id="fbpw" name="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:8px"></label><div class="scrow" style="margin-top:8px"><button class="pri" type="submit" data-fb="in">ログイン</button><button class="sec" type="button" data-fb="up">新規登録</button></div><div class="scrow"><span class="muted" id="fbmsg" style="font-size:12px" role="status"></span><button class="sec sm" type="button" data-fb="rst">パスワードを忘れた</button></div></form><p class="muted" style="font-size:12px;margin:8px 0 0">メールアドレスはログインにだけ使います。パスワードはこのアプリには保存されず、Google（Firebase）が管理します。このアプリが自分からメールを送ることはなく、「パスワードを忘れた」を押したときだけ、再設定のメールが届きます。この端末にすでにある記録は、ログインするとアカウントに追加されます。</p>`;}
+function fbMsg(t,bad){const m=fbq('fbmsg');if(m){m.textContent=t;m.style.color=bad?'var(--bad,#dc2626)':'';}}
 let fbBusy=false;
 async function fbAct(kind){
  if(fbBusy)return;
- const em=((document.getElementById('fbem')||{}).value||'').trim(),pw=(document.getElementById('fbpw')||{}).value||'';
+ const em=((fbq('fbem')||{}).value||'').trim(),pw=(fbq('fbpw')||{}).value||'';
  if(kind!=='out'&&!emailOk(em)){fbMsg('メールアドレスを入力してください',1);return;}
  if((kind==='in'||kind==='up')&&!pw){fbMsg('パスワードを入力してください',1);return;}
  if(kind==='up'&&pw.length<6){fbMsg('パスワードは6文字以上にしてください',1);return;}
@@ -3008,7 +3012,7 @@ async function fbAct(kind){
   else if(kind==='up')await f.signUp(em,pw);
   else if(kind==='rst'){await f.reset(em);fbMsg('再設定のメールを送りました。届かない場合は、迷惑メールも確認してください');}
   else if(kind==='out')await f.out();
-  if(kind==='in'||kind==='up')toast(kind==='up'?'登録しました。記録をアカウントに保存します':'ログインしました');
+  if(kind==='in'||kind==='up'){toast(kind==='up'?'登録しました。記録をアカウントに保存します':'ログインしました');try{setupAfterAuth(kind);}catch(e){}}
  }catch(e){
   const c=e&&e.code;fbMsg(FBERR[c]||(c?'うまくいきませんでした（'+c+'）':'読み込めませんでした。ネットワークを確認して、もう一度お試しください'),1);
  }finally{fbBusy=false;document.querySelectorAll('[data-fb]').forEach(b=>b.disabled=false);}
@@ -3079,17 +3083,18 @@ function foldRef(){
  G.forEach((name,gi)=>{const xs=cards.filter(x=>x.g===gi);if(!xs.length)return;const h=document.createElement('div');h.className='refgh';h.textContent=name;v.appendChild(h);xs.forEach(x=>v.appendChild(x.d));});
 }
 /* ---------- 初回の全画面設定 ---------- */
-let setupPage=0,setupRedo=false;
+let setupFrom=0;let setupPage=0,setupRedo=false;
 const setupOpen=()=>{const o=document.getElementById('setupov');return !!(o&&!o.hidden);};
 function drawSetup(){
  let ov=document.getElementById('setupov');if(!ov){ov=document.createElement('div');ov.id='setupov';document.body.appendChild(ov);}
  ov.hidden=false;document.body.style.overflow='hidden';
  const NP=4;
- const bar=setupPage===0?'':`<div class="sbar">${[1,2,3].map(i=>`<i class="${i<=setupPage?'on':''}"></i>`).join('')}</div><div class="muted" style="font-size:12px;margin-bottom:8px">初期設定 ${setupPage} / 3</div>`;
+ const bar=(setupPage===0||setupPage===9)?'':`<div class="sbar">${[1,2,3].map(i=>`<i class="${i<=setupPage?'on':''}"></i>`).join('')}</div><div class="muted" style="font-size:12px;margin-bottom:8px">初期設定 ${setupPage} / 3</div>`;
  let body='',nextOk=true,nextLab='次へ',skip='';
  if(setupPage===0){
   const fr=(ic,t,d)=>`<div class="wlc-r"><span class="wlc-i">${ICO[ic]}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`;
   body=`<div class="wlc"><span class="wlc-logo"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h1>共テ過去問記録</h1><p class="wlc-sub">共通テストの過去問を解いたあとに、点数・時間・ミスの原因を記録して、弱点を見つけるアプリです。</p></div>
+  ${STANDALONE?'<div class="wst" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>アカウントがある人</b><br><span class="muted" style="font-size:12px">ログインすると前の記録が出ます</span></span><button class="sec" type="button" data-su="login">ログイン・新規登録</button></div>':''}
   <div class="wlc-f">${fr('pen','記録する','年度と科目を選び、大問ごとの点数と時間、失点の原因（知識不足・計算ミスなど）を残します。')}${fr('cam','自動で採点する','答案の写真、または解答番号の入力から、大問ごとの点数を自動で入れます（正解表を登録してある年度）。')}${fr('chart','分析する','履歴と分析で、弱い分野や時間の使い方を見つけます。')}${fr('goal','志望校と比べる','河合塾のボーダーと、いまの得点率を並べて見られます。')}</div>
   <p class="muted" style="font-size:12px;margin:8px 0 0">国語・英語・数学・理科・地歴公民・情報の全科目に対応しています。設定は約1分で、あとから変えられます。</p>`;
   nextLab='はじめる';
@@ -3100,11 +3105,21 @@ function drawSetup(){
   const rt=wish[0]?`<div class="wst" style="margin:8px 0">${reqText(wish[0])}</div>`:'';
   body=`<h1>共通テストで受ける科目</h1><p class="onbp">共通テストで受ける科目を、すべて選んでください。物理・地学・地理・歴史・倫理も選べます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。</p>${rt}${RULE_NOTE}<p class="muted" style="font-size:12px">あとから「設定」で変えられます。</p>${subjChips()}`;
   nextOk=Array.isArray(prefs.subj)?prefs.subj.length>0:true;
+ }else if(setupPage===9){
+  body=`<h1>ログイン・新規登録</h1><p class="onbp">メールアドレスとパスワードで登録（ログイン）すると、記録がアカウントに保存され、別のスマホやパソコンでも見られます。登録しなくても、このまま使えます。</p>${loginFormHtml()}`;
+  nextLab='あとでにする';
  }else{
   body=`<h1>メールアドレス</h1><p class="onbp">${STANDALONE?'メールアドレスを入力できます（任意）。この端末のメモとして保存するだけで、このアプリからメールを送ることはありません。別のスマホでも記録を見たいときは、あとで「設定」の「保存先」からログイン（新規登録）できます。':'メールアドレスを入力してください。アカウントを見分けるための登録で、このアプリからメールを送ることはありません。'}</p><p class="muted" style="font-size:12px">${acct.state==='in'?'あなたのアカウントの保存領域と、この端末にだけ保存します。ほかの人には見えません。':'ログインしていないので、この端末にだけ保存します。'}</p><input type="email" id="suemail" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(prof.email)}" placeholder="例：name@example.com" style="width:100%;font-size:16px;padding:8px;margin-top:8px"><div class="muted bad" id="sumsg" style="min-height:24px;margin-top:4px"></div>`;
+  if(STANDALONE)body+=`<div class="wst" style="margin:12px 0 0"><b>別のスマホでも記録を見たい人は</b><br>メールアドレスとパスワードで、ログイン（新規登録）できます。<div class="scrow" style="margin-top:8px;justify-content:flex-start"><button class="sec" type="button" data-su="login">ログイン・新規登録</button></div></div>`;
   nextLab='保存して、操作のデモを見る';skip='<button class="sec" type="button" data-su="noemail">入力しない</button>';
  }
  ov.innerHTML=`${bar}${body}<div class="sfoot"><span>${setupPage?'<button class="sec" type="button" data-su="back">戻る</button>':(setupRedo?'<button class="sec" type="button" data-su="cancel">やめる</button>':'')}</span><span style="display:flex;gap:8px${setupPage===0?';flex:1':''}">${skip}<button class="pri" type="button"${setupPage===0?' style="flex:1"':''} data-su="${setupPage===NP-1?'fin':'next'}"${nextOk?'':' disabled'}>${nextLab}</button></span></div>`;
+}
+function setupAfterAuth(kind){
+ const o=document.getElementById('setupov');if(!o||o.hidden||setupPage!==9)return;
+ if(kind==='up'){setupPage=1;drawSetup();o.scrollTop=0;return;}
+ try{localStorage.setItem(SETK,'1');}catch(e){}
+ onbDone();closeSetup();try{renderAll();renderForm();renderSet();}catch(e){}
 }
 function openSetup(redo){setupRedo=!!redo;setupPage=0;if(!redo&&!Array.isArray(prefs.subj)){prefs.subj=[];}drawSetup();}
 function closeSetup(){const o=document.getElementById('setupov');if(o)o.hidden=true;document.body.style.overflow='';}
@@ -3112,8 +3127,10 @@ function setupFinish(){try{localStorage.setItem(SETK,'1');}catch(e){}onbDone();p
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-su]');if(!b)return;const v=b.dataset.su;
  if(v==='wish')openWish();
+ else if(v==='next'&&setupPage===9){setupPage=setupFrom;drawSetup();}
  else if(v==='next'){setupPage++;drawSetup();document.getElementById('setupov').scrollTop=0;}
- else if(v==='back'){setupPage--;drawSetup();}
+ else if(v==='login'){setupFrom=setupPage;setupPage=9;drawSetup();document.getElementById('setupov').scrollTop=0;}
+ else if(v==='back'){setupPage=setupPage===9?setupFrom:setupPage-1;drawSetup();}
  else if(v==='cancel')closeSetup();
  else if(v==='noemail'){setupFinish();}
  else if(v==='fin'){const t=(document.getElementById('suemail').value||'').trim();
@@ -3332,7 +3349,7 @@ function wrapTables(){document.querySelectorAll('main table').forEach(t=>{if(!t.
 
 /* ---------- app-like behaviours ---------- */
 function jumpTo(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flashc');void el.offsetWidth;el.classList.add('flashc');}
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){showTab(g.dataset.go);if(g.dataset.focus)setTimeout(()=>jumpTo(g.dataset.focus),120);return;}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(g){if(g.id==='setbtn'&&!$('#v-set').hidden){const bk=tabBack;showTab(bk.t);setTimeout(()=>window.scrollTo(0,bk.y),90);return;}showTab(g.dataset.go);if(g.dataset.focus)setTimeout(()=>jumpTo(g.dataset.focus),120);return;}
  const j=e.target.closest&&e.target.closest('[data-jump]');if(j)jumpTo(j.dataset.jump);});
 (function(){const ids=new Set(['scanov','entov','wishov','onbov','pkov']);
  new MutationObserver(ms=>{ms.forEach(m=>{const t=m.target;if(t.id&&ids.has(t.id)&&!t.hidden){t.classList.remove('ov-in');void t.offsetWidth;t.classList.add('ov-in');setTimeout(()=>t.classList.remove('ov-in'),420);}});})
