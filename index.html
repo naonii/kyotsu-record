@@ -68,6 +68,8 @@ svg .grid{stroke:var(--line);stroke-width:1}svg .ax{fill:var(--sub);font-size:12
 .rvit{border-top:1px solid var(--line)}.rvit:first-of-type{border-top:0}.rvit .scit{border-top:0;padding:8px 0 4px}.rvit .scit .ans{font-size:15px}.rvit .scit .mk.pt{color:var(--warn)}.rvit .scit.blank .mk{color:var(--sub)}
 .rvit details.more{margin:0 0 8px 26px}.rvit details.more summary{color:var(--sub)}.rvit .rvac{display:flex;flex-wrap:wrap;gap:0 16px}.rvit textarea{margin-top:4px;min-height:64px}
 .rvhd{font-size:12px;color:var(--sub);margin:0 0 2px}.rvsum{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0}.rvsum b{font-size:18px}.rvsum span{font-size:12px;color:var(--sub)}
+.pri-it{padding:6px 0;break-inside:avoid}#prarea{display:none}
+@page{size:B4;margin:12mm}@media print{body>*:not(#prarea){display:none!important}#prarea{display:block!important;color:#000;background:#fff}body{background:#fff!important;overflow:visible!important}}
 .rvnote{font-size:13px;color:var(--sub);margin:12px 0 0;line-height:1.7}
 .egrp{display:inline-flex;flex-direction:column;align-items:center;margin:8px 8px 2px 0}.egrp .el{font-size:12px;color:var(--sub);margin-bottom:2px}.egrp .ei{display:flex;gap:3px}
 .ein.act{outline:3px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 18%,var(--bg))}.kpad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.35);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:760px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.kpad button{font:inherit;font-size:20px;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0}.kpad button:active{background:var(--soft)}.kpad .kw2{grid-column:span 2}.kpad .kb{font-size:15px;color:var(--warn)}.kpad .kg{background:var(--acc);color:#fff;border-color:var(--acc);font-size:16px}.ein{width:34px;height:40px;text-align:center;font-size:18px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);color:var(--ink)}
@@ -439,7 +441,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-4（削除した記録は7日で消える）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-5（復習の比較・傾向分析・検索・印刷）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2021,11 +2023,12 @@ document.addEventListener('click',e=>{
  else if(a==='redo'){const s=sessions.find(x=>x.id===id);if(s){cur=newSession(s.setId,s.subject);showTab('rec');renderForm();toast('解き直し '+cur.redo+'回目として新規作成');}}
  else if(a==='trashback'){const t=trash.find(x=>x.s.id===id);if(t){persist(t.s);trash=trash.filter(x=>x.s.id!==id);trashSave();renderAll();toast('履歴に戻しました');}}
  else if(a==='trashdel'){if(b.dataset.armed){trash=trash.filter(x=>x.s.id!==id);trashSave();renderHist();toast('完全に消しました');}else{b.dataset.armed='1';b.textContent='もう一度押すと消去';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='消去';}},3000);}}
+ else if(a==='bksnooze'){bkSet({snooze:Date.now()+7*86400000});const n=document.getElementById('bknudge');if(n)n.remove();}
  else if(a==='del'){
   if(b.dataset.armed){removeSession(id);renderAll();toast('削除しました（履歴の下の「削除した記録」から戻せます）');}
   else{b.dataset.armed='1';b.textContent='もう一度押すと削除';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='削除';}},3000);}
  }else if(a==='copy'){
-  const t=JSON.stringify({v:2,sessions,wish});const ta=$('#bk');ta.value=t;ta.select();
+  const t=JSON.stringify({v:2,sessions,wish});const ta=$('#bk');ta.value=t;ta.select();bkSet({at:Date.now()});{const n=document.getElementById('bknudge');if(n)n.remove();}
   try{navigator.clipboard.writeText(t).then(()=>toast('コピーしました')).catch(()=>toast('テキストを選択してコピーしてください'));}catch(x){toast('テキストを選択してコピーしてください');}
  }else if(a==='import'){
   try{const o=JSON.parse($('#bk').value);const arr=Array.isArray(o)?o:o.sessions;
@@ -2082,7 +2085,7 @@ function renderHist(){
  const l=sessions.filter(x=>histSubj==='ALL'?subjOn(x.subject):x.subject===histSubj).sort(cmp).reverse();
  const used=ORDER.filter(k=>subjOn(k)&&sessions.some(x=>x.subject===k));
  let h=vis.length?`<div class="chips wrap" style="margin:0 0 8px"><button type="button" class="chip${histSubj==='ALL'?' on':''}" data-hf="ALL">全科目（${vis.length}）</button>${used.map(k=>`<button type="button" class="chip${histSubj===k?' on':''}" data-hf="${k}">${esc(SS[k])}（${sessions.filter(x=>x.subject===k).length}）</button>`).join('')}</div>`:'';
- h+=rvCard();
+ h+=bkCard()+rvCard();
  if(!l.length)h+='<div class="card nodata"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>まだ記録がありません</b><p class="muted">過去問を解いたら、ここに並びます。</p><button class="pri" type="button" data-go="rec">記録する</button></div>';
  l.forEach(s=>{
   const c=calc(s),set=setOf(s.setId),avg=set.avg&&set.avg[s.subject];
@@ -2126,6 +2129,8 @@ function rvItems(s){
  });
  return out;
 }
+let rvPm=null,rvLast=[];
+function rvPrev(s){return sessions.filter(x=>x.id!==s.id&&x.setId===s.setId&&x.subject===s.subject&&rvHas(x)&&cmp(x,s)<0).sort(cmp).pop()||null;}
 const rvSt=it=>((it.s.rv||{})[it.key])||{};
 const rvOpen=it=>(!it.d.ok||rvSt(it).f)&&!rvSt(it).d;
 function rvSave(sid,key,patch){
@@ -2142,14 +2147,14 @@ function rvItemH(it,head){
  const mine=blank?'空欄':d.v.map(x=>(x||'空').replace(/-/g,'−')).join(math?'':'・');
  const op=(!d.ok&&!st.d)||st.m||st.f;
  return `<div class="rvit" data-sid="${esc(s.id)}" data-k="${esc(it.key)}">${head?`<div class="rvhd">${head}</div>`:''}
- <div class="scit ${d.ok?'ok':'ng'}${blank?' blank':''}"><span class="mk${!d.ok&&d.s?' pt':''}">${mk}</span><span class="kn">${esc(g.n.join(math?'':'・'))}</span><span class="ans">あなた：${esc(mine)}</span><span class="muted">正解 ${esc(expN(g,s.subject))}（${g.p}点${nt?'・'+esc(nt):''}${!d.ok&&d.s?'・今回'+d.s+'点':''}）</span></div>
+ <div class="scit ${d.ok?'ok':'ng'}${blank?' blank':''}"><span class="mk${!d.ok&&d.s?' pt':''}">${mk}</span><span class="kn">${esc(g.n.join(math?'':'・'))}</span><span class="ans">あなた：${esc(mine)}</span><span class="muted">正解 ${esc(expN(g,s.subject))}（${g.p}点${nt?'・'+esc(nt):''}${!d.ok&&d.s?'・今回'+d.s+'点':''}）</span>${(()=>{if(!rvPm||!(it.key in rvPm))return '';const po=rvPm[it.key];return po?(d.ok?'':'<span class="badge" style="background:#fee2e2;color:#991b1b">前回は正解</span>'):(d.ok?'<span class="badge" style="background:#dcfce7;color:#166534">前回×→直った</span>':'<span class="badge" style="background:#fef3c7;color:#92400e">前回も間違い</span>');})()}</div>
  <details class="more"${op?' open':''}><summary>復習メモ${st.m?'（あり）':''}${st.f?'・要復習':''}${st.d?'・解決済み':''}</summary>
  <div class="rvac"><label class="chk"><input type="checkbox" data-rvf="f"${st.f?' checked':''}>要復習</label><label class="chk"><input type="checkbox" data-rvf="d"${st.d?' checked':''}>解決済み</label></div>
  <textarea data-rvm rows="2" maxlength="600" placeholder="解説・解き方メモ（解説書などを読んで分かったことを自分の言葉で）">${esc(st.m||'')}</textarea></details></div>`;
 }
 function rvOv(){let ov=document.getElementById('revov');if(!ov){ov=document.createElement('div');ov.id='revov';document.body.appendChild(ov);}return ov;}
 function openRev(mode,sid){
- rev.mode=mode;rev.sid=sid||'';rev.lim=40;
+ rev.mode=mode;rev.sid=sid||'';rev.lim=40;rev.q='';
  if(mode==='all'){rev.flt='open';}else rev.flt='all';
  const ov=rvOv();ov.hidden=false;document.body.style.overflow='hidden';drawRev();
  const b=ov.querySelector('.scbox');if(b)b.scrollTop=0;
@@ -2163,12 +2168,17 @@ function drawRev(){
   const s=sessions.find(x=>x.id===rev.sid);
   if(!s){ov.innerHTML='<div class="scbox"><div class="scrow"><b>解答と復習</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div><p class="muted">記録が見つかりません。</p></div>';return;}
   const all=rvItems(s),k=keyN(s);
+  const pv=rvPrev(s);rvPm=null;let cmpH='';
+  if(pv){rvPm={};rvItems(pv).forEach(i=>{rvPm[i.key]=i.d.ok;});
+   let fix=0,same=0,back=0;all.forEach(i=>{if(!(i.key in rvPm))return;const po=rvPm[i.key];if(!po&&i.d.ok)fix++;else if(!po&&!i.d.ok)same++;else if(po&&!i.d.ok)back++;});
+   const a=calc(s),b=calc(pv),dd=Math.round((a.score-b.score)*10)/10;
+   cmpH=`<div class="scq" style="margin:8px 0"><b>前回（${esc(pv.date)}）との比較</b><div class="rvsum"><div><b>${f1(b.score)} → ${f1(a.score)}</b><span> 点（${dd>=0?'+':''}${f1(dd)}）</span></div><div><b>${fix}</b><span> 直った</span></div><div><b>${same}</b><span> 前回も間違い</span></div><div><b>${back}</b><span> 新たに間違い</span></div></div></div>`;}
   const ng=all.filter(i=>!i.d.ok).length,op=all.filter(rvOpen).length,okn=all.length-ng;
-  const sh=all.filter(i=>rev.flt==='all'||(rev.flt==='ng'&&!i.d.ok)||(rev.flt==='f'&&rvSt(i).f)||(rev.flt==='open'&&rvOpen(i)));
+  const sh=all.filter(i=>rev.flt==='all'||(rev.flt==='ng'&&!i.d.ok)||(rev.flt==='f'&&rvSt(i).f)||(rev.flt==='open'&&rvOpen(i))||(rev.flt==='same'&&rvPm&&i.key in rvPm&&!rvPm[i.key]&&!i.d.ok));
   h=`<div class="scbox"><div class="scrow"><b>解答と復習</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div>
   <p class="muted">${esc(subjNmS(s))}・${esc(setLabel(s))}・${esc(s.date)}（${esc(s.redo)}回目）${k?'。正解表：'+esc(k.src):''}</p>
   <div class="rvsum"><div><b>${okn}</b><span> / ${all.length} 設問 正解</span></div><div><b>${ng}</b><span> 間違い・空欄</span></div><div><b>${op}</b><span> 復習が必要</span></div></div>`
-  +rvChips([['all','すべて'],['ng','間違い・空欄'],['f','要復習'],['open','復習が必要']],rev.flt);
+  +cmpH+rvChips([['all','すべて'],['ng','間違い・空欄'],['f','要復習'],['open','復習が必要']].concat(pv?[['same','前回も間違い']]:[]),rev.flt);
   const qs=[...new Set(sh.map(i=>i.q))];
   if(!sh.length)h+=`<p class="muted" style="margin:12px 0">${rev.flt==='all'?'表示できる設問がありません。':'この条件に合う設問はありません。'}</p>`;
   qs.forEach(q=>{
@@ -2177,17 +2187,22 @@ function drawRev(){
   });
   h+=rvNote+`<div class="scrow" style="margin-top:12px"><button class="sec" type="button" data-rv2="edit" data-sid="${esc(s.id)}">この記録を編集</button></div></div>`;
  }else{
-  const base=[];sessions.filter(x=>subjOn(x.subject)&&rvHas(x)).sort(cmp).reverse().forEach(s=>rvItems(s).forEach(i=>base.push(i)));
+  rvPm=null;const base=[];sessions.filter(x=>subjOn(x.subject)&&rvHas(x)).sort(cmp).reverse().forEach(s=>rvItems(s).forEach(i=>base.push(i)));
   const flt=rev.flt;
   const byF=base.filter(i=>flt==='open'?rvOpen(i):flt==='f'?rvSt(i).f:flt==='done'?rvSt(i).d:true);
   const sbs=ORDER.filter(sb=>byF.some(i=>i.s.subject===sb));
   if(rev.sbj!=='ALL'&&!sbs.includes(rev.sbj))rev.sbj='ALL';
-  const sh=byF.filter(i=>rev.sbj==='ALL'||i.s.subject===rev.sbj)
+  const qn=normA(rev.q||'');
+  const hay=i=>normA([subjNmS(i.s),setOf(i.s.setId).name,secNmS(i.s,i.q),i.g.n.join(''),i.d.v.join(''),expN(i.g,i.s.subject),rvSt(i).m||''].join(' '));
+  const sh=byF.filter(i=>(rev.sbj==='ALL'||i.s.subject===rev.sbj)&&(!qn||hay(i).includes(qn)))
    .sort((a,b)=>(rvSt(b).f?1:0)-(rvSt(a).f?1:0));
+  rvLast=sh;
   const nOpen=base.filter(rvOpen).length;
+  const dl=Math.round((Date.UTC(2027,0,16)-new Date(today()+'T00:00:00Z').getTime())/86400000);
   h=`<div class="scbox"><div class="scrow"><b>復習リスト</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div>
   <p class="muted">解答を残した記録から、間違えた設問と「要復習」にした設問を集めています。理解できたら「解決済み」にすると、リストから外れます。</p>
-  <div class="rvsum"><div><b>${nOpen}</b><span> 件 復習が必要</span></div><div><b>${base.filter(i=>rvSt(i).d).length}</b><span> 件 解決済み</span></div></div>`
+  <div class="rvsum"><div><b>${nOpen}</b><span> 件 復習が必要</span></div><div><b>${base.filter(i=>rvSt(i).d).length}</b><span> 件 解決済み</span></div>${dl>=1&&nOpen?`<div><b>${Math.ceil(nOpen/dl*10)/10}</b><span> 件/日（本番まで${dl}日で終えるなら）</span></div>`:''}</div>
+  <input type="search" data-rvq placeholder="メモ・設問・科目で検索" value="${esc(rev.q||'')}" style="margin-top:8px">`
   +rvChips([['open','復習が必要'],['f','要復習のみ'],['done','解決済み'],['all','すべて']],flt)
   +(sbs.length>1?`<div class="chips wrap" style="margin:0 0 8px"><button type="button" class="chip${rev.sbj==='ALL'?' on':''}" data-rvs="ALL">全科目</button>${sbs.map(sb=>`<button type="button" class="chip${rev.sbj===sb?' on':''}" data-rvs="${sb}">${esc(SS[sb])}</button>`).join('')}</div>`:'');
   if(!sh.length)h+=`<p class="muted" style="margin:12px 0">${base.length?'この条件に合う設問はありません。':'まだ解答が残った記録がありません。「記録」で番号を入力して採点し、保存すると、ここに間違えた設問が集まります。'}</p>`;
@@ -2195,10 +2210,23 @@ function drawRev(){
    h+=`<div class="scq">${rvItemH(i,esc(subjNmS(i.s))+'　'+esc(setOf(i.s.setId).name)+'　'+esc(i.s.date)+'　'+esc(secNmS(i.s,i.q)))}<div class="scrow" style="margin:0"><span></span><button class="sec sm" type="button" data-rv2="one" data-sid="${esc(i.s.id)}">この記録の解答を見る</button></div></div>`;
   });
   if(sh.length>rev.lim)h+=`<button class="sec" type="button" data-rv2="more" style="width:100%;margin-top:8px">さらに表示（残り${sh.length-rev.lim}件）</button>`;
+  if(sh.length)h+=`<button class="sec" type="button" data-rv2="print" style="width:100%;margin-top:8px">この${sh.length}件を印刷用にする（B4）</button>`;
   h+=rvNote+'</div>';
  }
  const old=ov.querySelector('.scbox'),top=old?old.scrollTop:0;
  ov.innerHTML=h;const nb=ov.querySelector('.scbox');if(nb)nb.scrollTop=top;
+}
+function rvPrint(){
+ const L=rvLast;if(!L.length)return;
+ let pa=document.getElementById('prarea');if(pa)pa.remove();
+ pa=document.createElement('div');pa.id='prarea';
+ const d=new Date();
+ pa.innerHTML=`<h1 style="font-size:18px;margin:0 0 4px">復習リスト</h1><p style="margin:0 0 10px;font-size:12px">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　${L.length}件</p>`+L.map(i=>{const st=rvSt(i),math=isMath(i.s.subject);
+  return `<div class="pri-it"><div style="font-size:11px">${esc(subjNmS(i.s))}　${esc(setOf(i.s.setId).name)}　${esc(i.s.date)}　${esc(secNmS(i.s,i.q))}</div><div style="font-size:14px"><b>□ ${esc(i.g.n.join(math?'':'・'))}</b>　あなた：${esc(i.d.v.every(x=>!x)?'空欄':i.d.v.map(x=>(x||'空').replace(/-/g,'−')).join(math?'':'・'))}　正解：${esc(expN(i.g,i.s.subject))}（${i.g.p}点）</div><div style="font-size:12px;min-height:2.4em;border-bottom:1px solid #999">${esc(st.m||'')}</div></div>`;}).join('');
+ document.body.appendChild(pa);
+ const done=()=>{const x=document.getElementById('prarea');if(x)x.remove();removeEventListener('afterprint',done);};
+ addEventListener('afterprint',done);
+ try{window.print();}catch(e){done();toast('この画面では印刷できません');}
 }
 let rvTimer=null,rvPend=null;
 function rvFlush(){if(rvTimer){clearTimeout(rvTimer);rvTimer=null;}if(rvPend){const p=rvPend;rvPend=null;rvSave(p.sid,p.key,{m:p.m});}}
@@ -2211,6 +2239,7 @@ document.addEventListener('click',e=>{
  const v=c.dataset.rv2;
  if(v==='close')closeRev();
  else if(v==='one'){rvFlush();openRev('one',c.dataset.sid);}
+ else if(v==='print')rvPrint();
  else if(v==='more'){rvFlush();rev.lim+=40;drawRev();}
  else if(v==='edit'){const s=sessions.find(x=>x.id===c.dataset.sid);closeRev();if(s){cur=clone(s);showTab('rec');renderForm();}}
 });
@@ -2220,12 +2249,26 @@ document.addEventListener('change',e=>{
  rvFlush();rvSave(box.dataset.sid,box.dataset.k,{[el.dataset.rvf]:el.checked});
 });
 document.addEventListener('input',e=>{
+ const q=e.target;if(q.dataset&&q.dataset.rvq!==undefined){rvFlush();rev.q=q.value;rev.lim=40;const pos=q.selectionStart;drawRev();const n=document.querySelector('#revov [data-rvq]');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}return;}
+});
+document.addEventListener('input',e=>{
  const el=e.target;if(!el.dataset||el.dataset.rvm===undefined)return;
  const box=el.closest('.rvit');if(!box)return;
  if(rvPend&&(rvPend.sid!==box.dataset.sid||rvPend.key!==box.dataset.k))rvFlush();
  rvPend={sid:box.dataset.sid,key:box.dataset.k,m:el.value.trim()};
  if(rvTimer)clearTimeout(rvTimer);rvTimer=setTimeout(rvFlush,600);
 });
+const BKK='kyotsu-bk-v1';
+const bkGet=()=>{try{return JSON.parse(localStorage.getItem(BKK)||'{}')||{};}catch(e){return {};}};
+const bkSet=o=>{try{localStorage.setItem(BKK,JSON.stringify(Object.assign(bkGet(),o)));}catch(e){}};
+function bkCard(){
+ if(!sessions.length||authState==='in')return '';
+ const b=bkGet(),n=Date.now();
+ if((b.snooze||0)>n)return '';
+ if(b.at&&n-b.at<14*86400000)return '';
+ const days=b.at?Math.floor((n-b.at)/86400000):0;
+ return `<div class="card" id="bknudge"><b>バックアップしませんか</b><p class="muted" style="margin:4px 0 8px">${b.at?'最後のバックアップから'+days+'日たっています。':'まだバックアップをしていません。'}ブラウザのデータを消すと、記録が見えなくなります。「コピー」した文章をメモなどに貼って取っておけます。</p><div style="display:flex;gap:8px"><button class="pri sm" type="button" data-act="copy">コピーする</button><button class="sec sm" type="button" data-act="bksnooze">あとで（7日）</button></div></div>`;
+}
 function rvCard(){
  const withAns=sessions.filter(x=>subjOn(x.subject)&&rvHas(x));
  if(!withAns.length)return `<div class="card"><b>復習リスト</b><p class="muted" style="margin:4px 0 0">「記録」で番号を入力して採点し、保存すると、解答が残ります。間違えた設問がここに集まり、あとから見返して復習できます。</p></div>`;
@@ -2279,6 +2322,19 @@ function renderAna(){
  h+=`<div class="card"><h2>分野別の得点率（低い順）</h2>`;
  h+=tk.length?tk.map(k=>hbar(k,tg[k].got/tg[k].max*100,Math.round(tg[k].got/tg[k].max*100)+'%（'+tg[k].n+'件）',tg[k].un)).join('')+(tk.some(k=>tg[k].un)?'<p class="muted">「未設定」は分野を選んでいない中問です。記録を編集して分野を選ぶと、分野別に集計されます。</p>':''):'<p class="muted">データがありません。</p>';
  h+='</div>';
+ /* 設問ごとの傾向 */
+ {const asn=l.filter(rvHas),qa={},rp={};
+  asn.forEach(s=>{const its=rvItems(s);const rm={};s.rows.forEach(r=>{if(r.tag&&r.tag!==UNSET&&rm[r.sec]==null)rm[r.sec]=r.tag;});
+   its.forEach(i=>{const k=s.subject+'|'+i.q,o=qa[k]=qa[k]||{sb:s.subject,q:i.q,n:0,ng:0,bl:0,s:s,tag:rm[i.q]};o.n++;if(!i.d.ok)o.ng++;if(i.d.v.every(x=>!x))o.bl++;
+    if(!i.d.ok){const r=s.setId+'|'+s.subject+'|'+i.key,x=rp[r]=rp[r]||{c:0,it:i,ids:new Set()};if(!x.ids.has(s.id)){x.ids.add(s.id);x.c++;}}});});
+  const qk=Object.values(qa).filter(o=>o.n>=2).sort((a,b)=>b.ng/b.n-a.ng/a.n||b.n-a.n).slice(0,8);
+  const rk=Object.values(rp).filter(x=>x.c>=2).sort((a,b)=>b.c-a.c).slice(0,8);
+  h+=`<div class="card"><h2>設問ごとの傾向（解答を保存した記録）</h2>`;
+  if(!asn.length)h+='<p class="muted">番号入力で採点して保存した記録がたまると、大問ごとの誤答率や、くり返し間違える設問が表示されます。</p>';
+  else{
+   h+=qk.length?'<p class="muted" style="margin:0 0 4px">大問ごとの誤答率（高い順・設問の延べ数が2以上）</p>'+qk.map(o=>hbar((ana.subj==='ALL'?SS[o.sb]+'｜':'')+secNmS(o.s,o.q)+(o.tag?'（'+o.tag+'）':''),o.ng/o.n*100,Math.round(o.ng/o.n*100)+'%（誤答 '+o.ng+'/'+o.n+(o.bl?'・空欄 '+o.bl:'')+'）',true)).join(''):'<p class="muted">大問ごとの集計は、同じ大問の設問が2つ以上たまると出ます。</p>';
+   h+=`<p style="margin:12px 0 4px"><b>くり返し間違えている設問</b></p>`+(rk.length?'<p class="muted" style="margin:0 0 4px">同じ年度・科目を解き直して、2回以上間違えた設問です。</p>'+rk.map(x=>`<div class="scit ng"><span class="mk">×</span><span class="kn">${esc(x.it.g.n.join(isMath(x.it.s.subject)?'':'・'))}</span><span>${esc(SS[x.it.s.subject])}　${esc(setOf(x.it.s.setId).name)}　${esc(secNmS(x.it.s,x.it.q))}</span><span class="muted">${x.c}回間違い</span></div>`).join(''):'<p class="muted">同じ問題を解き直した記録がたまると表示されます。</p>');}
+  h+='</div>';}
  /* causes */
  const cs={},sub={};let revN=0,revD=0;const unrev=[];let multi=false,lostAll=0,guess=0,markE=l.filter(s=>s.markErr).length;
  act.forEach(({s,r})=>{const lo=r.pts-(+r.score);if(r.guess)guess++;if(lo>0){revN++;if(r.rev)revD++;else unrev.push({s,r,lo});lostAll+=lo;const ks=causeKeys(r.cause);if(ks.length>1)multi=true;(ks.length?ks:['?']).forEach(k=>{cs[k]=(cs[k]||0)+lo;});if(hasCalc(r.cause)&&r.csub)sub[r.csub]=(sub[r.csub]||0)+lo;}});
