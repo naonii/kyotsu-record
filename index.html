@@ -463,7 +463,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-7（みんなの平均：任意・匿名の集計）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-8（みんなの平均：状態表示を追加）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2863,10 +2863,11 @@ async function poolSync(){
   else if(a!=null&&b==null)ops.push({k,dn:-1,ds:-a});
   else if(a!==b)ops.push({k,dn:0,ds:b-a});});
  if(!ops.length&&!poolDirty)return;
- poolBusy=true;const prev=poolSt,next={on:poolSt.on,c:want,ts:Date.now()};
+ poolBusy=true;try{renderPool();}catch(e){}
+ const prev=poolSt,next={on:poolSt.on,c:want,ts:Date.now()};
  poolSt=next;poolSaveLs();
  try{await window.__db.pool.apply(ops,dbPath+'/__pool',{id:'__pool',on:next.on,c:next.c,ts:next.ts});poolDirty=false;poolMsg='';poolAvgAt=0;}
- catch(e){poolSt=prev;poolSaveLs();poolDirty=true;poolFailAt=Date.now();poolMsg='送信できませんでした。あとでもう一度試します。';}
+ catch(e){poolSt=prev;poolSaveLs();poolDirty=true;poolFailAt=Date.now();poolMsg='送信できませんでした（'+String((e&&(e.code||e.message))||'不明').slice(0,80)+'）。あとでもう一度試します。';}
  poolBusy=false;try{renderPool();renderAna();}catch(e){}
 }
 async function poolLoad(force){
@@ -2888,7 +2889,7 @@ function renderPool(){
  <div class="wst"><b>送る内容</b><br>回と科目（例：R7 本試験の数学ⅠA）と、100点換算の得点（小数1桁）だけです。同じ回・科目は最新の1件だけを送ります。通し演習を最後まで入れた記録が対象で、旧課程は対象外です。<br><b>送らない内容</b><br>名前・メールアドレス・志望校・日付・解答・メモ・時間などは送りません。</div>
  <p class="muted" style="margin:8px 0">集計用の場所には、回・科目ごとの「人数」と「得点の合計」だけが保存され、誰の得点かは分かりません。あなたが送った得点の控えは、あなた自身のアカウントの中にだけ保存されます（このアプリの作者は、管理画面でアカウントごとの保存内容を見られます）。</p>
  <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="poolchk" ${poolSt.on?'checked':''} style="width:22px;height:22px;flex:none"> 匿名の平均集計に参加する</label>
- <p class="muted" style="margin:8px 0 0">${poolSt.on?'参加中：送信済み '+Object.keys(poolSt.c||{}).length+'件。':'いまは参加していません。'}オフにすると、送った分を集計から取り消します。人数が${POOL_MIN}人に満たない回は、平均を表示しません。${poolMsg?'<br><b style="color:var(--bad)">'+esc(poolMsg)+'</b>':''}</p>`;
+ <p class="muted" style="margin:8px 0 0">状態：対象の記録 ${Object.keys(poolLatest(sessions)).length}件（通し演習を最後まで入れたもの）／接続 ${poolReady?'OK':'確認中'}${poolBusy?'／送信中…':''}<br>${poolSt.on?'参加中：送信済み '+Object.keys(poolSt.c||{}).length+'件。':'いまは参加していません。'}オフにすると、送った分を集計から取り消します。人数が${POOL_MIN}人に満たない回は、平均を表示しません。${poolMsg?'<br><b style="color:var(--bad)">'+esc(poolMsg)+'</b>':''}</p>`;
  c.innerHTML=h;
 }
 document.addEventListener('change',e=>{
