@@ -439,7 +439,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-2（解答の保存と復習）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-3（削除した記録を戻せる）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -662,7 +662,12 @@ function persist(s){
  if(dbCol)dbSet(c);
 }
 function dbSet(c){try{window.__db.doc(dbPath+'/'+c.id).set(c).catch(()=>{});}catch(e){}}
+const TRK='kyotsu-trash-v1';let trash=[];
+try{trash=JSON.parse(localStorage.getItem(TRK)||'[]')||[];if(!Array.isArray(trash))trash=[];}catch(e){trash=[];}
+const trashSave=()=>{try{localStorage.setItem(TRK,JSON.stringify(trash));}catch(e){}};
 function removeSession(id){
+ const old=sessions.find(x=>x.id===id);
+ if(old){trash=trash.filter(x=>x.s.id!==id);trash.unshift({s:clone(old),at:Date.now()});trash=trash.slice(0,100);trashSave();}
  sessions=sessions.filter(x=>x.id!==id);lsSave();
  if(dbCol){try{window.__db.doc(dbPath+'/'+id).delete().catch(()=>{});}catch(e){}}
 }
@@ -673,7 +678,7 @@ async function startSync(db,uid,name,path){
  authState='in';acct.state='in';
   let prev=null;try{prev=localStorage.getItem(OWN);}catch(e){}
  if(prev&&prev!==uid){
-  acct.switched=true;sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
+  acct.switched=true;trash=[];trashSave();sessions=[];wish=[];wishTs=0;prefs={subj:null,ts:0};prof={email:'',ts:0};
   ['kyotsu-math-rec-v1','kyotsu-wish-v1','kyotsu-wish-skip','kyotsu-prefs-v1','kyotsu-draft-v1','kyotsu-prof-v1','kyotsu-setup-v1'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
   try{draftLast='';}catch(e){}
   try{cur=newSession(cur.setId,cur.subject);}catch(e){}
@@ -2011,8 +2016,10 @@ document.addEventListener('click',e=>{
  else if(a==='rowadd'){const mx=Math.max(0,...cur.rows.map(r=>r.sec));cur.rows.push({sec:mx+1,sub:'',pts:10,el:false,tag:UNSET,hint:'',score:'',min:'',target:'',order:'',cause:'',csub:'',guess:false,rev:false,memo:'',chosen:true});renderForm();}
  else if(a==='edit'){const s=sessions.find(x=>x.id===id);if(s){cur=clone(s);showTab('rec');renderForm();}}
  else if(a==='redo'){const s=sessions.find(x=>x.id===id);if(s){cur=newSession(s.setId,s.subject);showTab('rec');renderForm();toast('解き直し '+cur.redo+'回目として新規作成');}}
+ else if(a==='trashback'){const t=trash.find(x=>x.s.id===id);if(t){persist(t.s);trash=trash.filter(x=>x.s.id!==id);trashSave();renderAll();toast('履歴に戻しました');}}
+ else if(a==='trashdel'){if(b.dataset.armed){trash=trash.filter(x=>x.s.id!==id);trashSave();renderHist();toast('完全に消しました');}else{b.dataset.armed='1';b.textContent='もう一度押すと消去';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='消去';}},3000);}}
  else if(a==='del'){
-  if(b.dataset.armed){removeSession(id);renderAll();toast('削除しました');}
+  if(b.dataset.armed){removeSession(id);renderAll();toast('削除しました（履歴の下の「削除した記録」から戻せます）');}
   else{b.dataset.armed='1';b.textContent='もう一度押すと削除';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='削除';}},3000);}
  }else if(a==='copy'){
   const t=JSON.stringify({v:2,sessions,wish});const ta=$('#bk');ta.value=t;ta.select();
@@ -2088,6 +2095,7 @@ function renderHist(){
   h+=`</table></div>${s.note?'<p class="muted">'+esc(s.note)+'</p>':''}</details>
   <div style="display:flex;gap:8px;margin-top:8px">${rvHas(s)?`<button class="sec" data-act="rev" data-id="${esc(s.id)}">解答・復習</button>`:''}<button class="sec" data-act="edit" data-id="${esc(s.id)}">編集</button><button class="sec" data-act="redo" data-id="${esc(s.id)}">解き直し</button><button class="sec danger" data-act="del" data-id="${esc(s.id)}">削除</button></div></div>`;
  });
+ if(trash.length){h+=`<div class="card"><h2>削除した記録（${trash.length}）</h2><p class="muted" style="margin:0 0 8px">削除した記録は、この端末に残っています。「戻す」で履歴に戻ります。</p>`+trash.map(t=>{const x=t.s,c=calc(x),dt=new Date(t.at);return `<div class="scit" style="justify-content:space-between"><div><b>${esc(subjNmS(x))}</b> <span class="muted">${esc(x.date)}　${esc(setLabel(x))}　${esc(f1(c.score))}/${c.max}点</span><div class="muted">${dt.getMonth()+1}月${dt.getDate()}日に削除</div></div><div style="display:flex;gap:6px"><button class="sec sm" type="button" data-act="trashback" data-id="${esc(x.id)}">戻す</button><button class="sec sm danger" type="button" data-act="trashdel" data-id="${esc(x.id)}">消去</button></div></div>`;}).join('')+`</div>`;}
  h+=`<div class="card"><h2>バックアップ</h2><p class="muted">「コピー」で全記録と志望校のテキストを取り出し、メモなどに貼って保管できます。復元は貼り付けて「読み込む」（同じ記録は上書き）。</p>
  <textarea id="bk" rows="3" placeholder="復元するときはここに貼り付け"></textarea>
  <div style="display:flex;gap:8px;margin-top:8px"><button class="sec" data-act="copy">コピー</button><button class="sec" data-act="import">読み込む</button></div></div>`;
