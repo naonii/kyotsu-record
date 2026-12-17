@@ -263,6 +263,9 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 #acctbtn{max-width:30vw}
 @media (max-width:400px){.ab-logo{display:none}.ab-in{gap:6px;padding:0 12px}#setbtn,#acctbtn{margin-right:4px}}
 .nw1 th,.nw1 td:first-child,.nw1 td:nth-child(3),.nw1 td:nth-child(4),.nw1 td:nth-child(5){white-space:nowrap}
+.gar{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;color:inherit;font:inherit}
+.gah{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.gar.on{border-color:var(--acc);background:var(--soft)}.gar .gat{font-weight:700;font-size:14px}
+#v-goal .card{scroll-margin-top:60px}
 .setnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .setnav button{border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;min-height:34px}
 #v-set .card{scroll-margin-top:60px}
@@ -505,7 +508,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-11（保存内容の閲覧についての説明を明確化）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.18-1（第2志望以降にも対応：必要科目・志望校の比較）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2674,22 +2677,25 @@ function wishReq(w){if(!w)return null;
  if(w.t==='p')return REQ.find(r=>!r.c&&r.u===w.u&&r.f===w.f)||null;
  if(w.t==='c'){const sx=String(w.s||'');return REQ.find(r=>{if(!r.c||r.u!==w.u||!(r.fs||[]).includes(w.f))return false;try{return new RegExp(r.re).test(sx)&&!(r.nre&&new RegExp(r.nre).test(sx));}catch(e){return false;}})||null;}
  return null;}
-function reqText(w){
+function reqText(w,n){n=n||1;
  const r=wishReq(w);
- if(!r)return w?`第1志望（${esc(wishLabel(w))}）の必要科目は、まだ自動入力に対応していません（確認できていません）。受ける科目を自分で選んでください。`:'';
- return `第1志望（${esc(w.t==='c'?wishLabel(w):w.u+'　'+w.f)}）の共通テストでは、${esc(reqNames(r.fixed))}が必要です。これらを自動で選びました。<br><b>理科：${esc(r.sci)}　地歴公民：${esc(r.soc)}</b>${r.note?'<br>'+esc(r.note):''}<br><span class="muted" style="font-size:12px">${esc(r.src||REQ_SRC)}。${r.c?'私立の共通テスト利用は、方式・学科ごとに必要科目が違います。':'学科・日程で違うことがあります。'}出願前に必ず大学の募集要項で確認してください。</span>`;
+ if(!r)return w?`第${n}志望（${esc(wishLabel(w))}）の必要科目は、まだ自動入力に対応していません（確認できていません）。受ける科目を自分で選んでください。`:'';
+ return `第${n}志望（${esc(w.t==='c'?wishLabel(w):w.u+'　'+w.f)}）の共通テストでは、${esc(reqNames(r.fixed))}が必要です。これらを自動で選びました。<br><b>理科：${esc(r.sci)}　地歴公民：${esc(r.soc)}</b>${r.note?'<br>'+esc(r.note):''}<br><span class="muted" style="font-size:12px">${esc(r.src||REQ_SRC)}。${r.c?'私立の共通テスト利用は、方式・学科ごとに必要科目が違います。':'学科・日程で違うことがあります。'}出願前に必ず大学の募集要項で確認してください。</span>`;
 }
 function reqApply(force){
- const w=wish[0],r=wishReq(w);if(!r)return false;
- const key=w.t+'|'+w.u+'|'+w.f+'|'+(w.s||'');let last='';try{last=localStorage.getItem(REQK)||'';}catch(e){}
- if(!force&&key===last)return false;
- try{localStorage.setItem(REQK,key);}catch(e){}
  if(!Array.isArray(prefs.subj))return false;
- let ch=false;r.fixed.forEach(k=>{if(!prefs.subj.includes(k)){prefs.subj.push(k);ch=true;}});
+ let done=[];try{const t=localStorage.getItem(REQK)||'';done=t.charAt(0)==='['?JSON.parse(t):(t?[t]:[]);}catch(e){done=[];}
+ let ch=false;
+ wish.forEach(w=>{const r=wishReq(w);if(!r)return;
+  const key=w.t+'|'+w.u+'|'+w.f+'|'+(w.s||'');
+  if(!force&&done.includes(key))return;
+  if(!done.includes(key))done.push(key);
+  r.fixed.forEach(k=>{if(!prefs.subj.includes(k)){prefs.subj.push(k);ch=true;}});});
+ try{localStorage.setItem(REQK,JSON.stringify(done.slice(-60)));}catch(e){}
  if(ch){prefs.subj=ORDER.filter(k=>prefs.subj.includes(k));prefSave();}
  return ch;
 }
-function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('第1志望の必要科目を、受ける科目に追加しました');}}catch(e){}}
+function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('志望校の必要科目を、受ける科目に追加しました');}}catch(e){}}
 
 const nz=t=>String(t||'').normalize('NFKC').toLowerCase();
 let wq={k:'p',q:'',d:'',r:'',b:'b',lim:40},WIDX=null;
@@ -2742,7 +2748,7 @@ function gapCard(pick){
  const t=ws[goalWish],r=t.w.r;
  const rows=ORDER.filter(subjOn).map(sb=>{const x=pick[sb]&&pick[sb].x;if(!x)return {sb,none:1};const rate=x.c.norm,mx=CFG[sb].maxp;return {sb,rate,need:Math.max(0,Math.ceil((r-rate)/100*mx)),mx,when:x.s.date};});
  const have=rows.filter(x=>!x.none).sort((a,b)=>(a.rate-r)-(b.rate-r));
- let h=`<div class="card"><h2>志望校との差（過去問の結果と連動）</h2>
+ let h=`<div class="card" id="gapcard"><h2>志望校との差（過去問の結果と連動）</h2>
  <label>比べる志望校<select id="gw">${ws.map((x,k)=>opt(k,'第'+(x.i+1)+'志望　'+wishLabel(x.w),k===goalWish)).join('')}</select></label>
  <p style="margin:8px 0 2px">ボーダー <b>${r}%</b>（${t.w.b}/${t.w.m}点）</p>`;
  if(!have.length)h+='<p class="muted">通しで全問を入力した新課程の記録がたまると、科目ごとの差が出ます。</p>';
@@ -2756,6 +2762,21 @@ function gapCard(pick){
  return h+`<p class="muted" style="font-size:12px">赤い線がボーダーの得点率です。全科目を同じ得点率で比べた目安で、大学ごとの科目の配点や必要科目は反映していません。</p></div>`;
 }
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='gw'){goalWish=+e.target.value;renderGoal();}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gwk]');if(!b)return;goalWish=+b.dataset.gwk;renderGoal();setTimeout(()=>jumpTo('gapcard'),80);});
+function gapAll(pick,std){
+ const ws=wish.map((w,i)=>({w,i})).filter(x=>wBorder(x.w));
+ if(ws.length<2)return '';
+ const rowsFor=r=>ORDER.filter(subjOn).map(sb=>{const x=pick[sb]&&pick[sb].x;return x?x.c.norm:null;}).filter(v=>v!=null);
+ const rates=rowsFor(0);
+ let h=`<div class="card"><h2>志望校ごとの比較</h2><p class="muted" style="margin:0 0 6px">登録した志望校を、いまの得点率と並べます。押すと、下に科目ごとの差を出します。</p>`;
+ if(!rates.length)return h+'<p class="muted">通しで全問を入力した新課程の記録がたまると、ここに表示されます。</p></div>';
+ if(!std||!(std.mx>0))return h+'<p class="muted">通しで全問を入力した新課程の記録がたまると、ここに表示されます。</p></div>';
+ const avg=Math.round(std.got/std.mx*1000)/10;
+ h+=ws.map((x,k)=>{const r=x.w.r,d=Math.round((avg-r)*10)/10,ok=rates.filter(v=>v>=r).length;
+  return `<button type="button" class="gar${k===goalWish?' on':''}" data-gwk="${k}"><span class="gah"><span class="gat">第${x.i+1}志望　${esc(wishLabel(x.w))}</span><span class="pdf ${d>=0?'up':'dn'}">${d>=0?'+':''}${f1(d)}</span></span><span class="pn" style="display:block;margin-top:2px">ボーダー ${r}%　あなたの得点率 ${f1(avg)}%</span><div class="pbar" style="margin:6px 0 4px" role="img" aria-label="得点率 ${f1(avg)}%、ボーダー ${r}%"><i style="width:${Math.max(0,Math.min(100,avg))}%"></i><u style="left:${Math.max(0,Math.min(100,r))}%"></u></div><span class="pn">ボーダー以上の科目 ${ok}/${rates.length}</span></button>`;}).join('');
+ const nb=wish.length-ws.length;
+ return h+`${nb?`<p class="muted" style="font-size:12px;margin:6px 0 0">ほかに${nb}校は、ボーダーのデータがないため比べられません。</p>`:''}<p class="muted" style="font-size:12px;margin:6px 0 0">右上の数字は、ボーダーとの差（ポイント）です。棒があなたの得点率（標準配点）、縦線がボーダーの得点率です。「ボーダー以上の科目」は、記録のある科目のうちの数です。大学ごとの配点や必要科目は反映していません。</p></div>`;
+}
 function wishCard(std){
  let h=`<div class="card"><h2>志望校</h2>`;
  if(!wish.length)h+=`<p class="muted" style="margin:0 0 8px">志望校を登録すると、河合塾のボーダー（合否50%のライン）と、いまの得点を並べて見られます。第1志望から順に追加してください。</p>`;
@@ -2996,9 +3017,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='fbform'){e.preventDefault();fbAct('in');}});
 const RULE_NOTE='<p class="muted" style="font-size:12px;margin:8px 0 0">本番では、地歴公民は最大2科目、理科は最大2科目まで受けられます（令和9年度実施要項）。このアプリは練習用なので、どの科目も選べます。</p>';
 function subjChips(on){return SGROUPS.map(g=>`<div class="sgh">${g[0]}</div><div class="sjchips">${g[1].map(k=>{const ix=ORDER.indexOf(k);return `<button type="button" class="chip sj${subjOn(k)?' on':' off'}" data-sj="${k}" style="--c:${COLS[ix]}">${esc(SUBJ[k].replace(/（.*/,''))}</button>`;}).join('')}</div>`).join('');}
+function reqList(){
+ if(!wish.length)return '';
+ return `<details class="pdet"><summary>志望校ごとの必要科目（${wish.length}校）</summary><div class="pdb">${wish.map((w,i)=>{const r=wishReq(w);
+  return `<div style="margin:0 0 10px"><b>第${i+1}志望　${esc(wishLabel(w))}</b>${r?`${esc(reqNames(r.fixed))}／理科：${esc(r.sci)}／地歴公民：${esc(r.soc)}${r.note?'<br>'+esc(r.note):''}<div class="scrow" style="justify-content:flex-start;margin-top:4px"><button class="sec sm" type="button" data-sj="req:${i}">この志望校の必要科目を追加</button></div>`:'必要科目は、まだ自動入力に対応していません（確認できていません）。'}</div>`;}).join('')}<span class="muted" style="font-size:12px">${esc(REQ_SRC)}</span></div></details>`;
+}
 function subjDraw(){
  const c=document.getElementById('subjcard');if(!c)return;
- c.innerHTML=`<h2>受ける科目</h2><p class="muted" style="margin:0 0 4px">共通テストで受ける科目だけを選びます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。外した科目の記録は消えません（また選べば出ます）。</p>${subjChips()}<div class="scrow"><button class="sec sm" type="button" data-sj="all">すべて選ぶ</button>${wishReq(wish[0])?'<button class="sec sm" type="button" data-sj="req">第1志望の必要科目を選ぶ</button>':''}</div>${RULE_NOTE}${wish[0]?`<p class="muted" style="font-size:12px;margin:8px 0 0">${reqText(wish[0])}</p>`:''}`;
+ c.innerHTML=`<h2>受ける科目</h2><p class="muted" style="margin:0 0 4px">共通テストで受ける科目だけを選びます。選んだ科目だけが、記録・履歴・分析・志望校の換算に出ます。外した科目の記録は消えません（また選べば出ます）。</p>${subjChips()}<div class="scrow"><button class="sec sm" type="button" data-sj="all">すべて選ぶ</button>${wish.some(x=>wishReq(x))?'<button class="sec sm" type="button" data-sj="reqall">志望校の必要科目をすべて追加</button>':''}</div>${RULE_NOTE}${reqList()}`;
 }
 document.addEventListener('click',e=>{
  const w=e.target.closest&&e.target.closest('[data-acct=wipe]');
@@ -3007,7 +3033,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-sj]');if(!b)return;const v=b.dataset.sj;
  let cur_=Array.isArray(prefs.subj)?prefs.subj.slice():ORDER.slice();
  if(v==='all')cur_=ORDER.slice();
- else if(v==='req'){const r=wishReq(wish[0]);if(!r)return;r.fixed.forEach(k=>{if(!cur_.includes(k))cur_.push(k);});cur_=ORDER.filter(k=>cur_.includes(k));}
+ else if(v==='req'||v==='reqall'||v.startsWith('req:')){const ws=v==='reqall'?wish:[wish[v==='req'?0:+v.slice(4)]];let any=false;ws.forEach(w=>{const r=wishReq(w);if(!r)return;any=true;r.fixed.forEach(k=>{if(!cur_.includes(k))cur_.push(k);});});if(!any)return;cur_=ORDER.filter(k=>cur_.includes(k));toast('必要科目を、受ける科目に追加しました');}
  else{const i=cur_.indexOf(v);if(i>=0){if(cur_.length<=1&&!setupOpen()){toast('少なくとも1科目は選んでください');return;}cur_.splice(i,1);}else cur_.push(v);}
  prefs.subj=cur_.length===ORDER.length?null:ORDER.filter(k=>cur_.includes(k));if(!setupOpen())prefSave();
  subjDraw();if(document.getElementById('onbov')&&!document.getElementById('onbov').hidden)drawOnb();if(setupOpen())drawSetup();
@@ -3246,7 +3272,8 @@ function renderGoal(){
   if(n===nOn)h+=`<p style="margin:0">得点率 <b>${Math.round(got/mx*1000)/10}%</b></p>`;}
  else h+='<p class="muted">記録がまだありません。</p>';
  h+='<p class="muted">標準配点（国200・地公100・数200・理200・外200・情50）で計算した目安です。大学ごとの配点・必要科目は違うので、出願前に入学者選抜要項で確認してください（志望校の満点は、河合塾の表の満点を使っています）。</p></div>';
- h=wishCard(n?{got,mx,n,tot:nOn}:null)+gapCard(pick)+h;
+ const std0=n?{got,mx,n,tot:nOn}:null;
+ h=wishCard(std0)+gapAll(pick,std0)+gapCard(pick)+h;
  /* math-based others */
  const a=pick.IA.x,b=pick.IIBC.x;
  $('#v-goal').innerHTML=h;
