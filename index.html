@@ -2395,7 +2395,16 @@ function reqApply(force){
 function reqSync(){try{const ch=reqApply(false);if(ch){try{subjDraw();renderForm();renderAll();}catch(e){}toast('第1志望の必要科目を、受ける科目に追加しました');}}catch(e){}}
 
 const nz=t=>String(t||'').normalize('NFKC').toLowerCase();
-let wq={k:'p',q:'',d:'',r:''},WIDX=null;
+let wq={k:'p',q:'',d:'',r:'',b:'b',lim:40},WIDX=null;
+/* 文系・理系の分類：学部名だけで分ける目安（あいまいなものは両方に出す） */
+function wBun(f){
+ f=String(f||'');
+ const g=f.replace(/心理|地理|管理|倫理|経理|処理|整理/g,'');
+ if(/^(理|工|農|医|歯|薬|獣)/.test(g)||/看護|保健|水産|海洋|生命|生物|建築|食|資源|森林|航空|理工|薬|医/.test(g))return 'r';
+ if(/文理|情報|環境|教育|人間|総合|学際|融合|創造|共創|グローバル|国際|データ|システム|デザイン|政策|生活|家政|栄養|体育|スポーツ|芸術|教養/.test(f))return 'rb';
+ return /理|工|農/.test(g)?'r':'b';
+}
+const wBunOk=(f,b)=>{const c=wBun(f);return b===''||c==='rb'||c===b;};
 function widx(){if(WIDX)return WIDX;WIDX={p:SCH.pub.map(r=>nz(r[0]+' '+r[2]+' '+r[3]+' '+r[1]+'日程')),v:SCH.pri.map(r=>nz(r[0]+' '+r[1]+' '+SCH.cats[r[4]]))};if(window.SCHK)WIDX.c=SCHK.rows.map(r=>nz(r[0]+' '+r[1]+' '+r[2]+' 共テ利用'));return WIDX;}
 function needK(cb){if(window.SCHK)return cb();if(window.__kl){window.__kl.push(cb);return;}window.__kl=[cb];const sc=document.createElement('script');sc.src='kt.js';sc.onload=()=>{WIDX=null;const q=window.__kl;window.__kl=null;q.forEach(f=>f());};sc.onerror=()=>{window.__kl=null;window.__kerr=1;const r=document.getElementById('wres');if(r)r.innerHTML='<p class="muted">データを読み込めませんでした。通信を確認して、もう一度開いてください。</p>';};document.head.appendChild(sc);}
 function wishLabel(w){
@@ -2467,14 +2476,17 @@ function wishResults(){
   if(wq.k==='p'){if(wq.d&&src[i][1]!==wq.d)continue;if(wq.r!==''&&src[i][10]!==+wq.r)continue;}
   else if(wq.k==='c'){if(wq.r!==''&&src[i][7]!==+wq.r)continue;}
   else if(wq.r!==''&&src[i][4]!==+wq.r)continue;
-  if(ts.every(t=>ix[i].includes(t))){cnt++;if(out.length<40)out.push(i);}
+  if(wq.k!=='v'&&wq.b&&!wBunOk(wq.k==='p'?src[i][2]:src[i][1],wq.b))continue;
+  if(ts.every(t=>ix[i].includes(t))){cnt++;if(out.length<wq.lim)out.push(i);}
  }
- let h=`<p class="muted" style="margin:4px 0">${cnt}件${cnt>40?'（先頭40件を表示。言葉を足して絞り込んでください）':''}</p>`;
+ let h=`<p class="muted" style="margin:4px 0">${cnt}件${cnt>out.length?'（'+out.length+'件を表示。一番下まで進むと、次の40件を表示します）':''}</p>`;
  out.forEach(i=>{const r=src[i];
   const lab=wq.k==='p'?`${r[0]}　${r[2]}${r[3]?'・'+r[3]:''}（${r[1]}）`:wq.k==='c'?`${r[0]}　${r[1]}・${r[2]}`:`${r[0]}　${r[1]}`;
   const info=wq.k==='p'?`共テ ${r[7]}%（${r[5]}/${r[6]}）・偏差値 ${r[9]?r[9].toFixed(1):'—'}`:wq.k==='c'?`共テ利用 ${r[6]}%（${r[4]}/${r[5]}）・科目 ${r[3]}`:`偏差値 ${r[3].toFixed(1)}`;
   const w=wishFrom(i);const added=wHas(w);
   h+=`<button type="button" class="wres${added?' on':''}" data-w="${added?'wdelk':'add'}" data-i="${i}"><b>${added?'✓ 登録済み（もう一度押すと外す）　':''}${esc(lab)}</b><span class="muted">${esc(info)}</span></button>`;});
+ if(cnt>out.length)h+='<p class="muted" style="text-align:center;margin:10px 0">↓ さらに表示しています…</p>';
+ else if(cnt>40)h+='<p class="muted" style="text-align:center;margin:10px 0">これで全部です</p>';
  return h;
 }
 function needS(cb){if(window.SCH)return cb();if(window.__sl){window.__sl.push(cb);return;}window.__sl=[cb];const sc=document.createElement('script');sc.src='schools.js';sc.onload=()=>{WIDX=null;const q=window.__sl;window.__sl=null;q.forEach(f=>f());};sc.onerror=()=>{window.__sl=null;const o=document.getElementById('wishov');if(o)o.innerHTML='<div class="scbox"><p class="muted">データを読み込めませんでした。通信を確認して、もう一度開いてください。</p><button class="pri" type="button" data-w="close">閉じる</button></div>';};document.head.appendChild(sc);}
@@ -2491,7 +2503,11 @@ function drawWish(){
  const ov=document.getElementById('wishov');
  const rs=wq.k==='v'?SCH.cats:SCH.regions;
  ov.innerHTML=`<div class="scbox"><div id="wtoast" class="wtoast" hidden></div><div class="scrow"><b>志望校を追加</b><button class="pri sm" data-w="close" type="button">完了</button></div>
- <div class="scrow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="chip${wq.k==='p'?' on':''}" data-w="kind" data-v="p">国公立</button><button type="button" class="chip${wq.k==='v'?' on':''}" data-w="kind" data-v="v">私立（理・工・農・医系）</button><button type="button" class="chip${wq.k==='c'?' on':''}" data-w="kind" data-v="c">私立（共テ利用）</button></div>
+ <div class="muted" style="font-size:12px;margin-top:6px">① 文系か理系かを選びます（学部名で分けた目安です。「すべて」で全部見られます）</div>
+ <div class="scrow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="chip${wq.b==='b'?' on':''}" data-w="bun" data-v="b">文系</button><button type="button" class="chip${wq.b==='r'?' on':''}" data-w="bun" data-v="r">理系</button><button type="button" class="chip${wq.b===''?' on':''}" data-w="bun" data-v="">すべて</button></div>
+ <div class="muted" style="font-size:12px;margin-top:6px">② 入試の種類を選びます</div>
+ <div class="scrow" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button type="button" class="chip${wq.k==='p'?' on':''}" data-w="kind" data-v="p">国公立</button><button type="button" class="chip${wq.k==='v'?' on':''}" data-w="kind" data-v="v"${wq.b==='b'?' disabled':''}>私立（理・工・農・医系）</button><button type="button" class="chip${wq.k==='c'?' on':''}" data-w="kind" data-v="c">私立（共テ利用）</button></div>
+ ${wq.b==='b'?'<div class="muted" style="font-size:12px">「私立（理・工・農・医系）」は理系のデータのみのため、文系では選べません。</div>':''}
  <input type="search" id="wq" placeholder="大学名・学部・学科（例：○○大 農、△△ 工）" value="${esc(wq.q)}" style="width:100%;font-size:16px;padding:8px;margin:8px 0" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wsearch-q" enterkeyhint="search">
  <div class="g2"><label>${wq.k==='v'?'分野':'地区'}<select id="wr"><option value="">すべて</option>${rs.map((x,i)=>opt(i,x,wq.r!==''&&+wq.r===i)).join('')}</select></label>
  ${wq.k==='p'?`<label>日程<select id="wd"><option value="">すべて</option>${[['前','前期日程'],['中','中期日程'],['後','後期日程'],['別','別日程']].map(x=>opt(x[0],x[1],wq.d===x[0])).join('')}</select></label>`:'<span></span>'}</div>
@@ -2507,7 +2523,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-w]');if(!b)return;const v=b.dataset.w,i=+b.dataset.i;
  if(v==='open')openWish();
  else if(v==='close')closeWish();
- else if(v==='kind'){const keepR=(wq.k!=='v'&&b.dataset.v!=='v')?wq.r:'';wq={k:b.dataset.v,q:wq.q,d:'',r:keepR};drawWish();if(wq.k==='c'&&!window.SCHK){const kk=wq.k;needK(()=>{if(wq.k===kk)wishRefresh();});}}
+ else if(v==='kind'){const keepR=(wq.k!=='v'&&b.dataset.v!=='v')?wq.r:'';wq={k:b.dataset.v,q:wq.q,d:'',r:keepR,b:wq.b,lim:40};drawWish();if(wq.k==='c'&&!window.SCHK){const kk=wq.k;needK(()=>{if(wq.k===kk)wishRefresh();});}}
+ else if(v==='bun'){wq.b=b.dataset.v;if(wq.b==='b'&&wq.k==='v'){wq={k:'p',q:wq.q,d:'',r:'',b:'b',lim:40};}else wq.lim=40;drawWish();if(wq.k==='c'&&!window.SCHK)needK(()=>{wishRefresh();});}
  else if(v==='add'){
   if(wish.length>=12){wtoast('志望校は12件までです',1);return;}
   const w=wishFrom(i);
@@ -2521,14 +2538,21 @@ document.addEventListener('click',e=>{
  else if(v==='down'&&i<wish.length-1){[wish[i+1],wish[i]]=[wish[i],wish[i+1]];wishSave();renderGoal();}
  else if(v==='del'){if(b.dataset.arm==='1'){wish.splice(i,1);wishSave();renderGoal();renderForm();toast('削除しました');}else{b.dataset.arm='1';b.textContent='本当に削除';b.style.color='#c0392b';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='削除';b.style.color='';}},3000);}}
 });
+document.addEventListener('scroll',e=>{
+ const sc=e.target;if(!sc||sc.id!=='wscroll')return;
+ if(sc.scrollTop+sc.clientHeight<sc.scrollHeight-60)return;
+ const pos=sc.scrollTop;const before=wq.lim;wq.lim+=40;
+ const r=document.getElementById('wres');if(!r)return;
+ r.innerHTML=wishResults();sc.scrollTop=pos;
+},true);
 document.addEventListener('input',e=>{
  const el=e.target;
- if(el.id==='wq'){wq.q=el.value;document.getElementById('wres').innerHTML=wishResults();const sc=document.getElementById('wscroll');if(sc)sc.scrollTop=0;}
+ if(el.id==='wq'){wq.q=el.value;wq.lim=40;document.getElementById('wres').innerHTML=wishResults();const sc=document.getElementById('wscroll');if(sc)sc.scrollTop=0;}
 });
 document.addEventListener('change',e=>{
  const el=e.target;
- if(el.id==='wr'){wq.r=el.value;document.getElementById('wres').innerHTML=wishResults();}
- else if(el.id==='wd'){wq.d=el.value;document.getElementById('wres').innerHTML=wishResults();}
+ if(el.id==='wr'){wq.r=el.value;wq.lim=40;document.getElementById('wres').innerHTML=wishResults();}
+ else if(el.id==='wd'){wq.d=el.value;wq.lim=40;document.getElementById('wres').innerHTML=wishResults();}
 });
 
 
