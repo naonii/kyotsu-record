@@ -62,9 +62,13 @@ svg .grid{stroke:var(--line);stroke-width:1}svg .ax{fill:var(--sub);font-size:12
 .fl>span{display:block;font-size:12px;color:var(--sub)}
 .pk{display:block;width:100%;text-align:center;font:inherit;font-size:18px;font-weight:600;padding:8px 4px;margin-top:2px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .pk.empty{color:var(--sub);font-weight:400}.pk:disabled{opacity:.5}
-#scanov,#entov,#wishov,#onbov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;display:flex;align-items:flex-end}#scanov[hidden],#entov[hidden],#wishov[hidden],#onbov[hidden]{display:none}
+#scanov,#entov,#revov,#wishov,#onbov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25;display:flex;align-items:flex-end}#scanov[hidden],#entov[hidden],#revov[hidden],#wishov[hidden],#onbov[hidden]{display:none}
 .wi{border:1px solid #e2e8f0;border-radius:12px;padding:8px 8px;margin:8px 0}.wib{margin:2px 0 4px;line-height:1.6}
 .tourblk{position:fixed;inset:0;z-index:40;background:transparent}.tspot{position:fixed;z-index:41;pointer-events:none;border:3px solid #ffd54a;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);transition:all .45s ease}.tfin{position:fixed;z-index:43;pointer-events:none;font-size:34px;line-height:1;transition:left .6s ease,top .6s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.tfin.tap{animation:ttap .45s ease}@keyframes ttap{50%{transform:scale(.72) translateY(6px)}}.tcap{position:fixed;left:10px;right:10px;z-index:44;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45)}.tcap .tn{font-size:12px;color:var(--sub)}.dots{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}.onbp{margin:8px 0;line-height:1.6}.onbs{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.onbs .stp{flex:none}#helpbtn{position:absolute;right:12px;top:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:700}header{position:relative}.wst{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok);color:var(--ink);border-radius:8px;padding:8px 8px;margin:8px 0;font-size:13px;line-height:1.5}.wres.on{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}.wres{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 8px;margin:8px 0;font:inherit}.wres b{display:block;font-size:15px}.wres span{font-size:12px}
+.rvit{border-top:1px solid var(--line)}.rvit:first-of-type{border-top:0}.rvit .scit{border-top:0;padding:8px 0 4px}.rvit .scit .ans{font-size:15px}.rvit .scit .mk.pt{color:var(--warn)}.rvit .scit.blank .mk{color:var(--sub)}
+.rvit details.more{margin:0 0 8px 26px}.rvit details.more summary{color:var(--sub)}.rvit .rvac{display:flex;flex-wrap:wrap;gap:0 16px}.rvit textarea{margin-top:4px;min-height:64px}
+.rvhd{font-size:12px;color:var(--sub);margin:0 0 2px}.rvsum{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0}.rvsum b{font-size:18px}.rvsum span{font-size:12px;color:var(--sub)}
+.rvnote{font-size:13px;color:var(--sub);margin:12px 0 0;line-height:1.7}
 .egrp{display:inline-flex;flex-direction:column;align-items:center;margin:8px 8px 2px 0}.egrp .el{font-size:12px;color:var(--sub);margin-bottom:2px}.egrp .ei{display:flex;gap:3px}
 .ein.act{outline:3px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 18%,var(--bg))}.kpad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.35);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:760px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.kpad button{font:inherit;font-size:20px;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0}.kpad button:active{background:var(--soft)}.kpad .kw2{grid-column:span 2}.kpad .kb{font-size:15px;color:var(--warn)}.kpad .kg{background:var(--acc);color:#fff;border-color:var(--acc);font-size:16px}.ein{width:34px;height:40px;text-align:center;font-size:18px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:0;background:var(--bg);color:var(--ink)}
 .scbox{color:var(--ink)}
@@ -237,15 +241,15 @@ details.fold>summary{min-height:48px;transition:background-color .15s}
 details.fold>summary:active{background:var(--soft)}
 details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 .card{transition:box-shadow .2s}
-#entov,#scanov,#wishov,#setupov{animation:ovin .24s cubic-bezier(.2,.8,.2,1)}
-#entov[hidden],#scanov[hidden],#wishov[hidden],#setupov[hidden]{animation:none}
+#entov,#scanov,#revov,#wishov,#setupov{animation:ovin .24s cubic-bezier(.2,.8,.2,1)}
+#entov[hidden],#scanov[hidden],#revov[hidden],#wishov[hidden],#setupov[hidden]{animation:none}
 .tabs button:active .ic{background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .chip.on{color:var(--ink)}
 .chips.wrap .chip.on{color:#fff}
 .chip,.cc,.pk,.wres{transition:transform .1s ease,background-color .18s,border-color .18s,color .18s}
 @keyframes ovin{from{opacity:0}to{opacity:1}}
 @keyframes fin{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entov,#scanov,#wishov,#setupov,details.fold[open]>*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#entov,#scanov,#revov,#wishov,#setupov,details.fold[open]>*{animation:none!important}}
 </style>
 <style>.g2>*,.g3>*,.g4>*{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;text-align:left;height:40px}select{max-width:100%;box-sizing:border-box}</style>
 <style>.ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none}#setbtn .ico,#helpbtn .ico{margin:0;width:20px;height:20px;vertical-align:middle}#setbtn{display:grid;place-items:center}#acctbtn{display:inline-flex;align-items:center;gap:4px}#acctbtn .ico{width:14px;height:14px;margin:0}.tfin svg{display:block;opacity:.85}.card h2{margin:0 0 8px}.card h3{margin:16px 0 8px}</style>
@@ -1474,11 +1478,11 @@ function gradeN(g,inp){
  }
  return {g,ok,s,v};
 }
-function expN(g){
+function expN(g,sb){
  const L=g.n.join('・');
  if(g.cond)return Object.keys(g.cond.m).map(k=>`${g.cond.n}が${k}なら${g.cond.m[k]}`).join('、');
  if(g.dep)return `${g.n[0]}は1か2。${g.n[0]}が1なら${g.n[1]}は${g.dep.y['1']}、2なら${g.n[1]}は${g.dep.y['2']}`;
- let t=g.a.join(isMath(cur.subject)?'':'・').replace(/-/g,'−');
+ let t=g.a.join(isMath(sb||cur.subject)?'':'・').replace(/-/g,'−');
  if(g.u)t+='（順序は問いません）';
  if(g.ok)t=g.ok.join(' または ');
  return t;
@@ -1759,7 +1763,8 @@ document.addEventListener('change',e=>{
 function applyScan(){
  const res=scanResult();
  elApply(res,scan.sel);
- closeScan();renderForm();toast('得点を入れました。大問の中の小問への配分は自動です。時間・原因は各大問で入力してください');
+ cur.ans={marks:clone(scan.marks)};
+ closeScan();renderForm();toast('得点を入れました。保存すると、解答も残ります（履歴の「解答・復習」で見返せます）');
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest&&e.target.closest('[data-act=scan]');if(a){openScan();return;}
@@ -1778,7 +1783,7 @@ let ent=null;const entStore={};
 function openEnt(){
  const k=keyN(cur);if(!k)return;
  const id=cur.id+'|'+cur.setId+'|'+cur.subject;
- if(!entStore[id])entStore[id]={marks:{},phase:'in'};
+ if(!entStore[id])entStore[id]={marks:clone((cur.ans&&cur.ans.marks)||{}),phase:'in'};
  ent=entStore[id];ent.id=id;
  let ov=document.getElementById('entov');if(!ov){ov=document.createElement('div');ov.id='entov';document.body.appendChild(ov);}
  ov.hidden=false;document.body.style.overflow='hidden';drawEnt();
@@ -1842,7 +1847,8 @@ function entBack(){const bs=entBoxes();if(!bs.length)return;if(ent.pos>0)ent.pos
 function applyEnt(){
  const res=entResult();
  elApply(res,ent.sel);
- closeEnt();renderForm();toast('得点を入れました。時間・原因は各大問で入力してください');
+ cur.ans={marks:clone(ent.marks)};
+ closeEnt();renderForm();toast('得点を入れました。保存すると、解答も残ります（履歴の「解答・復習」で見返せます）');
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest&&e.target.closest('[data-act=ent]');if(a){openEnt();return;}
@@ -1997,6 +2003,7 @@ document.addEventListener('click',e=>{
   if(!cur.date){toast('日付を入れてください');return;}
   if(!cur.rows.some(r=>isNum(r.score))){toast('得点を1つ以上入力してください');return;}
   if(cur.rows.some(r=>isNum(r.score)&&(+r.score>r.pts||+r.score<0))){toast('配点の範囲外の得点があります');return;}
+  {const old=sessions.find(x=>x.id===cur.id);if(old&&old.rv)cur.rv=clone(old.rv);}
   persist(cur);toast('保存しました');renderForm();renderAll();
  }else if(a==='new'){cur=newSession(cur.setId,cur.subject);renderForm();window.scrollTo(0,0);}
  else if(a==='rowdel'){const i=+b.closest('.row').dataset.i;if(cur.rows.length>1){cur.rows.splice(i,1);renderForm();}else toast('大問は最低1つ必要です');}
@@ -2064,12 +2071,13 @@ function renderHist(){
  const l=sessions.filter(x=>histSubj==='ALL'?subjOn(x.subject):x.subject===histSubj).sort(cmp).reverse();
  const used=ORDER.filter(k=>subjOn(k)&&sessions.some(x=>x.subject===k));
  let h=vis.length?`<div class="chips wrap" style="margin:0 0 8px"><button type="button" class="chip${histSubj==='ALL'?' on':''}" data-hf="ALL">全科目（${vis.length}）</button>${used.map(k=>`<button type="button" class="chip${histSubj===k?' on':''}" data-hf="${k}">${esc(SS[k])}（${sessions.filter(x=>x.subject===k).length}）</button>`).join('')}</div>`:'';
+ h+=rvCard();
  if(!l.length)h+='<div class="card nodata"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>まだ記録がありません</b><p class="muted">過去問を解いたら、ここに並びます。</p><button class="pri" type="button" data-go="rec">記録する</button></div>';
  l.forEach(s=>{
   const c=calc(s),set=setOf(s.setId),avg=set.avg&&set.avg[s.subject];
   const same=sessions.filter(x=>x.setId===s.setId&&x.subject===s.subject).sort(cmp);
   h+=`<div class="card hc" style="--c:${COLS[ORDER.indexOf(s.subject)]}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:16px">${esc(s.course==='old'&&OLDNM[s.subject]?OLDNM[s.subject]+'（旧課程）':SUBJ[s.subject])}${s.course==='old'&&s.subject==='IIBC'?'（ⅡB）':''}</b><div class="muted">${esc(s.date)}　${esc(setLabel(s))}</div></div><div style="text-align:right"><span style="font-size:24px;font-weight:700">${f1(c.score)}</span><span class="pts">/${c.max}</span>${c.complete?`<div class="pill">${f1(c.norm)}%</div>`+wishGap(c.norm):''}</div></div>
-  <div style="margin:4px 0">${s.course==='old'?'<span class="badge">旧課程</span>':''}<span class="badge">${s.mode==='full'?'通し':'大問単位'}</span><span class="badge">${esc(s.redo)}回目</span>${c.complete?'':'<span class="badge">未完</span>'}${(()=>{const L=s.rows.filter(r=>rowActive(s,r)&&r.pts-(+r.score)>0);if(!L.length)return '';const d=L.filter(r=>r.rev).length;return `<span class="badge" style="${d===L.length?'background:#dcfce7;color:#166534':'background:#fef3c7;color:#92400e'}">見直し ${d}/${L.length}</span>`;})()}${(()=>{const q=cutStats(s);return q.n?'<span class="badge">打ち切り '+(q.n-q.o)+'/'+q.n+'</span>':'';})()}${s.markErr?'<span class="badge">マーク転記ミス</span>':''}</div>
+  <div style="margin:4px 0">${s.course==='old'?'<span class="badge">旧課程</span>':''}<span class="badge">${s.mode==='full'?'通し':'大問単位'}</span><span class="badge">${esc(s.redo)}回目</span>${c.complete?'':'<span class="badge">未完</span>'}${(()=>{const L=s.rows.filter(r=>rowActive(s,r)&&r.pts-(+r.score)>0);if(!L.length)return '';const d=L.filter(r=>r.rev).length;return `<span class="badge" style="${d===L.length?'background:#dcfce7;color:#166534':'background:#fef3c7;color:#92400e'}">見直し ${d}/${L.length}</span>`;})()}${(()=>{const q=cutStats(s);return q.n?'<span class="badge">打ち切り '+(q.n-q.o)+'/'+q.n+'</span>':'';})()}${s.markErr?'<span class="badge">マーク転記ミス</span>':''}${(()=>{if(!rvHas(s))return '';const n=rvItems(s).filter(rvOpen).length;return n?`<span class="badge" style="background:#fef3c7;color:#92400e">復習 ${n}件</span>`:'<span class="badge" style="background:#dcfce7;color:#166534">復習なし</span>';})()}</div>
   <div class="muted">${c.mins?'解答 '+f1(c.mins)+'分':''}${s.review!==''&&s.review!=null?'　見直し '+esc(s.review)+'分':''}${c.complete&&avg!=null?'　公式平均との差 '+(c.norm-avg>=0?'+':'')+f1(Math.round((c.norm-avg)*10)/10)+'点':''}${same.length>1?'　同じ問題 '+same.length+'件中 '+(same.indexOf(same.find(x=>x.id===s.id))+1)+'件目':''}</div>
   <details data-sid="${esc(s.id)}"><summary>大問ごとの内訳</summary><div class="sx"><table><tr><th>大問</th><th>分野</th><th>得点</th><th>時間</th><th>失点原因</th><th>確認</th></tr>`;
   s.rows.forEach(r=>{
@@ -2077,7 +2085,7 @@ function renderHist(){
    const t=effTarget(s,r),nat=s.setId==='R8H'&&NAT[s.subject]?NAT[s.subject][r.sec]:null;
    h+=`<tr><td>${esc(rowLabel(r))}</td><td>${esc(r.tag)}</td><td>${isNum(r.score)?esc(r.score)+'/'+r.pts:'—'}${nat!=null?'<div class="muted">全国'+nat+'%</div>':''}</td><td>${isNum(r.min)?esc(r.min)+'/'+f1(t)+'分':'—'}</td><td>${r.cause?esc(causeKeys(r.cause).map(k=>CCIRC[k]||k).join(''))+(r.csub?'（'+esc(r.csub)+'）':''):''}${r.guess?' G':''}${r.memo?'<div class="muted">'+esc(r.memo)+'</div>':''}</td><td>${isNum(r.score)&&r.pts-(+r.score)>0?`<label class="rvc"><input type="checkbox" data-rv="${esc(s.id)}" data-ri="${s.rows.indexOf(r)}"${r.rev?' checked':''}><span>済</span></label>`:'—'}</td></tr>`;});
   h+=`</table></div>${s.note?'<p class="muted">'+esc(s.note)+'</p>':''}</details>
-  <div style="display:flex;gap:8px;margin-top:8px"><button class="sec" data-act="edit" data-id="${esc(s.id)}">編集</button><button class="sec" data-act="redo" data-id="${esc(s.id)}">解き直し</button><button class="sec danger" data-act="del" data-id="${esc(s.id)}">削除</button></div></div>`;
+  <div style="display:flex;gap:8px;margin-top:8px">${rvHas(s)?`<button class="sec" data-act="rev" data-id="${esc(s.id)}">解答・復習</button>`:''}<button class="sec" data-act="edit" data-id="${esc(s.id)}">編集</button><button class="sec" data-act="redo" data-id="${esc(s.id)}">解き直し</button><button class="sec danger" data-act="del" data-id="${esc(s.id)}">削除</button></div></div>`;
  });
  h+=`<div class="card"><h2>バックアップ</h2><p class="muted">「コピー」で全記録と志望校のテキストを取り出し、メモなどに貼って保管できます。復元は貼り付けて「読み込む」（同じ記録は上書き）。</p>
  <textarea id="bk" rows="3" placeholder="復元するときはここに貼り付け"></textarea>
@@ -2086,6 +2094,130 @@ function renderHist(){
  const openIds=[...document.querySelectorAll('#v-hist details[open][data-sid]')].map(d=>d.dataset.sid);
  $('#v-hist').innerHTML=h;if(keep)$('#bk').value=keep;
  openIds.forEach(id=>{const d=document.querySelector('#v-hist details[data-sid="'+id+'"]');if(d)d.open=true;});
+}
+/* ---------- 解答の保存と復習 ---------- */
+const rev={mode:'one',sid:'',flt:'ng',sbj:'ALL',lim:40};
+const rvKey=(q,g)=>q+'|'+g.n.join(',');
+const secNmS=(s,q)=>{const r=s.rows.find(x=>String(x.sec)===String(q)&&x.sub&&x.sub[0]==='@');return r?r.sub.slice(1):'第'+q+'問';};
+const subjNmS=s=>(s.course==='old'&&OLDNM[s.subject]?OLDNM[s.subject]+'（旧課程）':(s.subject==='JO'?'情報Ⅰ':SUBJ[s.subject]))+(s.course==='old'&&s.subject==='IIBC'?'（ⅡB）':'');
+const rvHas=s=>!!(s&&s.ans&&s.ans.marks&&Object.values(s.ans.marks).some(m=>Object.values(m||{}).some(v=>normA(v)!=='')));
+function rvItems(s){
+ const k=keyN(s);if(!k||!rvHas(s))return [];
+ const out=[];
+ Object.keys(k.q).forEach(q=>{
+  const m=s.ans.marks[q]||{};
+  if(!Object.values(m).some(v=>normA(v)!==''))return;
+  const rs=s.rows.filter(r=>String(r.sec)===String(q));
+  if(rs.length&&!rs.some(r=>s.mode==='part'||!r.el||r.chosen))return;
+  k.q[q].forEach(g=>out.push({s,q,g,d:gradeN(g,m),key:rvKey(q,g)}));
+ });
+ return out;
+}
+const rvSt=it=>((it.s.rv||{})[it.key])||{};
+const rvOpen=it=>(!it.d.ok||rvSt(it).f)&&!rvSt(it).d;
+function rvSave(sid,key,patch){
+ const s=sessions.find(x=>x.id===sid);if(!s)return;
+ s.rv=s.rv||{};const o=Object.assign({},s.rv[key]||{},patch);
+ if(!o.f&&!o.d&&!o.m)delete s.rv[key];else s.rv[key]=o;
+ persist(s);
+}
+function rvItemH(it,head){
+ const {s,d,g}=it,st=rvSt(it),math=isMath(s.subject);
+ const blank=d.v.every(x=>!x);
+ const mk=d.ok?'○':(d.s?'△':'×');
+ const nt=noteN(g);
+ const mine=blank?'空欄':d.v.map(x=>(x||'空').replace(/-/g,'−')).join(math?'':'・');
+ const op=(!d.ok&&!st.d)||st.m||st.f;
+ return `<div class="rvit" data-sid="${esc(s.id)}" data-k="${esc(it.key)}">${head?`<div class="rvhd">${head}</div>`:''}
+ <div class="scit ${d.ok?'ok':'ng'}${blank?' blank':''}"><span class="mk${!d.ok&&d.s?' pt':''}">${mk}</span><span class="kn">${esc(g.n.join(math?'':'・'))}</span><span class="ans">あなた：${esc(mine)}</span><span class="muted">正解 ${esc(expN(g,s.subject))}（${g.p}点${nt?'・'+esc(nt):''}${!d.ok&&d.s?'・今回'+d.s+'点':''}）</span></div>
+ <details class="more"${op?' open':''}><summary>復習メモ${st.m?'（あり）':''}${st.f?'・要復習':''}${st.d?'・解決済み':''}</summary>
+ <div class="rvac"><label class="chk"><input type="checkbox" data-rvf="f"${st.f?' checked':''}>要復習</label><label class="chk"><input type="checkbox" data-rvf="d"${st.d?' checked':''}>解決済み</label></div>
+ <textarea data-rvm rows="2" maxlength="600" placeholder="解説・解き方メモ（解説書などを読んで分かったことを自分の言葉で）">${esc(st.m||'')}</textarea></details></div>`;
+}
+function rvOv(){let ov=document.getElementById('revov');if(!ov){ov=document.createElement('div');ov.id='revov';document.body.appendChild(ov);}return ov;}
+function openRev(mode,sid){
+ rev.mode=mode;rev.sid=sid||'';rev.lim=40;
+ if(mode==='all'){rev.flt='open';}else rev.flt='all';
+ const ov=rvOv();ov.hidden=false;document.body.style.overflow='hidden';drawRev();
+ const b=ov.querySelector('.scbox');if(b)b.scrollTop=0;
+}
+function closeRev(){rvFlush();const ov=document.getElementById('revov');if(ov)ov.hidden=true;document.body.style.overflow='';renderHist();}
+function rvChips(list,flt){return `<div class="chips wrap" style="margin:8px 0">${list.map(([v,l])=>`<button type="button" class="chip${flt===v?' on':''}" data-rvc="${v}">${esc(l)}</button>`).join('')}</div>`;}
+const rvNote='<p class="rvnote">解説文はこのアプリには入っていません（根拠のない解説を載せないためです）。正解の理由は、公式の解説書や予備校の解説で確認し、「復習メモ」に自分の言葉で残してください。</p>';
+function drawRev(){
+ const ov=rvOv();let h='';
+ if(rev.mode==='one'){
+  const s=sessions.find(x=>x.id===rev.sid);
+  if(!s){ov.innerHTML='<div class="scbox"><div class="scrow"><b>解答と復習</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div><p class="muted">記録が見つかりません。</p></div>';return;}
+  const all=rvItems(s),k=keyN(s);
+  const ng=all.filter(i=>!i.d.ok).length,op=all.filter(rvOpen).length,okn=all.length-ng;
+  const sh=all.filter(i=>rev.flt==='all'||(rev.flt==='ng'&&!i.d.ok)||(rev.flt==='f'&&rvSt(i).f)||(rev.flt==='open'&&rvOpen(i)));
+  h=`<div class="scbox"><div class="scrow"><b>解答と復習</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div>
+  <p class="muted">${esc(subjNmS(s))}・${esc(setLabel(s))}・${esc(s.date)}（${esc(s.redo)}回目）${k?'。正解表：'+esc(k.src):''}</p>
+  <div class="rvsum"><div><b>${okn}</b><span> / ${all.length} 設問 正解</span></div><div><b>${ng}</b><span> 間違い・空欄</span></div><div><b>${op}</b><span> 復習が必要</span></div></div>`
+  +rvChips([['all','すべて'],['ng','間違い・空欄'],['f','要復習'],['open','復習が必要']],rev.flt);
+  const qs=[...new Set(sh.map(i=>i.q))];
+  if(!sh.length)h+=`<p class="muted" style="margin:12px 0">${rev.flt==='all'?'表示できる設問がありません。':'この条件に合う設問はありません。'}</p>`;
+  qs.forEach(q=>{
+   const L=sh.filter(i=>i.q===q),tot=L.reduce((a,i)=>a+i.d.s,0),mx=all.filter(i=>i.q===q).reduce((a,i)=>a+i.g.p,0);
+   h+=`<div class="scq"><b>${esc(secNmS(s,q))}　${all.filter(i=>i.q===q).reduce((a,i)=>a+i.d.s,0)} / ${mx}点</b>${L.map(i=>rvItemH(i,'')).join('')}</div>`;
+  });
+  h+=rvNote+`<div class="scrow" style="margin-top:12px"><button class="sec" type="button" data-rv2="edit" data-sid="${esc(s.id)}">この記録を編集</button></div></div>`;
+ }else{
+  const base=[];sessions.filter(x=>subjOn(x.subject)&&rvHas(x)).sort(cmp).reverse().forEach(s=>rvItems(s).forEach(i=>base.push(i)));
+  const flt=rev.flt;
+  const byF=base.filter(i=>flt==='open'?rvOpen(i):flt==='f'?rvSt(i).f:flt==='done'?rvSt(i).d:true);
+  const sbs=ORDER.filter(sb=>byF.some(i=>i.s.subject===sb));
+  if(rev.sbj!=='ALL'&&!sbs.includes(rev.sbj))rev.sbj='ALL';
+  const sh=byF.filter(i=>rev.sbj==='ALL'||i.s.subject===rev.sbj)
+   .sort((a,b)=>(rvSt(b).f?1:0)-(rvSt(a).f?1:0));
+  const nOpen=base.filter(rvOpen).length;
+  h=`<div class="scbox"><div class="scrow"><b>復習リスト</b><button class="sec sm" data-rv2="close" type="button">閉じる</button></div>
+  <p class="muted">解答を残した記録から、間違えた設問と「要復習」にした設問を集めています。理解できたら「解決済み」にすると、リストから外れます。</p>
+  <div class="rvsum"><div><b>${nOpen}</b><span> 件 復習が必要</span></div><div><b>${base.filter(i=>rvSt(i).d).length}</b><span> 件 解決済み</span></div></div>`
+  +rvChips([['open','復習が必要'],['f','要復習のみ'],['done','解決済み'],['all','すべて']],flt)
+  +(sbs.length>1?`<div class="chips wrap" style="margin:0 0 8px"><button type="button" class="chip${rev.sbj==='ALL'?' on':''}" data-rvs="ALL">全科目</button>${sbs.map(sb=>`<button type="button" class="chip${rev.sbj===sb?' on':''}" data-rvs="${sb}">${esc(SS[sb])}</button>`).join('')}</div>`:'');
+  if(!sh.length)h+=`<p class="muted" style="margin:12px 0">${base.length?'この条件に合う設問はありません。':'まだ解答が残った記録がありません。「記録」で番号を入力して採点し、保存すると、ここに間違えた設問が集まります。'}</p>`;
+  sh.slice(0,rev.lim).forEach(i=>{
+   h+=`<div class="scq">${rvItemH(i,esc(subjNmS(i.s))+'　'+esc(setOf(i.s.setId).name)+'　'+esc(i.s.date)+'　'+esc(secNmS(i.s,i.q)))}<div class="scrow" style="margin:0"><span></span><button class="sec sm" type="button" data-rv2="one" data-sid="${esc(i.s.id)}">この記録の解答を見る</button></div></div>`;
+  });
+  if(sh.length>rev.lim)h+=`<button class="sec" type="button" data-rv2="more" style="width:100%;margin-top:8px">さらに表示（残り${sh.length-rev.lim}件）</button>`;
+  h+=rvNote+'</div>';
+ }
+ const old=ov.querySelector('.scbox'),top=old?old.scrollTop:0;
+ ov.innerHTML=h;const nb=ov.querySelector('.scbox');if(nb)nb.scrollTop=top;
+}
+let rvTimer=null,rvPend=null;
+function rvFlush(){if(rvTimer){clearTimeout(rvTimer);rvTimer=null;}if(rvPend){const p=rvPend;rvPend=null;rvSave(p.sid,p.key,{m:p.m});}}
+document.addEventListener('click',e=>{
+ const c=e.target.closest&&e.target.closest('[data-rvc],[data-rvs],[data-rv2],[data-act=rev],[data-act=revall]');if(!c)return;
+ if(c.dataset.act==='rev'){openRev('one',c.dataset.id);return;}
+ if(c.dataset.act==='revall'){openRev('all');return;}
+ if(c.dataset.rvc){rvFlush();rev.flt=c.dataset.rvc;rev.lim=40;drawRev();return;}
+ if(c.dataset.rvs){rvFlush();rev.sbj=c.dataset.rvs;rev.lim=40;drawRev();return;}
+ const v=c.dataset.rv2;
+ if(v==='close')closeRev();
+ else if(v==='one'){rvFlush();openRev('one',c.dataset.sid);}
+ else if(v==='more'){rvFlush();rev.lim+=40;drawRev();}
+ else if(v==='edit'){const s=sessions.find(x=>x.id===c.dataset.sid);closeRev();if(s){cur=clone(s);showTab('rec');renderForm();}}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;if(!el.dataset||!el.dataset.rvf)return;
+ const box=el.closest('.rvit');if(!box)return;
+ rvFlush();rvSave(box.dataset.sid,box.dataset.k,{[el.dataset.rvf]:el.checked});
+});
+document.addEventListener('input',e=>{
+ const el=e.target;if(!el.dataset||el.dataset.rvm===undefined)return;
+ const box=el.closest('.rvit');if(!box)return;
+ if(rvPend&&(rvPend.sid!==box.dataset.sid||rvPend.key!==box.dataset.k))rvFlush();
+ rvPend={sid:box.dataset.sid,key:box.dataset.k,m:el.value.trim()};
+ if(rvTimer)clearTimeout(rvTimer);rvTimer=setTimeout(rvFlush,600);
+});
+function rvCard(){
+ const withAns=sessions.filter(x=>subjOn(x.subject)&&rvHas(x));
+ if(!withAns.length)return `<div class="card"><b>復習リスト</b><p class="muted" style="margin:4px 0 0">「記録」で番号を入力して採点し、保存すると、解答が残ります。間違えた設問がここに集まり、あとから見返して復習できます。</p></div>`;
+ const n=withAns.reduce((a,s)=>a+rvItems(s).filter(rvOpen).length,0);
+ return `<div class="card"><div class="scrow"><div><b>復習リスト</b><div class="muted">${n?'復習が必要な設問が <b>'+n+'</b> 件あります':'復習が必要な設問はありません'}</div></div><button class="pri sm" type="button" data-act="revall">開く</button></div></div>`;
 }
 /* ---------- analysis ---------- */
 const ana={subj:'ALL',old:false,recent:0};
@@ -2897,7 +3029,7 @@ function cdUpdate(){
 }
 cdUpdate();setInterval(cdUpdate,3600000);
 const DRAFT='kyotsu-draft-v1';let draftLast='';
-const fp=x=>JSON.stringify([x.date,x.setId,x.subject,x.mode,x.reserve,x.review,x.markErr,x.redo,x.note,x.rows&&x.rows.map(r=>[r.sec,r.pts,r.score,r.min,r.target,r.order,r.cause,r.csub,r.guess,r.rev,r.memo,r.chosen,r.tag])]);
+const fp=x=>JSON.stringify([x.date,x.setId,x.subject,x.mode,x.reserve,x.review,x.markErr,x.redo,x.note,x.rows&&x.rows.map(r=>[r.sec,r.pts,r.score,r.min,r.target,r.order,r.cause,r.csub,r.guess,r.rev,r.memo,r.chosen,r.tag]),x.ans&&x.ans.marks]);
 const hasData=c=>c&&c.rows&&c.rows.some(r=>isNum(r.score)||r.min!==''&&r.min!=null||r.memo||r.cause);
 function draftTick(){
  try{
