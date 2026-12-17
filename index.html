@@ -439,7 +439,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-3（削除した記録を戻せる）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.17-4（削除した記録は7日で消える）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -664,7 +664,10 @@ function persist(s){
 function dbSet(c){try{window.__db.doc(dbPath+'/'+c.id).set(c).catch(()=>{});}catch(e){}}
 const TRK='kyotsu-trash-v1';let trash=[];
 try{trash=JSON.parse(localStorage.getItem(TRK)||'[]')||[];if(!Array.isArray(trash))trash=[];}catch(e){trash=[];}
+const TRASH_MS=7*86400000;
+const trashPurge=()=>{const n=Date.now();const k=trash.filter(t=>t&&t.s&&t.at&&n-t.at<TRASH_MS);if(k.length!==trash.length){trash=k;return true;}return false;};
 const trashSave=()=>{try{localStorage.setItem(TRK,JSON.stringify(trash));}catch(e){}};
+trashPurge()&&trashSave();setInterval(()=>{if(trashPurge()){trashSave();try{renderHist();}catch(e){}}},3600000);
 function removeSession(id){
  const old=sessions.find(x=>x.id===id);
  if(old){trash=trash.filter(x=>x.s.id!==id);trash.unshift({s:clone(old),at:Date.now()});trash=trash.slice(0,100);trashSave();}
@@ -2095,7 +2098,8 @@ function renderHist(){
   h+=`</table></div>${s.note?'<p class="muted">'+esc(s.note)+'</p>':''}</details>
   <div style="display:flex;gap:8px;margin-top:8px">${rvHas(s)?`<button class="sec" data-act="rev" data-id="${esc(s.id)}">解答・復習</button>`:''}<button class="sec" data-act="edit" data-id="${esc(s.id)}">編集</button><button class="sec" data-act="redo" data-id="${esc(s.id)}">解き直し</button><button class="sec danger" data-act="del" data-id="${esc(s.id)}">削除</button></div></div>`;
  });
- if(trash.length){h+=`<div class="card"><h2>削除した記録（${trash.length}）</h2><p class="muted" style="margin:0 0 8px">削除した記録は、この端末に残っています。「戻す」で履歴に戻ります。</p>`+trash.map(t=>{const x=t.s,c=calc(x),dt=new Date(t.at);return `<div class="scit" style="justify-content:space-between"><div><b>${esc(subjNmS(x))}</b> <span class="muted">${esc(x.date)}　${esc(setLabel(x))}　${esc(f1(c.score))}/${c.max}点</span><div class="muted">${dt.getMonth()+1}月${dt.getDate()}日に削除</div></div><div style="display:flex;gap:6px"><button class="sec sm" type="button" data-act="trashback" data-id="${esc(x.id)}">戻す</button><button class="sec sm danger" type="button" data-act="trashdel" data-id="${esc(x.id)}">消去</button></div></div>`;}).join('')+`</div>`;}
+ trashPurge()&&trashSave();
+ if(trash.length){h+=`<div class="card"><h2>削除した記録（${trash.length}）</h2><p class="muted" style="margin:0 0 8px">削除した記録は、この端末に7日間だけ残ります。「戻す」で履歴に戻ります。</p>`+trash.map(t=>{const x=t.s,c=calc(x),dt=new Date(t.at);return `<div class="scit" style="justify-content:space-between"><div><b>${esc(subjNmS(x))}</b> <span class="muted">${esc(x.date)}　${esc(setLabel(x))}　${esc(f1(c.score))}/${c.max}点</span><div class="muted">${dt.getMonth()+1}月${dt.getDate()}日に削除（あと${Math.max(1,Math.ceil((TRASH_MS-(Date.now()-t.at))/86400000))}日で消えます）</div></div><div style="display:flex;gap:6px"><button class="sec sm" type="button" data-act="trashback" data-id="${esc(x.id)}">戻す</button><button class="sec sm danger" type="button" data-act="trashdel" data-id="${esc(x.id)}">消去</button></div></div>`;}).join('')+`</div>`;}
  h+=`<div class="card"><h2>バックアップ</h2><p class="muted">「コピー」で全記録と志望校のテキストを取り出し、メモなどに貼って保管できます。復元は貼り付けて「読み込む」（同じ記録は上書き）。</p>
  <textarea id="bk" rows="3" placeholder="復元するときはここに貼り付け"></textarea>
  <div style="display:flex;gap:8px;margin-top:8px"><button class="sec" data-act="copy">コピー</button><button class="sec" data-act="import">読み込む</button></div></div>`;
