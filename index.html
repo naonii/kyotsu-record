@@ -509,7 +509,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-5（私立（一般）と私立（共テ利用）を文系・理系で探せる）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-6（ランキング表の欄を折りたたみ式に）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2753,7 +2753,7 @@ const RKDB={open(){return new Promise((ok,ng)=>{try{const q=indexedDB.open('kyot
  async get(){const d=await this.open();return new Promise((ok,ng)=>{const r=d.transaction('kv').objectStore('kv').get('rk');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ng(r.error);});},
  async set(v){const d=await this.open();return new Promise((ok,ng)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,'rk');t.oncomplete=()=>ok();t.onerror=()=>ng(t.error);});},
  async del(){const d=await this.open();return new Promise((ok,ng)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete('rk');t.oncomplete=()=>ok();t.onerror=()=>ng(t.error);});}};
-let rk={doc:null,q:'',kind:'',cat:'',lim:40,msg:'',ready:false,state:'idle',bundled:false};
+let rk={open:false,doc:null,q:'',kind:'',cat:'',lim:40,msg:'',ready:false,state:'idle',bundled:false};
 function needR(){return new Promise((ok,ng)=>{if(window.RK2027)return ok();const sc=document.createElement('script');sc.src='ranking2027.js';sc.onload=()=>ok();sc.onerror=()=>ng(new Error('load'));document.head.appendChild(sc);});}
 function rkCheck(o){
  if(!o||o.v!==1||!Array.isArray(o.rows))throw new Error('このアプリ用のランキング表ファイルではありません');
@@ -2766,7 +2766,8 @@ function rkCheck(o){
  return {v:1,src:S(o.src).slice(0,300),rows};
 }
 function rkCard(){
- let h=`<div class="card" id="rkcard"><h2>ランキング表（河合塾）を検索</h2>`;
+ if(!rk.open)return `<div class="card" id="rkcard"><div class="scrow"><h2 style="margin:0">ランキング表（河合塾）を検索</h2><button class="sec sm" type="button" data-rk="toggle">開く</button></div></div>`;
+ let h=`<div class="card" id="rkcard"><div class="scrow"><h2 style="margin:0">ランキング表（河合塾）を検索</h2><button class="sec sm" type="button" data-rk="toggle">閉じる</button></div>`;
  if(!rk.doc&&rk.state!=='done'){
   h+=`<p class="muted" style="margin:0 0 8px">ランキング表を読み込み中です…</p>`;
  }else if(!rk.doc){
@@ -2777,7 +2778,7 @@ function rkCard(){
   h+=`<p class="muted" style="margin:0 0 8px">${rk.doc.rows.length}行が入っています。</p>
   <input type="search" id="rkq" placeholder="大学名・学部名（例：東北 農）" value="${esc(rk.q)}" style="width:100%;box-sizing:border-box">
   <div class="wrk" style="margin-top:6px"><label>種別<select id="rkkind">${opt('','すべて',!rk.kind)}${opt('国','国公立',rk.kind==='国')}${opt('私','私立',rk.kind==='私')}</select></label><label>分野<select id="rkcat">${opt('','すべて',!rk.cat)}${cats.map(c=>opt(c,c,rk.cat===c)).join('')}</select></label></div>
-  <div id="rklist"></div>
+  <div id="rklist" style="max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
   ${rk.bundled?'':'<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末のブラウザの中だけに保存しています。</span><button class="sec sm" type="button" data-rk="del">消す</button></div>'}`;
  }
  if(rk.msg)h+=`<p class="muted" style="color:var(--bad)">${esc(rk.msg)}</p>`;
@@ -2813,6 +2814,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(!t)return;
 });
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='rkq'){rk.q=e.target.value;rk.lim=40;rkDraw();}});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-rk]');if(!b)return;
+ if(b.dataset.rk==='toggle'){rk.open=!rk.open;const c=document.getElementById('rkcard');if(c){c.outerHTML=rkCard();rkDraw();}return;}
  if(b.dataset.rk==='more'){rk.lim+=40;rkDraw();}
  if(b.dataset.rk==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='もう一度押すと消します';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='消す';}},4000);return;}try{await RKDB.del();}catch(x){}rk.doc=null;rk.q='';rk.kind='';rk.cat='';rk.msg='';const c=document.getElementById('rkcard');if(c)c.outerHTML=rkCard();}
 });
