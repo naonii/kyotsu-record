@@ -509,7 +509,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-7（検索欄の例を削除）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-8（検索欄の例を一般的な表記に）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2917,7 +2917,7 @@ function drawWish(){
  <div id="wstat">${wishStat()}</div>
  <div class="wscroll" id="wscroll"><div id="wres">${wishResults()}</div>
  <div style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><b>リストにない学校を自分で書く</b>
- <div class="scrow"><input type="text" id="wfree" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wfree-x" placeholder="大学名・学部名" style="flex:1;font-size:16px;padding:8px"><button class="sec" type="button" data-w="addfree">追加</button></div></div></div></div>`;
+ <div class="scrow"><input type="text" id="wfree" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wfree-x" placeholder="例：○○大学 △△学部" style="flex:1;font-size:16px;padding:8px"><button class="sec" type="button" data-w="addfree">追加</button></div></div></div></div>`;
  wishFit();
 }
 document.addEventListener('click',e=>{
