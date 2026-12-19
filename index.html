@@ -509,7 +509,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-6（ランキング表の欄を折りたたみ式に）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-7（検索欄の例を削除）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2776,7 +2776,7 @@ function rkCard(){
  }else{
   const cats=[...new Set(rk.doc.rows.map(r=>r[1]))];
   h+=`<p class="muted" style="margin:0 0 8px">${rk.doc.rows.length}行が入っています。</p>
-  <input type="search" id="rkq" placeholder="大学名・学部名（例：東北 農）" value="${esc(rk.q)}" style="width:100%;box-sizing:border-box">
+  <input type="search" id="rkq" placeholder="大学名・学部名" value="${esc(rk.q)}" style="width:100%;box-sizing:border-box">
   <div class="wrk" style="margin-top:6px"><label>種別<select id="rkkind">${opt('','すべて',!rk.kind)}${opt('国','国公立',rk.kind==='国')}${opt('私','私立',rk.kind==='私')}</select></label><label>分野<select id="rkcat">${opt('','すべて',!rk.cat)}${cats.map(c=>opt(c,c,rk.cat===c)).join('')}</select></label></div>
   <div id="rklist" style="max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
   ${rk.bundled?'':'<div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末のブラウザの中だけに保存しています。</span><button class="sec sm" type="button" data-rk="del">消す</button></div>'}`;
@@ -2910,14 +2910,14 @@ function drawWish(){
  <div class="wrow"><i>文理</i><button type="button" class="wch${wq.b==='b'?' on':''}" data-w="bun" data-v="b">文系</button><button type="button" class="wch${wq.b==='r'?' on':''}" data-w="bun" data-v="r">理系</button><button type="button" class="wch${wq.b===''?' on':''}" data-w="bun" data-v="">すべて</button></div>
  <div class="wrow"><i>入試</i><button type="button" class="wch${wq.k==='p'?' on':''}" data-w="kind" data-v="p">国公立</button><button type="button" class="wch${wq.k==='v'?' on':''}" data-w="kind" data-v="v">私立（一般）</button><button type="button" class="wch${wq.k==='c'?' on':''}" data-w="kind" data-v="c">私立（共テ利用）</button></div>
  <div class="muted" style="font-size:11px;margin:0 0 4px">文理は学部名で分けた目安です。見つからないときは「すべて」にしてください。</div>
- <input type="search" id="wq" placeholder="大学名・学部・学科（例：○○大 農）" value="${esc(wq.q)}" style="width:100%;font-size:16px;padding:7px 8px;margin:2px 0 4px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wsearch-q" enterkeyhint="search">
+ <input type="search" id="wq" placeholder="大学名・学部・学科" value="${esc(wq.q)}" style="width:100%;font-size:16px;padding:7px 8px;margin:2px 0 4px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wsearch-q" enterkeyhint="search">
  <div class="wrow"><button type="button" class="wopen" data-w="fopen">地区${wq.k==='p'?'・日程':''}で絞る ${wq.fo?'▲':'▼'}</button><button type="button" class="wopen" id="wstb" data-w="sopen">登録中 ${wish.length}/12 ${wq.so?'▲':'▼'}</button></div>
  ${wq.fo?`<div class="g2"><label>地区<select id="wr"><option value="">すべて</option>${rs.map((x,i)=>opt(i,x,wq.r!==''&&+wq.r===i)).join('')}</select></label>
  ${wq.k==='p'?`<label>日程<select id="wd"><option value="">すべて</option>${[['前','前期日程'],['中','中期日程'],['後','後期日程'],['別','別日程']].map(x=>opt(x[0],x[1],wq.d===x[0])).join('')}</select></label>`:'<span></span>'}</div>`:''}
  <div id="wstat">${wishStat()}</div>
  <div class="wscroll" id="wscroll"><div id="wres">${wishResults()}</div>
  <div style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><b>リストにない学校を自分で書く</b>
- <div class="scrow"><input type="text" id="wfree" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wfree-x" placeholder="例：○○大学 △△学部" style="flex:1;font-size:16px;padding:8px"><button class="sec" type="button" data-w="addfree">追加</button></div></div></div></div>`;
+ <div class="scrow"><input type="text" id="wfree" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="wfree-x" placeholder="大学名・学部名" style="flex:1;font-size:16px;padding:8px"><button class="sec" type="button" data-w="addfree">追加</button></div></div></div></div>`;
  wishFit();
 }
 document.addEventListener('click',e=>{
