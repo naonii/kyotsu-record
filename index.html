@@ -509,7 +509,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-1（志望校ごとのランキング表メモ欄）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.19-2（ランキング表を読み込んで検索）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2746,6 +2746,70 @@ function wishGap(norm){
  const d=Math.round((norm-wish[i].r)*10)/10;
  return `<div class="muted" style="font-size:12px;margin-top:2px">第${i+1}志望ボーダー${wish[i].r}%：<b style="color:${d>=0?'#16a34a':'#dc2626'}">${d>=0?'+':''}${f1(d)}</b></div>`;
 }
+
+/* ---------- ランキング表（読み込んだファイルは、この端末のブラウザ内だけに保存。送信・同期はしない） ---------- */
+const RKDB={open(){return new Promise((ok,ng)=>{try{const q=indexedDB.open('kyotsu-rk',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>ng(q.error);}catch(e){ng(e);}});},
+ async get(){const d=await this.open();return new Promise((ok,ng)=>{const r=d.transaction('kv').objectStore('kv').get('rk');r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ng(r.error);});},
+ async set(v){const d=await this.open();return new Promise((ok,ng)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,'rk');t.oncomplete=()=>ok();t.onerror=()=>ng(t.error);});},
+ async del(){const d=await this.open();return new Promise((ok,ng)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete('rk');t.oncomplete=()=>ok();t.onerror=()=>ng(t.error);});}};
+let rk={doc:null,q:'',kind:'',cat:'',lim:40,msg:'',ready:false};
+function rkCheck(o){
+ if(!o||o.v!==1||!Array.isArray(o.rows))throw new Error('このアプリ用のランキング表ファイルではありません');
+ if(o.rows.length>30000)throw new Error('行数が多すぎます');
+ const S=x=>typeof x==='string'?x.slice(0,120):'',N=x=>typeof x==='number'&&isFinite(x)?x:null;
+ const rows=[];
+ o.rows.forEach(r=>{if(!Array.isArray(r)||r.length<9)return;const k=r[0]==='国'||r[0]==='私'?r[0]:null;if(!k)return;
+  rows.push([k,S(r[1]),S(r[2]),S(r[3]),S(r[4]),S(r[5]),N(r[6]),N(r[7]),S(r[8]||'').slice(0,10)||null]);});
+ if(!rows.length)throw new Error('読み込める行がありませんでした');
+ return {v:1,src:S(o.src).slice(0,300),rows};
+}
+function rkCard(){
+ let h=`<div class="card" id="rkcard"><h2>ランキング表（河合塾）を検索</h2>`;
+ if(!rk.doc){
+  h+=`<p class="muted" style="margin:0 0 8px">河合塾のランキング表のデータは、このアプリには入っていません。ファイル（ranking2027.json）を読み込むと、大学名・学部名で検索できます。</p>
+  <label class="pri" style="display:block;text-align:center;cursor:pointer">ファイルを読み込む<input type="file" id="rkfile" accept=".json,application/json" hidden></label>`;
+ }else{
+  const cats=[...new Set(rk.doc.rows.map(r=>r[1]))];
+  h+=`<p class="muted" style="margin:0 0 8px">${rk.doc.rows.length}行を読み込み済みです。</p>
+  <input type="search" id="rkq" placeholder="大学名・学部名（例：東北 農）" value="${esc(rk.q)}" style="width:100%;box-sizing:border-box">
+  <div class="wrk" style="margin-top:6px"><label>種別<select id="rkkind">${opt('','すべて',!rk.kind)}${opt('国','国公立',rk.kind==='国')}${opt('私','私立',rk.kind==='私')}</select></label><label>分野<select id="rkcat">${opt('','すべて',!rk.cat)}${cats.map(c=>opt(c,c,rk.cat===c)).join('')}</select></label></div>
+  <div id="rklist"></div>
+  <div class="scrow" style="margin-top:8px"><span class="muted" style="font-size:12px">この端末のブラウザの中だけに保存しています。</span><button class="sec sm" type="button" data-rk="del">消す</button></div>`;
+ }
+ if(rk.msg)h+=`<p class="muted" style="color:var(--bad)">${esc(rk.msg)}</p>`;
+ h+=`<p class="muted" style="font-size:12px">読み込んだデータは、サーバーやGitHubには送らず、ログインしても同期されません（別の端末で使うには、その端末でもファイルを読み込みます）。</p></div>`;
+ return h;
+}
+function rkDraw(){
+ const el=document.getElementById('rklist');if(!el||!rk.doc)return;
+ const toks=rk.q.replace(/[\s　]+/g,' ').trim().toLowerCase().split(' ').filter(Boolean);
+ let L=rk.doc.rows.filter(r=>(!rk.kind||r[0]===rk.kind)&&(!rk.cat||r[1]===rk.cat)&&toks.every(t=>(r[4]+r[5]).toLowerCase().includes(t)));
+ L=L.slice().sort((a,b)=>(b[6]||0)-(a[6]||0)||(b[7]||0)-(a[7]||0));
+ const n=L.length;
+ el.innerHTML=(n?L.slice(0,rk.lim).map(r=>{const isK=r[0]==='国';
+  const tags=isK?`<span class="badge">国公立・${esc(r[2])}・${esc(r[3])}日本</span>${r[6]!=null?`<span class="badge">共テ得点率 ${r[6]}%</span>`:''}${r[7]!=null?`<span class="badge">個別 ${f1(r[7])}</span>`:'<span class="badge">個別の数字なし</span>'}`
+   :`<span class="badge">私立・${esc(r[3])}日本</span>${r[7]!=null?`<span class="badge">偏差値 ${f1(r[7])}</span>`:''}${r[8]?`<span class="badge">${esc(r[8])}科目</span>`:''}`;
+  return `<div class="wi" style="margin:6px 0"><div class="wih"><b>${esc(r[4])}</b>　${esc(r[5])}</div><div class="muted wib">${esc(r[1])}　${tags}</div></div>`;}).join(''):'<p class="muted">該当するものがありません。</p>')
+  +(n>rk.lim?`<button class="sec" type="button" data-rk="more" style="width:100%">もっと見る（残り${n-rk.lim}件）</button>`:'')+(n?`<p class="muted" style="font-size:12px;margin:6px 0 0">${n}件が該当。共テ得点率の高い順（私立は偏差値の高い順）です。</p>`:'');
+}
+async function rkInit(){
+ if(!rk.ready){rk.ready=true;try{rk.doc=await RKDB.get();}catch(e){rk.doc=null;}
+  if(rk.doc&&document.getElementById('rkcard')){const c=document.getElementById('rkcard');c.outerHTML=rkCard();}}
+ rkDraw();
+}
+document.addEventListener('change',async e=>{const t=e.target;if(!t)return;
+ if(t.id==='rkfile'&&t.files&&t.files[0]){const f=t.files[0];rk.msg='';
+  try{if(f.size>8e6)throw new Error('ファイルが大きすぎます');const o=rkCheck(JSON.parse(await f.text()));await RKDB.set(o);rk.doc=o;}catch(x){rk.msg='読み込めませんでした：'+(x&&x.message?x.message:'形式が違います');}
+  const c=document.getElementById('rkcard');if(c){c.outerHTML=rkCard();rkDraw();}return;}
+ if(t.id==='rkkind'){rk.kind=t.value;rk.lim=40;rkDraw();}
+ if(t.id==='rkcat'){rk.cat=t.value;rk.lim=40;rkDraw();}
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='rkq'){rk.q=e.target.value;rk.lim=40;rkDraw();}});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-rk]');if(!b)return;
+ if(b.dataset.rk==='more'){rk.lim+=40;rkDraw();}
+ if(b.dataset.rk==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='もう一度押すと消します';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='消す';}},4000);return;}try{await RKDB.del();}catch(x){}rk.doc=null;rk.q='';rk.kind='';rk.cat='';rk.msg='';const c=document.getElementById('rkcard');if(c)c.outerHTML=rkCard();}
+});
+
 let goalWish=0;
 function gapCard(pick){
  const ws=wish.map((w,i)=>({w,i})).filter(x=>wBorder(x.w));
@@ -3297,10 +3361,11 @@ function renderGoal(){
  else h+='<p class="muted">記録がまだありません。</p>';
  h+='<p class="muted">標準配点（国200・地公100・数200・理200・外200・情50）で計算した目安です。大学ごとの配点・必要科目は違うので、出願前に入学者選抜要項で確認してください（志望校の満点は、河合塾の表の満点を使っています）。</p></div>';
  const std0=n?{got,mx,n,tot:nOn}:null;
- h=wishCard(std0)+gapAll(pick,std0)+gapCard(pick)+h;
+ h=wishCard(std0)+gapAll(pick,std0)+gapCard(pick)+rkCard()+h;
  /* math-based others */
  const a=pick.IA.x,b=pick.IIBC.x;
  $('#v-goal').innerHTML=h;
+ try{rkInit();}catch(e){}
  document.querySelectorAll('[data-g]').forEach(el=>el.onchange=e=>{goalSel[el.dataset.g]=e.target.value;renderGoal();});
 }
 function renderAll(){renderHist();renderAna();renderGoal();try{renderPool();}catch(e){}try{wrapTables();}catch(e){}}
