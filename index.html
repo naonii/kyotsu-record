@@ -509,7 +509,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.20-1（公共，政治・経済の解答用紙を写真で読み取り）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.20-2（公共，政治・経済の写真採点を数学と同じ表示に）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -1967,7 +1967,7 @@ function entResult(){
 function drawEnt(){
  const ov=document.getElementById('entov'),k=keyN(cur);
  const sbn=cur.subject==='JO'?'情報Ⅰ':(cur.course==='old'&&OLDNM[cur.subject]?OLDNM[cur.subject]+'（旧課程）':SUBJ[cur.subject]);
- let h=`<div class="scbox"><div class="scrow"><b>${ICO.pen}番号を入力して採点</b><button class="sec sm" data-en="close" type="button">閉じる</button></div>
+ let h=`<div class="scbox"><div class="scrow"><b>${ent.photo?ICO.cam+'解答用紙の写真で採点':ICO.pen+'番号を入力して採点'}</b><button class="sec sm" data-en="close" type="button">閉じる</button></div>
  <p class="muted">${esc(sbn)}・${esc(setLabel(cur))}。正解表：${esc(k.src)}</p>`;
  if(ent.phase==='in'){
   const EI=elInfo();
@@ -1988,16 +1988,18 @@ function drawEnt(){
   h+=`<div class="scrow" style="margin-top:8px"><button class="sec" type="button" data-en="clear">入力を消す</button><button class="pri" type="button" data-en="grade">採点する</button></div>`;
  }else{
   const res=entResult();let tot=0;const EB=elBlock(res,ent,'ent'),ELS=elInfo().secs;
-  h+=`<p class="muted">採点結果です。間違えた所は正解を表示します。入力ミスなら「入力に戻る」で直せます。</p>`+EB.h;
+  h+=(ent.photo?`<p class="muted">読み取り結果を確認してください。<b>⚠の設問は読み取りに自信がない所</b>です。用紙と見比べて、違っていたら入力欄を直すと採点が更新されます。</p>${ent.ps&&ent.ps.pre?`<details><summary>読み取り位置の確認画像（緑＝読み取った塗り／橙＝要確認）</summary><img src="${ent.ps.pre}" style="width:100%;margin:8px 0;border:1px solid var(--line,#ddd);border-radius:8px" alt=""></details>`:''}`:`<p class="muted">採点結果です。間違えた所は正解を表示します。入力ミスなら「入力に戻る」で直せます。</p>`)+EB.h;
   Object.keys(k.q).forEach(q=>{
    const r=res[q];
    if(!r){h+=`<div class="scq"><b>${secNm(q)}</b> <span class="muted">入力なし（未解答・未選択として扱います）</span></div>`;return;}
    if(EB.use&&ELS.includes(q)&&!EB.use.includes(q)){h+=`<div class="scq"><b>${secNm(q)}　${r.sc} / ${r.mx}点</b> <span class="muted">選んでいない問題なので、得点に入れません</span></div>`;return;}
    tot+=r.sc;
-   const bad=r.det.filter(d=>!d.ok);
+   const PH=!!ent.photo,flN=d=>PH&&d.g.n.some(n=>ent.fl&&ent.fl[n]);
+   const bad=r.det.filter(d=>!d.ok||flN(d));
+   const edit=d=>PH?d.g.n.map(n=>`<label>読み取り<input type="text" inputmode="numeric" data-en="pedit" data-q="${q}" data-n="${esc(String(n))}" value="${esc((ent.marks[q]||{})[n]||'')}" maxlength="1" style="width:2.2em"></label>`).join(''):'';
    h+=`<div class="scq"><b>${secNm(q)}　${r.sc} / ${r.mx}点${ELS.includes(q)?'（選択）':''}</b>`+(bad.length?bad.map(d=>{
     const nt=noteN(d.g);
-    return `<div class="scit ng"><span class="mk">${d.s?'△':'×'}</span><span class="kn">${esc(d.g.n.join('・'))}</span><span>あなた：${esc(d.v.map(x=>x||'空').join('・'))}</span><span class="muted">正解 ${esc(expN(d.g))}（${d.g.p}点${nt?'・'+esc(nt):''}${d.s?'・今回'+d.s+'点':''}）</span></div>`;}).join(''):'<p class="muted" style="margin:4px 0">すべて正解</p>')+`<div class="muted">正解 ${r.det.filter(d=>d.ok).length} / ${r.det.length} 設問</div></div>`;
+    return `<div class="scit ${d.ok?'ok':'ng'}"><span class="mk">${d.ok?'○':(d.s?'△':'×')}${flN(d)?'⚠':''}</span><span class="kn">${esc(d.g.n.join('・'))}</span>${PH?edit(d):`<span>あなた：${esc(d.v.map(x=>x||'空').join('・'))}</span>`}<span class="muted">正解 ${esc(expN(d.g))}（${d.g.p}点${nt?'・'+esc(nt):''}${d.s?'・今回'+d.s+'点':''}）</span></div>`;}).join(''):'<p class="muted" style="margin:4px 0">すべて正解</p>')+`<div class="muted">正解 ${r.det.filter(d=>d.ok).length} / ${r.det.length} 設問</div></div>`;
   });
   h+=`<div class="scrow" style="margin-top:8px"><b>合計 ${tot}点</b><span class="muted">（入力した大問のみ）</span></div>
   <div class="scrow"><button class="sec" type="button" data-en="back">入力に戻る</button><button class="pri" type="button" data-en="apply"${EB.ok?'':' disabled'}>この得点を記録に入れる</button></div>`;
@@ -2025,11 +2027,15 @@ async function entPhoto(file){
    if(row.cs.length===1){m[n]=String(row.cs[0]);got++;}else{m[n]='';if(row.cs.length)warn.push(n+'番（複数マーク）');else none++;}
    if(row.flag&&row.cs.length===1)warn.push(n+'番');
   }));});
+  ent.fl={};Object.keys(k.q).forEach(q=>k.q[q].forEach(g=>g.n.forEach(n=>{const row=r.rows[n-1];if(row&&(row.cs.length>1||(row.flag&&row.cs.length===1)))ent.fl[n]=true;})));
+  ent.photo=true;
   ent.ps={pre:r.preview,warn,note:`読み取り結果を入力欄に入れました（マークあり${got}問・マークなし${none}問）。`};
- }catch(e){ent.ps={err:'読み取りに失敗しました：'+(e&&e.message?e.message:'もう一度試してください')};}
+  if(ent.auto){ent.phase='res';ent.auto=false;}
+ }catch(e){ent.ps={err:'読み取りに失敗しました：'+(e&&e.message?e.message:'もう一度試してください')};ent.auto=false;}
  drawEnt();
 }
-document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.en==='photo'&&el.files&&el.files[0])entPhoto(el.files[0]);});
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.en==='pedit'&&ent){const v=normA(el.value).slice(0,1);(ent.marks[el.dataset.q]=ent.marks[el.dataset.q]||{})[el.dataset.n]=v;if(ent.fl)delete ent.fl[el.dataset.n];const sc=document.querySelector('#entov .scbox'),top=sc?sc.scrollTop:0;setTimeout(()=>{drawEnt();const s2=document.querySelector('#entov .scbox');if(s2)s2.scrollTop=top;},0);return;}
+ if(el&&el.dataset&&el.dataset.en==='photo'&&el.files&&el.files[0])entPhoto(el.files[0]);});
 function applyEnt(){
  const res=entResult();
  elApply(res,ent.sel);
@@ -2037,6 +2043,8 @@ function applyEnt(){
  closeEnt();renderForm();toast('得点を入れました。保存すると、解答も残ります（履歴の「解答・復習」で見返せます）');
 }
 document.addEventListener('click',e=>{
+ const pp=e.target.closest&&e.target.closest('[data-act=pephoto]');
+ if(pp){openEnt();ent.auto=true;ent.photo=false;ent.ps=null;ent.fl={};drawEnt();const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{if(inp.files&&inp.files[0])entPhoto(inp.files[0]);else ent.auto=false;};inp.click();return;}
  const a=e.target.closest&&e.target.closest('[data-act=ent]');if(a){openEnt();return;}
  const b=e.target.closest&&e.target.closest('button[data-en]');if(!b)return;const v=b.dataset.en;
  if(v==='close')closeEnt();
@@ -2094,6 +2102,7 @@ function renderForm(){
  <div class="fl" style="margin-top:8px"><span>空欄のまま出した解答欄の数</span>${pk('s','blanks',s.blanks)}</div>
  <p class="muted" style="margin:8px 0 0">数学の目標時間と打ち切り時刻は、紙「得点力の作り方」のタイムテーブル（資料タブ）です。数学以外の目標時間は配点に比例した初期値です。各大問の「解く順」を入れると、その順で打ち切り時刻を計算します。</p></div>`}`;
  h+=keyOf(s)?`<div class="card"><button class="pri" type="button" data-act="scan" style="width:100%">${ICO.cam}解答用紙の写真で採点する</button><p class="muted" style="margin:8px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。</p></div>`:'';
+ h+=(keyN(s)&&s.subject==='PE')?`<div class="card"><button class="pri" type="button" data-act="pephoto" style="width:100%">${ICO.cam}解答用紙の写真で採点する</button><p class="muted" style="margin:8px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。地理歴史・公民の解答用紙を、横向きに撮ってください。</p></div>`:'';
  h+=keyN(s)?`<div class="card"><button class="pri" type="button" data-act="ent" style="width:100%">${ICO.pen}番号を入力して採点する</button><p class="muted" style="margin:8px 0 0">マークした番号を入力すると、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。数学は、ア・イ…の解答欄ごとに数字（−は「-」、選択肢はa〜d）を入れます。</p></div>`:'';
  h+=`<div class="card" style="padding:8px 16px"><b><span class="stp">2</span>大問ごとに記録</b><span class="muted"> ／ 得点と所要時間は数字を回して決定</span></div>`;
  s.rows.forEach((r,i)=>{
