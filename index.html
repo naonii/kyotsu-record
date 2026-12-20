@@ -256,6 +256,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <style>.g2>*,.g3>*,.g4>*{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block;text-align:left;height:40px}select{max-width:100%;box-sizing:border-box}</style>
 <style>.ico{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:8px;flex:none}#setbtn .ico,#helpbtn .ico{margin:0;width:20px;height:20px;vertical-align:middle}#setbtn{display:grid;place-items:center}#acctbtn{display:inline-flex;align-items:center;gap:4px}#acctbtn .ico{width:14px;height:14px;margin:0}.tfin svg{display:block;opacity:.85}.card h2{margin:0 0 8px}.card h3{margin:16px 0 8px}</style>
 <style>@media (prefers-color-scheme:dark){button.pri,#acctbtn{color:#0b1220}.ab-logo svg{stroke:#0b1220}}</style>
+<style id="rvfl">.rvflash{animation:rvfl 1.8s ease}@keyframes rvfl{0%,60%{background:#fef9c3}100%{background:transparent}}</style>
 <style id="rkcss">.wrk{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.wrk label{flex:1 1 130px;font-size:12px;color:var(--sub)}.wrk input{width:100%;box-sizing:border-box}</style>
 <style id="dsg">
 .ab-name{white-space:nowrap}
@@ -509,7 +510,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.20-2（公共，政治・経済の写真採点を数学と同じ表示に）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.20-3（履歴の内訳と解答・復習をつなぐ）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -2281,7 +2282,7 @@ function renderHist(){
   s.rows.forEach(r=>{
    if(!(s.mode==='part'||!r.el||r.chosen)&&!isNum(r.score))return;
    const t=effTarget(s,r),nat=s.setId==='R8H'&&NAT[s.subject]?NAT[s.subject][r.sec]:null;
-   h+=`<tr><td>${esc(rowLabel(r))}</td><td>${esc(r.tag)}</td><td>${isNum(r.score)?esc(r.score)+'/'+r.pts:'—'}${nat!=null?'<div class="muted">全国'+nat+'%</div>':''}</td><td>${isNum(r.min)?esc(r.min)+'/'+f1(t)+'分':'—'}</td><td>${r.cause?esc(causeKeys(r.cause).map(k=>CCIRC[k]||k).join(''))+(r.csub?'（'+esc(r.csub)+'）':''):''}${r.guess?' G':''}${r.memo?'<div class="muted">'+esc(r.memo)+'</div>':''}</td><td>${isNum(r.score)&&r.pts-(+r.score)>0?`<label class="rvc"><input type="checkbox" data-rv="${esc(s.id)}" data-ri="${s.rows.indexOf(r)}"${r.rev?' checked':''}><span>済</span></label>`:'—'}</td></tr>`;});
+   h+=`<tr><td>${rvHas(s)&&rvItems(s).some(i=>String(i.q)===String(r.sec))?`<button type="button" class="sec sm" data-act="rev" data-id="${esc(s.id)}" data-sec="${esc(String(r.sec))}" style="padding:2px 8px">${esc(rowLabel(r))} ›</button>`:esc(rowLabel(r))}</td><td>${esc(r.tag)}</td><td>${isNum(r.score)?esc(r.score)+'/'+r.pts:'—'}${nat!=null?'<div class="muted">全国'+nat+'%</div>':''}</td><td>${isNum(r.min)?esc(r.min)+'/'+f1(t)+'分':'—'}</td><td>${r.cause?esc(causeKeys(r.cause).map(k=>CCIRC[k]||k).join(''))+(r.csub?'（'+esc(r.csub)+'）':''):''}${r.guess?' G':''}${r.memo?'<div class="muted">'+esc(r.memo)+'</div>':''}</td><td>${isNum(r.score)&&r.pts-(+r.score)>0?`<label class="rvc"><input type="checkbox" data-rv="${esc(s.id)}" data-ri="${s.rows.indexOf(r)}"${r.rev?' checked':''}><span>済</span></label>`:'—'}</td></tr>`;});
   h+=`</table></div>${s.note?'<p class="muted">'+esc(s.note)+'</p>':''}</details>
   <div style="display:flex;gap:8px;margin-top:8px">${rvHas(s)?`<button class="sec" data-act="rev" data-id="${esc(s.id)}">解答・復習</button>`:''}<button class="sec" data-act="edit" data-id="${esc(s.id)}">編集</button><button class="sec" data-act="redo" data-id="${esc(s.id)}">解き直し</button><button class="sec danger" data-act="del" data-id="${esc(s.id)}">削除</button></div></div>`;
  });
@@ -2337,11 +2338,12 @@ function rvItemH(it,head){
  <textarea data-rvm rows="2" maxlength="600" placeholder="解説・解き方メモ（解説書などを読んで分かったことを自分の言葉で）">${esc(st.m||'')}</textarea></details></div>`;
 }
 function rvOv(){let ov=document.getElementById('revov');if(!ov){ov=document.createElement('div');ov.id='revov';document.body.appendChild(ov);}return ov;}
-function openRev(mode,sid){
- rev.mode=mode;rev.sid=sid||'';rev.lim=40;rev.q='';
+function openRev(mode,sid,sec){
+ rev.mode=mode;rev.sid=sid||'';rev.lim=40;rev.q='';rev.sec=sec||'';
  if(mode==='all'){rev.flt='open';}else rev.flt='all';
  const ov=rvOv();ov.hidden=false;document.body.style.overflow='hidden';drawRev();
- const b=ov.querySelector('.scbox');if(b)b.scrollTop=0;
+  const b=ov.querySelector('.scbox');if(b)b.scrollTop=0;
+ if(mode==='one'&&rev.sec){const t=ov.querySelector('[data-qsec="'+String(rev.sec).replace(/"/g,'')+'"]');if(t){t.scrollIntoView({block:'start'});t.classList.add('rvflash');setTimeout(()=>t.classList.remove('rvflash'),1800);}}
 }
 function closeRev(){rvFlush();const ov=document.getElementById('revov');if(ov)ov.hidden=true;document.body.style.overflow='';renderHist();}
 function rvChips(list,flt){return `<div class="chips wrap" style="margin:8px 0">${list.map(([v,l])=>`<button type="button" class="chip${flt===v?' on':''}" data-rvc="${v}">${esc(l)}</button>`).join('')}</div>`;}
@@ -2367,7 +2369,9 @@ function drawRev(){
   if(!sh.length)h+=`<p class="muted" style="margin:12px 0">${rev.flt==='all'?'表示できる設問がありません。':'この条件に合う設問はありません。'}</p>`;
   qs.forEach(q=>{
    const L=sh.filter(i=>i.q===q),tot=L.reduce((a,i)=>a+i.d.s,0),mx=all.filter(i=>i.q===q).reduce((a,i)=>a+i.g.p,0);
-   h+=`<div class="scq"><b>${esc(secNmS(s,q))}　${all.filter(i=>i.q===q).reduce((a,i)=>a+i.d.s,0)} / ${mx}点</b>${L.map(i=>rvItemH(i,'')).join('')}</div>`;
+   const row=s.rows.find(r=>String(r.sec)===String(q)),ri=row?s.rows.indexOf(row):-1;
+   const lost=row&&isNum(row.score)&&row.pts-(+row.score)>0;
+   h+=`<div class="scq" data-qsec="${esc(String(q))}"><div class="scrow" style="margin:0"><b>${esc(secNmS(s,q))}　${all.filter(i=>i.q===q).reduce((a,i)=>a+i.d.s,0)} / ${mx}点</b>${lost?`<label class="rvc"><input type="checkbox" data-rv="${esc(s.id)}" data-ri="${ri}"${row.rev?' checked':''}><span>この大問を見直した</span></label>`:''}</div>${row&&(row.tag&&row.tag!==UNSET||row.cause||isNum(row.min)||row.memo)?`<div class="muted" style="margin:2px 0 4px">${row.tag&&row.tag!==UNSET?esc(row.tag):''}${isNum(row.min)?'　'+esc(row.min)+'分':''}${row.cause?'　失点原因：'+esc(causeKeys(row.cause).map(k=>CCIRC[k]||k).join('')):''}${row.memo?'　'+esc(row.memo):''}</div>`:''}${L.map(i=>rvItemH(i,'')).join('')}</div>`;
   });
   h+=rvNote+`<div class="scrow" style="margin-top:12px"><button class="sec" type="button" data-rv2="edit" data-sid="${esc(s.id)}">この記録を編集</button></div></div>`;
  }else{
@@ -2416,7 +2420,7 @@ let rvTimer=null,rvPend=null;
 function rvFlush(){if(rvTimer){clearTimeout(rvTimer);rvTimer=null;}if(rvPend){const p=rvPend;rvPend=null;rvSave(p.sid,p.key,{m:p.m});}}
 document.addEventListener('click',e=>{
  const c=e.target.closest&&e.target.closest('[data-rvc],[data-rvs],[data-rv2],[data-act=rev],[data-act=revall]');if(!c)return;
- if(c.dataset.act==='rev'){openRev('one',c.dataset.id);return;}
+ if(c.dataset.act==='rev'){openRev('one',c.dataset.id,c.dataset.sec);return;}
  if(c.dataset.act==='revall'){openRev('all');return;}
  if(c.dataset.rvc){rvFlush();rev.flt=c.dataset.rvc;rev.lim=40;drawRev();return;}
  if(c.dataset.rvs){rvFlush();rev.sbj=c.dataset.rvs;rev.lim=40;drawRev();return;}
