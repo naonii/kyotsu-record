@@ -510,7 +510,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.20-3（履歴の内訳と解答・復習をつなぐ）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.21-1（数学ⅠAの解答用紙の写真採点に対応）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -1608,7 +1608,7 @@ function gradeQ(items,marks){
 const answered=m=>Object.values(m||{}).some(v=>normMark(v)!=='');
 /* ---------- マークシート画像認識（端末内で処理・AI不使用） ---------- */
 const CVR=(()=>{
- const COLS=['-','0','1','2','3','4','5','6','7','8','9','a','b','c','d'];
+ const LAYOUT={15:['-','0','1','2','3','4','5','6','7','8','9','a','b','c','d'],12:['-','±','0','1','2','3','4','5','6','7','8','9']};
  const sm=(a,k)=>{const n=a.length,P=new Float64Array(n+1);for(let i=0;i<n;i++)P[i+1]=P[i]+a[i];const o=new Float64Array(n),h=(k-1)>>1;
   for(let i=0;i<n;i++){const hi=Math.min(n-1,i+h),lo=Math.max(0,i+h-(k-1));o[i]=hi>=lo?(P[hi+1]-P[lo])/k:0;}return o;};
  const perc=(a,p)=>{const s=Float64Array.from(a).sort(),x=(s.length-1)*p/100,i=Math.floor(x),f=x-i;return i+1<s.length?s[i]*(1-f)+s[i+1]*f:s[i];};
@@ -1656,8 +1656,7 @@ const CVR=(()=>{
   const w=Math.round(bm.width*s),h=Math.round(bm.height*s),c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(bm,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);
   for(let i=0;i<w*h;i++)g[i]=d[i*4];return {g,w,h};}
- const latt=(last,p,c)=>{const o=[];for(let k=0;k<15;k++)o.push(last-(14-k)*p+c*p*(14-k)*(14-k)/14);return o;};
- async function read(file,nboxIn){
+ async function read(file,nboxIn,ncIn,nb2In){
   const {g,w:W,h:H}=await load(file);
   let D=darkmask(g,W,H);const ang=bestSkew(D,W,H);
   const g2=rotGray(g,W,H,ang,255);D=darkmask(g2,W,H);
@@ -1670,20 +1669,21 @@ const CVR=(()=>{
   const dxs=sm(colSum,9),thr=0.35*perc(dxs,90);
   let runs=runsOf(Array.from(dxs,v=>v>thr)).sort((a,b)=>b[0]-a[0]);
   let nbox=nboxIn;
-  if(!nbox){const big=runs.slice(0,4).filter(r=>r[0]>=0.18*W).length;nbox=big>=4?4:3;}
+  if(!nbox){if(nb2In===2){const t3=runs.slice(0,3);nbox=t3.length>=3&&t3[2][0]>=0.75*t3[0][0]?3:2;}else{const big=runs.slice(0,4).filter(r=>r[0]>=0.18*W).length;nbox=big>=4?4:3;}}
   runs=runs.slice(0,nbox).sort((a,b)=>a[1]-b[1]);
   if(runs.length<nbox)throw new Error('解答欄の枠を見つけられませんでした');
   const pxs=sm(colSum,15),pxl=sm(pxs,60),px=pxs.map((v,i)=>Math.max(v-pxl[i],0));
-  const outBoxes=[];
   const blobs=blobsOf(D,W,H);
+  const analyze=nc=>{const outBoxes=[];let tot=0,eS=0,eN=0;const CL=LAYOUT[nc];
+  const latt=(last,p,c)=>{const o=[];for(let k=0;k<nc;k++)o.push(last-(nc-1-k)*p+c*p*(nc-1-k)*(nc-1-k)/(nc-1));return o;};
   for(const [,xa,xb] of runs){
    // last は xb 基準の範囲で探索
    let best=null;
-   for(let p=0.0100*W;p<0.0150*W;p+=0.2)for(let last=xb-1.6*p;last<xb-0.1*p;last+=1)for(let c=-0.10;c<=0.1001;c+=0.02){
-    let sc=0,ok=true;for(let k=0;k<15;k++){const i=Math.floor(last-(14-k)*p+c*p*(14-k)*(14-k)/14);if(i<0||i>=W){ok=false;break;}sc+=px[i];}
+   for(let p=0.0090*W;p<0.0170*W;p+=0.2)for(let last=xb-1.6*p;last<xb-0.1*p;last+=1)for(let c=-0.10;c<=0.1001;c+=0.02){
+    let sc=0,ok=true;for(let k=0;k<nc;k++){const i=Math.floor(last-(nc-1-k)*p+c*p*(nc-1-k)*(nc-1-k)/(nc-1));if(i<0||i>=W){ok=false;break;}sc+=px[i];}if(ok&&last-(nc-1)*p<xa-0.6*p)ok=false;
     if(ok&&(!best||sc>best[0]))best=[sc,last,p,c];}
-   if(!best)throw new Error('解答欄の列を検出できませんでした');const [,last,p0,c0]=best;const xs=latt(last,p0,c0);
-   const x0=Math.trunc(xs[0]-p0/2),x1=Math.trunc(xs[14]+p0/2);
+   if(!best)throw new Error('解答欄の列を検出できませんでした');const [bsc,last,p0,c0]=best;tot+=bsc/nc;const xs=latt(last,p0,c0);
+   const x0=Math.trunc(xs[0]-p0/2),x1=Math.trunc(xs[nc-1]+p0/2);
    const rowS=new Float64Array(H);for(let y=0;y<H;y++){let t=0;for(let x=x0;x<x1;x++)t+=D[y*W+x];rowS[y]=t;}
    const dd=sm(rowS,9),thr2=0.35*perc(dd,90);
    const rr=runsOf(Array.from(dd,v=>v>thr2)).sort((a,b)=>b[0]-a[0])[0];const B=rr[2],T0=rr[1];
@@ -1705,38 +1705,42 @@ const CVR=(()=>{
     const cs=new Float64Array(xhi-xlo);for(let y=yA;y<yB;y++)for(let x=xlo;x<xhi;x++)cs[x-xlo]+=D[y*W+x];
     const a=sm(cs,15),b=sm(a,60),pp=a.map((v,i)=>Math.max(v-b[i],0));
     let bst=null;
-    for(let p=0.92*p0;p<1.08*p0;p+=0.15)for(let l=xs[14]-0.7*p0;l<xs[14]+0.7*p0;l+=1)for(let c=-0.10;c<=0.1001;c+=0.04){
-     let sc=0,ok=true;for(let k=0;k<15;k++){const i=Math.floor(l-(14-k)*p+c*p*(14-k)*(14-k)/14)-xlo;if(i<0||i>=pp.length){ok=false;break;}sc+=pp[i];}
+    for(let p=0.92*p0;p<1.08*p0;p+=0.15)for(let l=xs[nc-1]-0.7*p0;l<xs[nc-1]+0.7*p0;l+=1)for(let c=-0.10;c<=0.1001;c+=0.04){
+     let sc=0,ok=true;for(let k=0;k<nc;k++){const i=Math.floor(l-(nc-1-k)*p+c*p*(nc-1-k)*(nc-1-k)/(nc-1))-xlo;if(i<0||i>=pp.length){ok=false;break;}sc+=pp[i];}
      if(ok&&(!bst||sc>bst[0]))bst=[sc,l,p,c];}
     bands.push([latt(bst[1],bst[2],bst[3]),(ls[bi*10]+ls[bi*10+10])/2]);}
    const lat=cy=>{const ys=bands.map(b=>b[1]);if(cy<=ys[0])return bands[0][0];if(cy>=ys[2])return bands[2][0];const j=cy<ys[1]?0:1,f=(cy-ys[j])/(ys[j+1]-ys[j]);return bands[j][0].map((v,k)=>v*(1-f)+bands[j+1][0][k]*f);};
    const rad=Math.trunc(p0*0.30),rowx=[],fill=[];
    for(let i=0;i<30;i++){const cy=(ls[i]+ls[i+1])/2,xr=lat(cy);rowx.push(xr);const row=[];
-    for(let c=0;c<15;c++){let m=0;for(let dy=-3;dy<=3;dy+=3)for(let dx=-3;dx<=3;dx+=3){const v=box(Math.trunc(xr[c]+dx)-rad,Math.trunc(cy+dy)-rad,Math.trunc(xr[c]+dx)+rad+1,Math.trunc(cy+dy)+rad+1);if(v>m)m=v;}row.push(m);}
+    for(let c=0;c<nc;c++){let m=0;for(let dy=-3;dy<=3;dy+=3)for(let dx=-3;dx<=3;dx+=3){const v=box(Math.trunc(xr[c]+dx)-rad,Math.trunc(cy+dy)-rad,Math.trunc(xr[c]+dx)+rad+1,Math.trunc(cy+dy)+rad+1);if(v>m)m=v;}row.push(m);}
     fill.push(row);}
    // 塗りつぶしの塊（黒丸）
    const bl=Array.from({length:30},()=>[]);
-   for(const [bx,by] of blobs){if(!(xs[0]-0.7*p0<bx&&bx<xs[14]+0.7*p0))continue;let ri=-1;for(let i=0;i<30;i++)if(ls[i]<=by&&by<ls[i+1])ri=i;if(ri<0)continue;
-    const xr=rowx[ri];let ci=0,bd=1e9;for(let c=0;c<15;c++){const d=Math.abs(bx-xr[c]);if(d<bd){bd=d;ci=c;}}bl[ri].push(ci);}
+   for(const [bx,by] of blobs){if(!(xs[0]-0.7*p0<bx&&bx<xs[nc-1]+0.7*p0))continue;let ri=-1;for(let i=0;i<30;i++)if(ls[i]<=by&&by<ls[i+1])ri=i;if(ri<0)continue;
+    const xr=rowx[ri];let ci=0,bd=1e9;for(let c=0;c<nc;c++){const d=Math.abs(bx-xr[c]);if(d<bd){bd=d;ci=c;}}bl[ri].push(ci);eS+=Math.min(bd/p0,0.6);eN++;}
    const marks=[],flags=[],cells=[];
    for(let i=0;i<30;i++){
-    const fc=[];for(let c=0;c<15;c++)if(fill[i][c]>=0.6)fc.push(c);
+    const fc=[];for(let c=0;c<nc;c++)if(fill[i][c]>=0.6)fc.push(c);
     let cs=fc;
     if(fc.length>1){const sup=fc.filter(c=>bl[i].includes(c));cs=sup.length?sup:[fc.reduce((a,c)=>fill[i][c]>fill[i][a]?c:a,fc[0])];}
     if(!cs.length&&bl[i].length)cs=bl[i].slice();
     cs=[...new Set(cs)].sort((a,b)=>a-b);
-    marks.push(cs.map(c=>COLS[c]).join(''));
+    marks.push(cs.map(c=>CL[c]).join(''));
     flags.push((cs.length>1)||(cs.length===1&&(!bl[i].length||!bl[i].includes(cs[0]))));
     cells.push(cs);}
    outBoxes.push({marks,flags,cells,rowx,ls,p:p0,warn:Math.abs(ls[0]-T0)>0.7*pl});
   }
+  return {outBoxes,tot:tot/Math.max(1,runs.length),err:eN?eS/eN:null,n:eN};};
+  let nc=ncIn,res;
+  if(nc)res=analyze(nc);else{const r15=analyze(15),r12=analyze(12);nc=(r15.n>r12.n*1.1)?15:(r12.tot>r15.tot*1.12?12:15);res=nc===12?r12:r15;}
+  const outBoxes=res.outBoxes;
   // 確認用の画像（読み取った位置に印を付ける）
   const sc=Math.min(1,1100/W),cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
   const cx=cv.getContext('2d'),im=cx.createImageData(W,H);
   for(let i=0;i<W*H;i++){im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=g2[i];im.data[i*4+3]=255;}
   const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').putImageData(im,0,0);cx.drawImage(t,0,0,cv.width,cv.height);
   outBoxes.forEach(b=>{for(let i=0;i<30;i++){const cy=(b.ls[i]+b.ls[i+1])/2;b.cells[i].forEach(c=>{cx.beginPath();cx.arc(b.rowx[i][c]*sc,cy*sc,b.p*0.62*sc,0,6.2832);cx.lineWidth=2.5;cx.strokeStyle=b.flags[i]?'#f59e0b':'#16a34a';cx.stroke();});}});
-  return {nbox,boxes:outBoxes.map(b=>({marks:b.marks,flags:b.flags,warn:b.warn})),preview:cv.toDataURL('image/jpeg',0.7)};
+  return {nbox,nc,boxes:outBoxes.map(b=>({marks:b.marks,flags:b.flags,warn:b.warn})),preview:cv.toDataURL('image/jpeg',0.7)};
  }
 
  /* 地理歴史・公民（公共，政治・経済など）の解答用紙：3つの枠×13行×9列 */
@@ -1835,7 +1839,7 @@ function drawScan(){
  if(!have){
   h+=`<p style="margin:8px 0">解答用紙の写真（第1面・第2面）を選んでください。まっすぐ・明るく・用紙全体が入るように撮ると正確です。赤ペンの書き込みがあっても、塗りつぶしだけを読み取ります。</p>
   <label class="fileb">写真を選ぶ／撮る（複数可）<input type="file" accept="image/*" multiple data-sc="files" hidden></label>
-  ${scan.files.map((f,i)=>`<div class="scrow" style="margin:8px 0"><span class="muted">写真${i+1}：</span><select data-sc="face" data-i="${i}"><option value="auto"${scan.faces[i]==='auto'?' selected':''}>面を自動で判定</option><option value="1"${scan.faces[i]==='1'?' selected':''}>第1面（解答欄 1〜3）</option><option value="2"${scan.faces[i]==='2'?' selected':''}>第2面（解答欄 4〜7）</option></select></div>`).join('')}
+  ${scan.files.map((f,i)=>`<div class="scrow" style="margin:8px 0"><span class="muted">写真${i+1}：</span><select data-sc="face" data-i="${i}"><option value="auto"${scan.faces[i]==='auto'?' selected':''}>面を自動で判定</option><option value="1"${scan.faces[i]==='1'?' selected':''}>第1面（解答欄 1〜3）</option><option value="2"${scan.faces[i]==='2'?' selected':''}>第2面（解答欄 4〜${cur.subject==='IA'?5:7}）</option></select></div>`).join('')}
   ${scan.err?`<p class="bad">${esc(scan.err)}</p>`:''}
   <button class="pri" type="button" data-sc="run"${scan.files.length&&!scan.busy?'':' disabled'}>${scan.busy?'読み取り中…（数秒）':'読み取って採点'}</button>
   <p class="muted">写真はこの端末の中だけで解析します（外部やAIには送りません）。正解の判定はこのアプリの正解表で行います。</p>`;
@@ -1872,13 +1876,17 @@ async function runScan(){
  scan.busy=true;scan.err='';scan.warn=[];drawScan();
  try{
   const k=keyOf(cur),marks={},flags={},pre=[],warn=[];
+  const nbc=cur.subject==='IA'?[2,1]:[4],nb2=nbc[0];
   for(let i=0;i<scan.files.length;i++){
    const fc=scan.faces[i]||'auto';
    let r;
-   try{r=await CVR.read(scan.files[i],fc==='1'?3:fc==='2'?4:null);}
+   try{
+    const lay=cur.subject==='IA'?12:cur.subject==='IIBC'?15:null;
+    if(fc==='2'){let er=null;for(const nbx of nbc){try{r=await CVR.read(scan.files[i],nbx,lay,nb2);er=null;break;}catch(e){er=e;}}if(er)throw er;}
+    else r=await CVR.read(scan.files[i],fc==='1'?3:null,lay,nb2);}
    catch(e){throw new Error('写真'+(i+1)+'：'+(e&&e.message?e.message:'読み取れませんでした'));}
    pre.push(r.preview);
-   const face=fc==='auto'?(r.nbox===4?'2':'1'):fc,base=face==='1'?1:4;
+   const face=fc==='auto'?(r.nbox===3&&nb2!==3?'1':(r.nbox===nb2?'2':'1')):fc,base=face==='1'?1:4;
    r.boxes.forEach((bx,bi)=>{
     const q=String(base+bi);if(!k.q[q])return;
     const o={},f={};[...KANA].forEach((c,j)=>{o[c]=normMark(bx.marks[j]);if(bx.flags[j])f[c]=true;});
