@@ -486,7 +486,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 
 <div class="card"><h2>失点原因コード（数学以外の科目）</h2>
 <table><tr><th>K</th><td>知識不足（公式・定理を知らない）</td></tr><tr><th>U</th><td>方針が立たない（理解・発想不足）</td></tr><tr><th>R</th><td>読み違い・条件の見落とし（会話文・誘導を含む）</td></tr><tr><th>C</th><td>計算ミス（符号／約分／写し間違い／展開・因数分解）</td></tr><tr><th>T</th><td>時間切れ（未着手・途中放棄）</td></tr><tr><th>M</th><td>マーク・解答形式ミス（欄ずれ／既約・根号の形／選択肢番号）</td></tr><tr><th>G</th><td>当て推量で正解（得点したが要復習。チェック欄）</td></tr></table>
-<p class="muted">公的な標準分類はなく、塾・予備校の解説に共通する分け方を基に相互排他にしています。</p></div>
+<p class="muted">公的な標準分類はなく、塾・予備校の解説に共通する分け方を基にしています。1つの中問に当てはまる原因が複数あれば、すべて選べます。</p></div>
 
 
 
@@ -510,7 +510,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.21-2（数学の写真採点の行位置の合わせ方を改善）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.26-1（失点の原因を全科目で複数選べるように）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -560,7 +560,7 @@ const CAUSES=[['','なし／未入力'],['K','K 知識不足'],['U','U 方針が
 const MCAUSES=[['1','① 忘れ（経験はあるが思い出せない）'],['2','② 知識不足（知らない）'],['3','③ 計算ミス（通分・有理化・約分・四則）'],['4','④ 計算ルールの間違い（公式の使い間違い含む）'],['5','⑤ 現場対応力・アプローチ不足'],['6','⑥ 捨て問（今の実力では無理）'],['7','⑦ 手を付けられていない']];
 const CLAB=Object.assign(Object.fromEntries(CAUSES),Object.fromEntries(MCAUSES));
 const CCIRC={'1':'①','2':'②','3':'③','4':'④','5':'⑤','6':'⑥','7':'⑦'};
-const causeKeys=c=>!c?[]:(/^[1-7]+$/.test(c)?c.split(''):[c]);
+const causeKeys=c=>!c?[]:(/^([1-7]+|[KURCTM]+)$/.test(c)?c.split(''):[c]);
 const hasCalc=c=>causeKeys(c).some(k=>k==='C'||k==='3');
 const CSUB=['','符号','約分','通分・有理化','写し間違い','展開・因数分解','その他'];
 const IAT=['数と式（集合と命題含む）','図形と計量','2次関数','データの分析','図形の性質','場合の数と確率'];
@@ -2222,7 +2222,7 @@ function renderForm(){
   <div class="sc2${nt?' one':''}"><div class="fl"><span>得点</span>${pk('r','score',r.score).replace('class="pk','class="pk big')}</div>
   ${nt?'':`<div class="fl"><span>所要時間(分)</span>${pk('r','min',r.min).replace('class="pk','class="pk big')}</div>`}</div>
   <div class="loss"></div>
-  <div class="causew" hidden><span class="lab">${isMath(s.subject)?'失点の原因（当てはまるものすべて）':'失点の原因（1つ選ぶ）'}</span><div class="chips wrap" style="margin:0">${(isMath(s.subject)?MCAUSES:CAUSES.filter(c=>c[0])).map(c=>`<button type="button" class="cc" data-cc="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
+  <div class="causew" hidden><span class="lab">失点の原因（当てはまるものすべて）</span><div class="chips wrap" style="margin:0">${(isMath(s.subject)?MCAUSES:CAUSES.filter(c=>c[0])).map(c=>`<button type="button" class="cc" data-cc="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
   <input type="hidden" data-f="cause" value="${esc(r.cause||'')}">
   <label class="chk revw" style="margin-top:8px"><input type="checkbox" data-f="rev"${r.rev?' checked':''}>この間違いを確認した（解説を読んで理解／直し終えた）</label>
   <label class="csubw" style="margin-top:8px">計算ミスの内訳<select data-f="csub">${CSUB.map(c=>opt(c,c||'（選択）',c===r.csub)).join('')}</select></label></div>
@@ -2294,7 +2294,7 @@ document.addEventListener('change',e=>{
  const s=sessions.find(x=>x.id===el.dataset.rv),r=s&&s.rows[+el.dataset.ri];if(!r)return;
  r.rev=el.checked;persist(s);renderHist();renderAna();});
 document.addEventListener('click',e=>{
- const cc=e.target.closest('[data-cc]');if(cc){if(cc.disabled)return;const sel=cc.closest('.row').querySelector('[data-f=cause]');const d=cc.dataset.cc;if(isMath(cur.subject)){const ks=new Set(/^[1-7]+$/.test(sel.value)?sel.value.split(''):[]);ks.has(d)?ks.delete(d):ks.add(d);sel.value=[...ks].sort().join('');}else sel.value=(sel.value===d)?'':d;sel.dispatchEvent(new Event('change',{bubbles:true}));return;}
+ const cc=e.target.closest('[data-cc]');if(cc){if(cc.disabled)return;const sel=cc.closest('.row').querySelector('[data-f=cause]');const d=cc.dataset.cc;{const ks=new Set(causeKeys(sel.value));ks.has(d)?ks.delete(d):ks.add(d);sel.value=[...ks].sort().join('');}sel.dispatchEvent(new Event('change',{bubbles:true}));return;}
  const ch=e.target.closest('[data-chip]');if(ch){if(ch.disabled)return;const sel=document.querySelector('select[data-s='+ch.dataset.chip+']');sel.value=ch.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));return;}
  const hf=e.target.closest('[data-hf]');if(hf){histSubj=hf.dataset.hf;renderHist();return;}
  const pb=e.target.closest('.pk');if(pb){openPk(pb);return;}
@@ -2635,7 +2635,7 @@ function renderAna(){
  h+=ck.length?ck.map(k=>hbar(k==='?'?'原因未入力':CLAB[k],cs[k]/lostAll*100,cs[k]+'点',k==='?')).join(''):'<p class="muted">失点データがありません。</p>';
  if(Object.keys(sub).length)h+=`<p class="muted">計算ミスの内訳：${Object.entries(sub).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v+'点').join('、')}</p>`;
  h+=`</div><div class="card"><h2>間違いの確認（見直し）</h2><p>失点した大問 <b>${revN}</b> 件のうち、確認済み <b>${revD}</b> 件／未確認 <b>${revN-revD}</b> 件</p>${unrev.length?'<div class="sx"><table><tr><th>科目・試験</th><th>大問</th><th>失点</th><th>確認</th></tr>'+unrev.slice().sort((a,b)=>b.lo-a.lo).slice(0,15).map(u=>`<tr><td>${esc(SS[u.s.subject]+' '+setLabel(u.s))}<div class="muted">${esc(u.s.date)}</div></td><td>${esc(rowLabel(u.r))}</td><td>${u.lo}点</td><td><label class="rvc"><input type="checkbox" data-rv="${esc(u.s.id)}" data-ri="${u.s.rows.indexOf(u.r)}"><span>済</span></label></td></tr>`).join('')+'</table></div>'+(unrev.length>15?'<p class="muted">失点の大きい順に15件まで表示</p>':'')+'<p class="muted">確認したら右の「済」にチェックを付けてください（履歴の内訳表からも付けられます）。</p>':(revN?'<p class="ok">失点した大問はすべて確認済みです。</p>':'<p class="muted">失点データがありません。</p>')}</div>`;
- h+=`<div class="card"><p class="muted">当て推量で正解した中問：${guess}件　マーク転記ミスがあった回：${markE}回<br>失点は、各中問の「失点原因」に選んだ原因へ、その中問の失点を全点数ずつ割り当てて集計しています。${multi?'数学で原因を複数選んだ中問は各原因に重ねて数えるため、バーの合計が100%を超えます。':''}</p></div>`;
+ h+=`<div class="card"><p class="muted">当て推量で正解した中問：${guess}件　マーク転記ミスがあった回：${markE}回<br>失点は、各中問の「失点原因」に選んだ原因へ、その中問の失点を全点数ずつ割り当てて集計しています。${multi?'原因を複数選んだ中問は各原因に重ねて数えるため、バーの合計が100%を超えます。':''}</p></div>`;
  /* time */
  const tm={};l.forEach(s=>s.rows.forEach(r=>{if(!isNum(r.min)||!(s.mode==='part'||!r.el||r.chosen))return;const k=SS[s.subject]+' '+rowLabel(r);const d=(+r.min)-effTarget(s,r);(tm[k]=tm[k]||{n:0,over:0,sd:0});tm[k].n++;tm[k].sd+=d;if(d>0)tm[k].over++;}));
  const tmk=Object.keys(tm).sort((a,b)=>tm[b].over/tm[b].n-tm[a].over/tm[a].n);
