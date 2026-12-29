@@ -351,7 +351,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <tr><td>理科（化学・生物など）</td><td>1科目60分（2科目選択は130分で、うち解答120分）</td><td>各100点</td></tr>
 <tr><td>公共，政治・経済</td><td>60分（2科目選択は130分）</td><td>100点</td></tr>
 <tr><td>情報Ⅰ</td><td>60分</td><td>100点</td></tr></table>
-<p class="muted">このアプリでは数学以外の目標時間を「配点に比例した時間」で自動計算します（数学は配布プリントの時刻表）。リスニングは音声が流れる形式のため、所要時間の入力欄を出していません。</p></div>
+<p class="muted">このアプリでは、国語・英語リーディング・物理・化学・情報Ⅰ（新課程）の目標時間は、受験ラボ「共通テストの時間配分」の大問ごとの目安時間（見直し・マーク確認は別枠で、予備時間の設定は反映されません）を使い、それ以外の教科は「配点に比例した時間」で自動計算します（数学は配布プリントの時刻表）。リスニングは音声が流れる形式のため、所要時間の入力欄を出していません。</p></div>
 
 <div class="card"><h2>数学以外の大問構成（配点）</h2>
 <p class="muted">出典：東進などの予備校の整理（二次情報）。大学入試センターの原文で全て確認したものではありません。</p>
@@ -510,7 +510,7 @@ details.fold[open]>*:not(summary){animation:fin .2s ease-out}
 <div class="card" id="subjcard"></div>
 <div class="card" id="wishsum"></div>
 <div class="card" id="setguide"></div>
-<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.29-1（数字ダイヤルを端まで回しても画面が引っ張られないように修正）</p>
+<p class="muted" style="text-align:center;margin:0 0 16px" id="appver">バージョン 2026.12.29-2（目標時間に受験ラボの大問ごとの目安を採用）</p>
 </section>
 </main>
 <div id="toast" class="toast" hidden></div>
@@ -678,14 +678,19 @@ function units(s){
  else{const d=s.subject==='IIBC'?[1,2,3,5,4,6,7]:null;u.sort((a,b)=>d?d.indexOf(a.sec)-d.indexOf(b.sec):a.sec-b.sec);}
  return u;
 }
+/* 参考：受験ラボ「共通テストの時間配分」（令和8年度本試験の配点で計算された大問ごとの目安時間。見直し・マーク確認は別枠） */
+const ARTMIN={JA:{t:90,m:[19,19,9,19,19]},ER:{t:80,m:[4,8,6,9,12,10,12,14]},PH:{t:60,m:[14,14,14,14]},CH:{t:60,m:[11,11,11,11,11]},JO:{t:60,m:[11,17,14,14]}};
 function plan(s){
  const out={min:{},cut:{},fin:{},over:{}},scale=(s.total-(+s.reserve||0))/s.total,clock=s.course==='new'&&s.mode==='full'&&START[s.subject]!=null;
- let t=START[s.subject],act=START[s.subject],ok=true,er=0;
- units(s).forEach(u=>{
+ let t=START[s.subject],act=START[s.subject],ok=true,er=0,ui=0;
+ const AR=ARTMIN[s.subject],us=units(s),useArt=!!AR&&s.course==='new'&&+s.total===AR.t&&us.length===AR.m.length;
+ us.forEach(u=>{
+ const ai=ui++;
   const upts=sum(u.idx,i=>s.rows[i].pts);let um;
   if(s.course==='new'&&isMath(s.subject)){um=s.rows[u.idx[0]].el?(ELMIN[er++]!=null?ELMIN[er-1]:upts*0.7):(BASE[s.subject]||{})[u.sec];if(um==null)um=upts*0.7;}
+  else if(useArt)um=AR.m[ai];
   else um=upts*s.total/(s.maxp||100);
-  um*=scale;
+  if(!useArt)um*=scale;
   u.idx.forEach(i=>{out.min[i]=Math.round(um*s.rows[i].pts/upts*10)/10;});
   if(!clock)return;
   const last=u.idx[u.idx.length-1];t+=um;out.cut[last]=hm(t);
@@ -2423,7 +2428,7 @@ function renderForm(){
  <label class="chk"><input type="checkbox" data-s="keptOrder"${s.keptOrder?' checked':''}>事前に決めた順番どおりに解いた</label>
  <label class="chk"><input type="checkbox" data-s="markBatch"${s.markBatch?' checked':''}>マークを大問ごとにまとめて塗り、問題番号を確認した</label>
  <div class="fl" style="margin-top:8px"><span>空欄のまま出した解答欄の数</span>${pk('s','blanks',s.blanks)}</div>
- <p class="muted" style="margin:8px 0 0">数学の目標時間と打ち切り時刻は、紙「得点力の作り方」のタイムテーブル（資料タブ）です。数学以外の目標時間は配点に比例した初期値です。各大問の「解く順」を入れると、その順で打ち切り時刻を計算します。</p></div>`}`;
+ <p class="muted" style="margin:8px 0 0">数学の目標時間と打ち切り時刻は、紙「得点力の作り方」のタイムテーブル（資料タブ）です。国語・英語リーディング・物理・化学・情報Ⅰは受験ラボの大問ごとの目安時間、それ以外の数学以外の教科は配点に比例した初期値です。各大問の「解く順」を入れると、その順で打ち切り時刻を計算します。</p></div>`}`;
  h+=keyOf(s)?`<div class="card"><button class="pri" type="button" data-act="scan" style="width:100%">${ICO.cam}解答用紙の写真で採点する</button><p class="muted" style="margin:8px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。</p></div>`:'';
  h+=(keyN(s)&&s.subject==='PE')?`<div class="card"><button class="pri" type="button" data-act="pephoto" style="width:100%">${ICO.cam}解答用紙の写真で採点する</button><p class="muted" style="margin:8px 0 0">写真から読み取り、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。地理歴史・公民の解答用紙を、横向きに撮ってください。</p></div>`:'';
  h+=keyN(s)?`<div class="card"><button class="pri" type="button" data-act="ent" style="width:100%">${ICO.pen}番号を入力して採点する</button><p class="muted" style="margin:8px 0 0">マークした番号を入力すると、正解表と照らして大問ごとの得点を自動で入れます（この試験は正解表を登録済み）。数学は、ア・イ…の解答欄ごとに数字（−は「-」、選択肢はa〜d）を入れます。</p></div>`:'';
